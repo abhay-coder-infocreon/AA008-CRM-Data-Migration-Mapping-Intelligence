@@ -1,0 +1,136 @@
+{
+  "source_schema": {
+    "name": "Export without relationship metadata",
+    "tables": [
+      {
+        "name": "accounts",
+        "columns": [
+          {
+            "name": "account_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "account_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "contact_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "account_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "Relational CRM",
+    "tables": [
+      {
+        "name": "accounts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "account_id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "foreign_key": "accounts.id"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "contact_account",
+        "source_table": "contacts",
+        "source_field": "account_id",
+        "target_table": "accounts",
+        "target_field": "id"
+      }
+    ]
+  },
+  "sample_rows": {
+    "accounts": [
+      {
+        "account_code": 120,
+        "account_name": "Cedar Grove"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_code": 804,
+        "full_name": "Morgan Lee",
+        "account_code": 120
+      }
+    ]
+  },
+  "aliases": {
+    "accounts.id": [
+      "accounts.account_code"
+    ],
+    "accounts.name": [
+      "accounts.account_name"
+    ],
+    "contacts.id": [
+      "contacts.contact_code"
+    ],
+    "contacts.account_id": [
+      "contacts.account_code"
+    ]
+  }
+}

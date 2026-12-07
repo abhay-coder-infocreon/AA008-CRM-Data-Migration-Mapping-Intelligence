@@ -1,0 +1,166 @@
+from fastapi.testclient import TestClient
+
+from app.main import app
+from app.services.orchestrators.migration_orchestrator import AUDIT_LOG
+
+client = TestClient(app)
+
+
+def test_health_endpoint():
+    assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_simple_scenario_returns_direct_mappings_and_audit():
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
+    )
+    response = client.post("/api/migrations/analyze", json=scenario["request"])
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "READY"
+    assert {mapping["status"] for mapping in result["mappings"]} == {"DIRECT_MAP"}
+    assert len(result["schema_profile"]["fields"]) == 6
+    source_id_profile = next(
+        field
+        for field in result["schema_profile"]["fields"]
+        if field["schema_side"] == "source" and field["field"] == "contacts.id"
+    )
+    assert source_id_profile["primary_key"] is True
+    assert len(result["agent_sequence"]) == 5
+    assert result["triggered_rules"] == ["EXACT_NAME_COMPATIBLE_TYPE"]
+    assert result["audit_reference"].startswith("AUD-")
+    assert AUDIT_LOG[0].workflow_id == result["workflow_id"]
+    assert len(AUDIT_LOG[0].agent_outputs) == 5
+
+
+def test_alias_scenario_exposes_transforms_and_evidence():
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "naming-mismatch"
+    )
+    result = client.post("/api/migrations/analyze", json=scenario["request"]).json()
+    mappings = {mapping["target_field"]: mapping for mapping in result["mappings"]}
+
+    assert mappings["customer.id"]["status"] == "TRANSFORM"
+    assert mappings["customer.email"]["status"] == "DIRECT_MAP"
+    assert result["transformation_plan"][0]["operation"] == "CAST_TO_INTEGER"
+    assert result["transformation_plan"][0]["sample_evidence"] == ["204"]
+    assert result["transformation_plan"][0]["sample_outputs"] == [204]
+    assert result["transformation_plan"][0]["preview_available"] is True
+    assert result["audit_reference"]
+
+
+def test_relationship_mismatch_requires_review_and_is_not_silently_dropped():
+    scenario = next(
+        item
+        for item in client.get("/api/scenarios").json()
+        if item["id"] == "relationship-mismatch"
+    )
+    result = client.post("/api/migrations/analyze", json=scenario["request"]).json()
+    account_mapping = next(
+        mapping for mapping in result["mappings"] if mapping["target_field"] == "contacts.account_id"
+    )
+
+    assert result["status"] == "REVIEW_REQUIRED"
+    assert account_mapping["status"] == "TRANSFORM"
+    assert result["validation"]["relationship_conflicts"] == 1
+    relationship_issue = next(
+        issue
+        for issue in result["validation"]["issues"]
+        if issue["code"] == "RELATIONSHIP_NOT_PRESERVED"
+    )
+    assert relationship_issue["severity"] == "warning"
+    assert "does not declare a relationship" in relationship_issue["message"]
+    assert result["agent_outputs"][3]["details"]
+    assert result["agent_outputs"][4]["details"]
+    audit = next(item for item in AUDIT_LOG if item.workflow_id == result["workflow_id"])
+    assert audit.validation.relationship_conflicts == 1
+    assert audit.mappings
+    assert audit.explanation == result["explanation"]
+    audit_response = client.get("/api/audit")
+    assert audit_response.status_code == 200
+    audit_json = next(
+        item
+        for item in audit_response.json()
+        if item["workflow_id"] == result["workflow_id"]
+    )
+    assert audit_json["validation"]["issues"][0]["message"] == relationship_issue["message"]
+    assert audit_json["agent_outputs"][3]["details"]
+
+
+def test_invalid_duplicate_columns_are_rejected():
+    response = client.post(
+        "/api/migrations/analyze",
+        json={
+            "source_schema": {
+                "name": "source",
+                "tables": [{"name": "contacts", "columns": [{"name": "id"}, {"name": "ID"}]}],
+            },
+            "destination_schema": {
+                "name": "target",
+                "tables": [{"name": "contacts", "columns": [{"name": "id"}]}],
+            },
+        },
+    )
+    assert response.status_code == 422
+
+
+def test_defaults_optional_unmapped_and_required_review_are_explicit():
+    response = client.post(
+        "/api/migrations/analyze",
+        json={
+            "source_schema": {
+                "name": "source",
+                "tables": [{"name": "contacts", "columns": [{"name": "email", "type": "string"}]}],
+            },
+            "destination_schema": {
+                "name": "target",
+                "tables": [
+                    {
+                        "name": "contacts",
+                        "columns": [
+                            {"name": "email", "type": "string"},
+                            {"name": "status", "type": "string", "default": "new"},
+                            {"name": "region", "type": "string"},
+                            {"name": "external_id", "type": "integer", "required": True},
+                        ],
+                    }
+                ],
+            },
+        },
+    )
+    result = response.json()
+    mappings = {mapping["target_field"]: mapping for mapping in result["mappings"]}
+
+    assert response.status_code == 200
+    assert mappings["contacts.status"]["status"] == "DEFAULT"
+    assert mappings["contacts.region"]["status"] == "UNMAPPED"
+    assert mappings["contacts.external_id"]["status"] == "REVIEW"
+    assert result["status"] == "BLOCKED"
+    assert result["validation"]["required_coverage"] == 0
+
+
+def test_unconvertible_sample_is_explained_without_fabricating_preview():
+    response = client.post(
+        "/api/migrations/analyze",
+        json={
+            "source_schema": {
+                "name": "source",
+                "tables": [{"name": "contacts", "columns": [{"name": "legacy_id", "type": "string"}]}],
+            },
+            "destination_schema": {
+                "name": "target",
+                "tables": [{"name": "contacts", "columns": [{"name": "id", "type": "integer"}]}],
+            },
+            "sample_rows": {"contacts": [{"legacy_id": "not-a-number"}]},
+            "aliases": {"contacts.id": ["contacts.legacy_id"]},
+        },
+    )
+    result = response.json()
+    preview = result["transformation_plan"][0]
+
+    assert response.status_code == 200
+    assert preview["preview_available"] is False
+    assert preview["sample_outputs"] == []
+    assert "could not be processed" in preview["preview_note"]
+    assert "Confirm the source value format" in result["agent_outputs"][2]["details"][0]
