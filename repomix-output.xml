@@ -57,7 +57,115 @@ ui_test_samples/01_direct_mapping.json
 ui_test_samples/02_aliases_and_transforms.json
 ui_test_samples/03_review_required_relationship.json
 ui_test_samples/04_review_required_relationship.json
-ui_test_samples/README.md</directory_structure><files>This section contains the contents of the repository&apos;s files.<file path=".gitignore"># Python environments and generated files
+ui_test_samples/05_optional_conversion_failure_review.json
+ui_test_samples/06_required_conversion_failure_blocked.json
+ui_test_samples/README.md</directory_structure><files>This section contains the contents of the repository&apos;s files.<file path="ui_test_samples/05_optional_conversion_failure_review.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Legacy CRM Export&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;legacy_id&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;New CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;sample_rows&quot;: {
+    &quot;contacts&quot;: [
+      {
+        &quot;legacy_id&quot;: &quot;not-a-number&quot;,
+        &quot;email&quot;: &quot;taylor@example.test&quot;
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;contacts.id&quot;: [
+      &quot;contacts.legacy_id&quot;
+    ]
+  }
+}</file><file path="ui_test_samples/06_required_conversion_failure_blocked.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Legacy CRM Export&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;legacy_id&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;New CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;required&quot;: true,
+            &quot;nullable&quot;: false
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;sample_rows&quot;: {
+    &quot;contacts&quot;: [
+      {
+        &quot;legacy_id&quot;: &quot;not-a-number&quot;,
+        &quot;email&quot;: &quot;taylor@example.test&quot;
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;contacts.id&quot;: [
+      &quot;contacts.legacy_id&quot;
+    ]
+  }
+}</file><file path=".gitignore"># Python environments and generated files
 .venv/
 venv/
 __pycache__/
@@ -507,226 +615,7 @@ def health():
     return {&quot;status&quot;: &quot;ok&quot;}
 
 
-app.include_router(router)</file><file path="backend/app/models/__init__.py"></file><file path="backend/app/models/schemas.py">from __future__ import annotations
-
-from typing import Any, Literal
-
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-
-
-class Relationship(BaseModel):
-    name: str
-    source_table: str
-    source_field: str
-    target_table: str
-    target_field: str
-
-
-class ColumnSchema(BaseModel):
-    name: str
-    type: str = &quot;string&quot;
-    nullable: bool = True
-    required: bool = False
-    default: Any = None
-    primary_key: bool = False
-    foreign_key: str | None = None
-
-
-class TableSchema(BaseModel):
-    name: str
-    columns: list[ColumnSchema] = Field(min_length=1)
-
-    @field_validator(&quot;columns&quot;)
-    @classmethod
-    def unique_column_names(cls, columns: list[ColumnSchema]) -&gt; list[ColumnSchema]:
-        names = [column.name.casefold() for column in columns]
-        if len(names) != len(set(names)):
-            raise ValueError(&quot;Column names must be unique within a table&quot;)
-        return columns
-
-
-class SchemaDefinition(BaseModel):
-    name: str
-    tables: list[TableSchema] = Field(min_length=1)
-    relationships: list[Relationship] = Field(default_factory=list)
-
-    @field_validator(&quot;tables&quot;)
-    @classmethod
-    def unique_table_names(cls, tables: list[TableSchema]) -&gt; list[TableSchema]:
-        names = [table.name.casefold() for table in tables]
-        if len(names) != len(set(names)):
-            raise ValueError(&quot;Table names must be unique within a schema&quot;)
-        return tables
-
-    @model_validator(mode=&quot;after&quot;)
-    def valid_relationship_endpoints(self) -&gt; SchemaDefinition:
-        tables = {table.name.casefold(): table for table in self.tables}
-        for relationship in self.relationships:
-            for table_name, field_name in (
-                (relationship.source_table, relationship.source_field),
-                (relationship.target_table, relationship.target_field),
-            ):
-                table = tables.get(table_name.casefold())
-                if table is None or not any(
-                    column.name.casefold() == field_name.casefold()
-                    for column in table.columns
-                ):
-                    raise ValueError(
-                        f&quot;Relationship &apos;{relationship.name}&apos; references unknown field &quot;
-                        f&quot;&apos;{table_name}.{field_name}&apos; in schema &apos;{self.name}&apos;&quot;
-                    )
-        return self
-
-
-class MigrationRequest(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-
-    source_schema: SchemaDefinition
-    destination_schema: SchemaDefinition
-    sample_rows: dict[str, list[dict[str, Any]]] = Field(default_factory=dict)
-    aliases: dict[str, list[str]] = Field(default_factory=dict)
-
-
-MappingStatus = Literal[&quot;DIRECT_MAP&quot;, &quot;TRANSFORM&quot;, &quot;DEFAULT&quot;, &quot;UNMAPPED&quot;, &quot;REVIEW&quot;]
-
-
-class FieldProfile(BaseModel):
-    schema_side: Literal[&quot;source&quot;, &quot;destination&quot;]
-    field: str
-    declared_type: str
-    nullable: bool
-    required: bool
-    primary_key: bool
-    foreign_key: str | None
-    sample_count: int
-    null_count: int
-    distinct_count: int
-    sample_values: list[Any] = Field(default_factory=list)
-
-
-class RelationshipProfile(BaseModel):
-    schema_side: Literal[&quot;source&quot;, &quot;destination&quot;]
-    name: str
-    source_table: str
-    source_field: str
-    target_table: str
-    target_field: str
-
-
-class SchemaProfile(BaseModel):
-    source_table_count: int
-    destination_table_count: int
-    source_field_count: int
-    destination_field_count: int
-    source_relationship_count: int
-    destination_relationship_count: int
-    fields: list[FieldProfile]
-    relationships: list[RelationshipProfile]
-
-
-class MappingRecommendation(BaseModel):
-    source_field: str | None
-    target_field: str
-    status: MappingStatus
-    confidence: float = Field(ge=0, le=1)
-    evidence: list[str]
-    transformation: str | None = None
-    default_value: Any = None
-
-
-class TransformationStep(BaseModel):
-    source_field: str | None
-    target_field: str
-    operation: str
-    reason: str
-    sample_evidence: list[Any] = Field(default_factory=list)
-    sample_outputs: list[Any] = Field(default_factory=list)
-    preview_available: bool = False
-    preview_note: str | None = None
-    preview_error: str | None = None
-
-
-class ValidationIssue(BaseModel):
-    code: str
-    severity: Literal[&quot;info&quot;, &quot;warning&quot;, &quot;error&quot;]
-    message: str
-    target_fields: list[str] = Field(default_factory=list)
-
-
-class ValidationResults(BaseModel):
-    required_targets: int
-    required_targets_covered: int
-    required_coverage: float
-    compatible_mapping_count: int
-    review_count: int
-    relationship_count: int
-    relationship_conflicts: int
-    issues: list[ValidationIssue]
-
-
-class AgentOutput(BaseModel):
-    agent: str
-    summary: str
-    evidence_count: int
-    details: list[str] = Field(default_factory=list)
-
-
-class AuditRecord(BaseModel):
-    audit_reference: str
-    workflow_id: str
-    executed_at: str
-    agent_sequence: list[str]
-    agent_outputs: list[AgentOutput]
-    triggered_rules: list[str]
-    final_status: str
-    final_recommendation: dict[str, Any]
-    source_schema_name: str
-    destination_schema_name: str
-    mapping_count: int
-    mappings: list[MappingRecommendation]
-    transformation_plan: list[TransformationStep]
-    schema_profile: SchemaProfile
-    validation: ValidationResults
-    explanation: str
-    errors: list[str] = Field(default_factory=list)
-
-
-class WorkflowContext(BaseModel):
-    workflow_id: str
-    source_schema: SchemaDefinition
-    destination_schema: SchemaDefinition
-    schema_profile: SchemaProfile | None = None
-    mapping_candidates: list[MappingRecommendation] = Field(default_factory=list)
-    transformation_plan: list[TransformationStep] = Field(default_factory=list)
-    validation_results: ValidationResults | None = None
-    agent_outputs: list[AgentOutput] = Field(default_factory=list)
-    final_recommendation: dict[str, Any] | None = None
-    explanation: str | None = None
-    audit_reference: str | None = None
-    errors: list[str] = Field(default_factory=list)
-
-
-class MigrationResult(BaseModel):
-    workflow_id: str
-    status: Literal[&quot;READY&quot;, &quot;REVIEW_REQUIRED&quot;, &quot;BLOCKED&quot;]
-    score: float
-    summary: str
-    mappings: list[MappingRecommendation]
-    transformation_plan: list[TransformationStep]
-    validation: ValidationResults
-    schema_profile: SchemaProfile
-    agent_outputs: list[AgentOutput]
-    agent_sequence: list[str]
-    triggered_rules: list[str]
-    explanation: str
-    audit_reference: str
-
-
-class DemoScenario(BaseModel):
-    id: str
-    name: str
-    description: str
-    request: MigrationRequest</file><file path="backend/app/routes/__init__.py"></file><file path="backend/app/routes/migration_routes.py">from fastapi import APIRouter
+app.include_router(router)</file><file path="backend/app/models/__init__.py"></file><file path="backend/app/routes/__init__.py"></file><file path="backend/app/routes/migration_routes.py">from fastapi import APIRouter
 
 from app.data.scenarios import SCENARIOS
 from app.models.schemas import AuditRecord, DemoScenario, MigrationRequest, MigrationResult
@@ -747,86 +636,7 @@ def analyze_migration(request: MigrationRequest):
 
 @router.get(&quot;/audit&quot;, response_model=list[AuditRecord])
 def get_audit():
-    return AUDIT_LOG</file><file path="backend/app/services/__init__.py"></file><file path="backend/app/services/agents/__init__.py"></file><file path="backend/app/services/agents/decision_agent.py">from app.models.schemas import MappingRecommendation, ValidationResults
-
-
-def decide(
-    mappings: list[MappingRecommendation], validation: ValidationResults
-) -&gt; tuple[str, float, str, list[str]]:
-    rules: list[str] = []
-
-    def add_rule(rule: str) -&gt; None:
-        if rule not in rules:
-            rules.append(rule)
-
-    for mapping in mappings:
-        if mapping.status in {&quot;DIRECT_MAP&quot;, &quot;TRANSFORM&quot;}:
-            name_rule = (
-                &quot;EXACT_NAME_COMPATIBLE_TYPE&quot;
-                if any(&quot;Exact normalized field name&quot; in item for item in mapping.evidence)
-                else &quot;KNOWN_ALIAS_COMPATIBLE_TYPE&quot;
-            )
-            add_rule(name_rule)
-        if mapping.status == &quot;TRANSFORM&quot;:
-            add_rule(&quot;CONVERTIBLE_TYPE_REQUIRES_TRANSFORM&quot;)
-        elif mapping.status == &quot;DEFAULT&quot;:
-            add_rule(&quot;CONFIGURED_TARGET_DEFAULT&quot;)
-        elif mapping.status == &quot;UNMAPPED&quot;:
-            add_rule(&quot;OPTIONAL_TARGET_LEFT_UNMAPPED&quot;)
-        elif mapping.status == &quot;REVIEW&quot;:
-            add_rule(&quot;AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW&quot;)
-
-    if any(issue.code == &quot;REQUIRED_FIELD_UNRESOLVED&quot; for issue in validation.issues):
-        add_rule(&quot;REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT&quot;)
-    conversion_failures = [
-        issue
-        for issue in validation.issues
-        if issue.code == &quot;SAMPLE_CONVERSION_FAILED&quot;
-    ]
-    if any(issue.severity == &quot;error&quot; for issue in conversion_failures):
-        add_rule(&quot;REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION&quot;)
-    elif conversion_failures:
-        add_rule(&quot;OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW&quot;)
-    if validation.relationship_conflicts:
-        add_rule(&quot;UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW&quot;)
-
-    if validation.required_coverage &lt; 1:
-        status = &quot;BLOCKED&quot;
-        if any(issue.severity == &quot;error&quot; for issue in conversion_failures):
-            targets = &quot;, &quot;.join(
-                issue.target_fields[0]
-                for issue in conversion_failures
-                if issue.severity == &quot;error&quot; and issue.target_fields
-            )
-            summary = (
-                f&quot;Sample conversion failed for required target field(s) {targets}; &quot;
-                &quot;correct the source values before migration.&quot;
-            )
-        else:
-            summary = &quot;Required target fields are unresolved; resolve them before migration.&quot;
-    elif conversion_failures:
-        targets = &quot;, &quot;.join(
-            issue.target_fields[0]
-            for issue in conversion_failures
-            if issue.target_fields
-        )
-        status = &quot;REVIEW_REQUIRED&quot;
-        summary = (
-            f&quot;Sample conversion failed for optional target field(s) {targets}; &quot;
-            &quot;confirm or correct the source values before migration.&quot;
-        )
-    elif validation.relationship_conflicts or any(mapping.status == &quot;REVIEW&quot; for mapping in mappings):
-        status = &quot;REVIEW_REQUIRED&quot;
-        summary = &quot;Review flagged mappings and relationship conflicts before migration.&quot;
-    else:
-        status = &quot;READY&quot;
-        summary = &quot;Mappings passed deterministic checks; review transformation steps before use.&quot;
-    score = (
-        sum(mapping.confidence for mapping in mappings) / len(mappings)
-        if mappings
-        else 0
-    )
-    return status, round(score, 3), summary, rules</file><file path="backend/app/services/agents/field_mapper.py">import re
+    return AUDIT_LOG</file><file path="backend/app/services/__init__.py"></file><file path="backend/app/services/agents/__init__.py"></file><file path="backend/app/services/agents/field_mapper.py">import re
 
 from app.models.schemas import (
     ColumnSchema,
@@ -1057,7 +867,918 @@ def analyze_schemas(request: MigrationRequest) -&gt; SchemaProfile:
         destination_relationship_count=len(request.destination_schema.relationships),
         fields=profiles,
         relationships=relationships,
-    )</file><file path="backend/app/services/agents/transformation_planner.py">from datetime import date, datetime
+    )</file><file path="backend/app/services/orchestrators/__init__.py"></file><file path="backend/Dockerfile">FROM python:3.12-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app ./app
+
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</file><file path="backend/requirements.txt">fastapi&gt;=0.111,&lt;0.116
+uvicorn[standard]&gt;=0.30,&lt;0.35
+pydantic&gt;=2.7,&lt;2.10
+pytest&gt;=8.0,&lt;9.0
+httpx&gt;=0.27,&lt;0.29</file><file path="docker-compose.yml">services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - &quot;8000:8000&quot;
+    environment:
+      - CRM_ALLOWED_ORIGINS=http://localhost:5173
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - &quot;5173:80&quot;
+    depends_on:
+      - backend</file><file path="frontend/Dockerfile">FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80</file><file path="frontend/index.html">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;meta name=&quot;theme-color&quot; content=&quot;#f5f7fb&quot; /&gt;
+    &lt;title&gt;CRM Migration Intelligence&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+    &lt;script type=&quot;module&quot; src=&quot;/src/main.tsx&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</file><file path="frontend/package.json">{
+  &quot;name&quot;: &quot;crm-migration-mapping-intelligence&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;vite --host 0.0.0.0&quot;,
+    &quot;build&quot;: &quot;tsc &amp;&amp; vite build&quot;,
+    &quot;preview&quot;: &quot;vite preview --host 0.0.0.0&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@vitejs/plugin-react&quot;: &quot;latest&quot;,
+    &quot;vite&quot;: &quot;latest&quot;,
+    &quot;typescript&quot;: &quot;latest&quot;,
+    &quot;react&quot;: &quot;latest&quot;,
+    &quot;react-dom&quot;: &quot;latest&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@types/react&quot;: &quot;^18.3.0&quot;,
+    &quot;@types/react-dom&quot;: &quot;^18.3.0&quot;
+  }
+}</file><file path="frontend/src/main.tsx">import React from &apos;react&apos;;
+import ReactDOM from &apos;react-dom/client&apos;;
+import App from &apos;./App&apos;;
+import &apos;./styles.css&apos;;
+
+ReactDOM.createRoot(document.getElementById(&apos;root&apos;)!).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+);</file><file path="frontend/src/vite-env.d.ts">/// &lt;reference types=&quot;vite/client&quot; /&gt;</file><file path="frontend/tsconfig.json">{
+  &quot;compilerOptions&quot;: {
+    &quot;target&quot;: &quot;ES2020&quot;,
+    &quot;useDefineForClassFields&quot;: true,
+    &quot;lib&quot;: [&quot;ES2020&quot;, &quot;DOM&quot;, &quot;DOM.Iterable&quot;],
+    &quot;module&quot;: &quot;ESNext&quot;,
+    &quot;skipLibCheck&quot;: true,
+    &quot;moduleResolution&quot;: &quot;Bundler&quot;,
+    &quot;allowImportingTsExtensions&quot;: true,
+    &quot;resolveJsonModule&quot;: true,
+    &quot;isolatedModules&quot;: true,
+    &quot;noEmit&quot;: true,
+    &quot;jsx&quot;: &quot;react-jsx&quot;,
+    &quot;strict&quot;: true
+  },
+  &quot;include&quot;: [&quot;src&quot;]
+}</file><file path="frontend/vite.config.ts">import { defineConfig } from &apos;vite&apos;;
+import react from &apos;@vitejs/plugin-react&apos;;
+
+export default defineConfig({ plugins: [react()] });</file><file path="ui_test_samples/01_direct_mapping.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Northstar CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;companies&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;website&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;company_id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;foreign_key&quot;: &quot;companies.id&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: [
+      {
+        &quot;name&quot;: &quot;contact_company&quot;,
+        &quot;source_table&quot;: &quot;contacts&quot;,
+        &quot;source_field&quot;: &quot;company_id&quot;,
+        &quot;target_table&quot;: &quot;companies&quot;,
+        &quot;target_field&quot;: &quot;id&quot;
+      }
+    ]
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;Unified CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;companies&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;website&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;company_id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;foreign_key&quot;: &quot;companies.id&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: [
+      {
+        &quot;name&quot;: &quot;contact_company&quot;,
+        &quot;source_table&quot;: &quot;contacts&quot;,
+        &quot;source_field&quot;: &quot;company_id&quot;,
+        &quot;target_table&quot;: &quot;companies&quot;,
+        &quot;target_field&quot;: &quot;id&quot;
+      }
+    ]
+  },
+  &quot;sample_rows&quot;: {
+    &quot;companies&quot;: [
+      {
+        &quot;id&quot;: 31,
+        &quot;name&quot;: &quot;Juniper Works&quot;,
+        &quot;website&quot;: &quot;https://juniper.example&quot;
+      },
+      {
+        &quot;id&quot;: 32,
+        &quot;name&quot;: &quot;Blue Oak Studio&quot;,
+        &quot;website&quot;: null
+      }
+    ],
+    &quot;contacts&quot;: [
+      {
+        &quot;id&quot;: 401,
+        &quot;email&quot;: &quot;samira@example.test&quot;,
+        &quot;company_id&quot;: 31
+      },
+      {
+        &quot;id&quot;: 402,
+        &quot;email&quot;: &quot;devon@example.test&quot;,
+        &quot;company_id&quot;: 32
+      }
+    ]
+  },
+  &quot;aliases&quot;: {}
+}</file><file path="ui_test_samples/02_aliases_and_transforms.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Salesforce Export&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;customer&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;customer_id&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;email_address&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;created_on&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;lifecycle_stage&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;Customer Platform&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;customer&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;created_at&quot;,
+            &quot;type&quot;: &quot;datetime&quot;
+          },
+          {
+            &quot;name&quot;: &quot;status&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;default&quot;: &quot;new&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;sample_rows&quot;: {
+    &quot;customer&quot;: [
+      {
+        &quot;customer_id&quot;: &quot;204&quot;,
+        &quot;email_address&quot;: &quot; alex@example.test &quot;,
+        &quot;created_on&quot;: &quot;2024-06-02T09:30:00&quot;
+      },
+      {
+        &quot;customer_id&quot;: &quot;205&quot;,
+        &quot;email_address&quot;: &quot;lee@example.test&quot;,
+        &quot;created_on&quot;: &quot;2024-06-04T15:10:00&quot;
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;customer.id&quot;: [
+      &quot;customer.customer_id&quot;
+    ],
+    &quot;customer.email&quot;: [
+      &quot;customer.email_address&quot;
+    ],
+    &quot;customer.created_at&quot;: [
+      &quot;customer.created_on&quot;
+    ]
+  }
+}</file><file path="ui_test_samples/03_review_required_relationship.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Flat Service Export&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;organizations&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;org_code&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;org_name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;people&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;person_code&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;full_name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;organization_label&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;Relational Service CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;organizations&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;people&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;full_name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;organization_id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;foreign_key&quot;: &quot;organizations.id&quot;
+          },
+          {
+            &quot;name&quot;: &quot;region_code&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: [
+      {
+        &quot;name&quot;: &quot;person_organization&quot;,
+        &quot;source_table&quot;: &quot;people&quot;,
+        &quot;source_field&quot;: &quot;organization_id&quot;,
+        &quot;target_table&quot;: &quot;organizations&quot;,
+        &quot;target_field&quot;: &quot;id&quot;
+      }
+    ]
+  },
+  &quot;sample_rows&quot;: {
+    &quot;organizations&quot;: [
+      {
+        &quot;org_code&quot;: &quot;ORG-A&quot;,
+        &quot;org_name&quot;: &quot;Cedar Grove&quot;
+      }
+    ],
+    &quot;people&quot;: [
+      {
+        &quot;person_code&quot;: 703,
+        &quot;full_name&quot;: &quot;Morgan Lee&quot;,
+        &quot;organization_label&quot;: &quot;Cedar Grove&quot;
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;organizations.id&quot;: [
+      &quot;organizations.org_code&quot;
+    ],
+    &quot;organizations.name&quot;: [
+      &quot;organizations.org_name&quot;
+    ],
+    &quot;people.id&quot;: [
+      &quot;people.person_code&quot;
+    ]
+  }
+}</file><file path="ui_test_samples/04_review_required_relationship.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Export without relationship metadata&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;accounts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;account_code&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;account_name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;contact_code&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;full_name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;account_code&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;Relational CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;accounts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;primary_key&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;full_name&quot;,
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true
+          },
+          {
+            &quot;name&quot;: &quot;account_id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;nullable&quot;: false,
+            &quot;required&quot;: true,
+            &quot;foreign_key&quot;: &quot;accounts.id&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: [
+      {
+        &quot;name&quot;: &quot;contact_account&quot;,
+        &quot;source_table&quot;: &quot;contacts&quot;,
+        &quot;source_field&quot;: &quot;account_id&quot;,
+        &quot;target_table&quot;: &quot;accounts&quot;,
+        &quot;target_field&quot;: &quot;id&quot;
+      }
+    ]
+  },
+  &quot;sample_rows&quot;: {
+    &quot;accounts&quot;: [
+      {
+        &quot;account_code&quot;: 120,
+        &quot;account_name&quot;: &quot;Cedar Grove&quot;
+      }
+    ],
+    &quot;contacts&quot;: [
+      {
+        &quot;contact_code&quot;: 804,
+        &quot;full_name&quot;: &quot;Morgan Lee&quot;,
+        &quot;account_code&quot;: 120
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;accounts.id&quot;: [
+      &quot;accounts.account_code&quot;
+    ],
+    &quot;accounts.name&quot;: [
+      &quot;accounts.account_name&quot;
+    ],
+    &quot;contacts.id&quot;: [
+      &quot;contacts.contact_code&quot;
+    ],
+    &quot;contacts.account_id&quot;: [
+      &quot;contacts.account_code&quot;
+    ]
+  }
+}</file><file path="ui_test_samples/README.md"># UI test JSON samples
+
+Use the frontend&apos;s **Upload JSON** control to load any of these request files, then select **Run analysis**.
+
+- `01_direct_mapping.json` — matching field names/types and a preserved relationship. Expected: **READY**, direct mappings.
+- `02_aliases_and_transforms.json` — known aliases, string-to-integer/date conversions, a destination default, and whitespace in a sample. Expected: transformation steps and evidence.
+- `03_review_required_relationship.json` — required target fields are unresolved, and a relationship cannot be verified. Expected: **BLOCKED**.
+- `04_review_required_relationship.json` — all required target fields have mappings, but source relationship metadata is missing. Expected: **REVIEW_REQUIRED** (not blocked).
+- `05_optional_conversion_failure_review.json` — an optional integer target is matched to non-numeric text. Expected: **REVIEW_REQUIRED** with a `SAMPLE_CONVERSION_FAILED` warning.
+- `06_required_conversion_failure_blocked.json` — the same invalid sample targets a required integer field. Expected: **BLOCKED** with a `SAMPLE_CONVERSION_FAILED` error.
+
+These are request payloads for `POST /api/migrations/analyze`, not complete migration instructions. The app only analyzes schemas; it does not write or migrate production data.
+
+- `04_review_required_relationship.json` — same relationship mismatch, with a default for the otherwise unresolved required region. Expected: **REVIEW_REQUIRED** because required coverage is complete but the destination relationship is not preserved.</file><file path="backend/app/models/schemas.py">from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+class Relationship(BaseModel):
+    name: str
+    source_table: str
+    source_field: str
+    target_table: str
+    target_field: str
+
+
+class ColumnSchema(BaseModel):
+    name: str
+    type: str = &quot;string&quot;
+    nullable: bool = True
+    required: bool = False
+    default: Any = None
+    primary_key: bool = False
+    foreign_key: str | None = None
+
+
+class TableSchema(BaseModel):
+    name: str
+    columns: list[ColumnSchema] = Field(min_length=1)
+
+    @field_validator(&quot;columns&quot;)
+    @classmethod
+    def unique_column_names(cls, columns: list[ColumnSchema]) -&gt; list[ColumnSchema]:
+        names = [column.name.casefold() for column in columns]
+        if len(names) != len(set(names)):
+            raise ValueError(&quot;Column names must be unique within a table&quot;)
+        return columns
+
+
+class SchemaDefinition(BaseModel):
+    name: str
+    tables: list[TableSchema] = Field(min_length=1)
+    relationships: list[Relationship] = Field(default_factory=list)
+
+    @field_validator(&quot;tables&quot;)
+    @classmethod
+    def unique_table_names(cls, tables: list[TableSchema]) -&gt; list[TableSchema]:
+        names = [table.name.casefold() for table in tables]
+        if len(names) != len(set(names)):
+            raise ValueError(&quot;Table names must be unique within a schema&quot;)
+        return tables
+
+    @model_validator(mode=&quot;after&quot;)
+    def valid_relationship_endpoints(self) -&gt; SchemaDefinition:
+        tables = {table.name.casefold(): table for table in self.tables}
+        for relationship in self.relationships:
+            for table_name, field_name in (
+                (relationship.source_table, relationship.source_field),
+                (relationship.target_table, relationship.target_field),
+            ):
+                table = tables.get(table_name.casefold())
+                if table is None or not any(
+                    column.name.casefold() == field_name.casefold()
+                    for column in table.columns
+                ):
+                    raise ValueError(
+                        f&quot;Relationship &apos;{relationship.name}&apos; references unknown field &quot;
+                        f&quot;&apos;{table_name}.{field_name}&apos; in schema &apos;{self.name}&apos;&quot;
+                    )
+        return self
+
+
+class MigrationRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    source_schema: SchemaDefinition
+    destination_schema: SchemaDefinition
+    sample_rows: dict[str, list[dict[str, Any]]] = Field(default_factory=dict)
+    aliases: dict[str, list[str]] = Field(default_factory=dict)
+
+
+MappingStatus = Literal[&quot;DIRECT_MAP&quot;, &quot;TRANSFORM&quot;, &quot;DEFAULT&quot;, &quot;UNMAPPED&quot;, &quot;REVIEW&quot;]
+
+
+class FieldProfile(BaseModel):
+    schema_side: Literal[&quot;source&quot;, &quot;destination&quot;]
+    field: str
+    declared_type: str
+    nullable: bool
+    required: bool
+    primary_key: bool
+    foreign_key: str | None
+    sample_count: int
+    null_count: int
+    distinct_count: int
+    sample_values: list[Any] = Field(default_factory=list)
+
+
+class RelationshipProfile(BaseModel):
+    schema_side: Literal[&quot;source&quot;, &quot;destination&quot;]
+    name: str
+    source_table: str
+    source_field: str
+    target_table: str
+    target_field: str
+
+
+class SchemaProfile(BaseModel):
+    source_table_count: int
+    destination_table_count: int
+    source_field_count: int
+    destination_field_count: int
+    source_relationship_count: int
+    destination_relationship_count: int
+    fields: list[FieldProfile]
+    relationships: list[RelationshipProfile]
+
+
+class MappingRecommendation(BaseModel):
+    source_field: str | None
+    target_field: str
+    status: MappingStatus
+    confidence: float = Field(ge=0, le=1)
+    evidence: list[str]
+    transformation: str | None = None
+    default_value: Any = None
+
+
+class TransformationStep(BaseModel):
+    source_field: str | None
+    target_field: str
+    operation: str
+    reason: str
+    sample_evidence: list[Any] = Field(default_factory=list)
+    sample_outputs: list[Any] = Field(default_factory=list)
+    preview_available: bool = False
+    preview_note: str | None = None
+    preview_error: str | None = None
+
+
+class ValidationIssue(BaseModel):
+    code: str
+    severity: Literal[&quot;info&quot;, &quot;warning&quot;, &quot;error&quot;]
+    message: str
+    target_fields: list[str] = Field(default_factory=list)
+
+
+class ValidationResults(BaseModel):
+    required_targets: int
+    required_targets_covered: int
+    required_coverage: float
+    compatible_mapping_count: int
+    review_count: int
+    relationship_count: int
+    relationship_conflicts: int
+    issues: list[ValidationIssue]
+
+
+class AgentOutput(BaseModel):
+    agent: str
+    summary: str
+    evidence_count: int
+    details: list[str] = Field(default_factory=list)
+
+
+class AuditRecord(BaseModel):
+    audit_reference: str
+    workflow_id: str
+    executed_at: str
+    agent_sequence: list[str]
+    agent_outputs: list[AgentOutput]
+    triggered_rules: list[str]
+    final_status: str
+    final_recommendation: dict[str, Any]
+    source_schema_name: str
+    destination_schema_name: str
+    mapping_count: int
+    mappings: list[MappingRecommendation]
+    transformation_plan: list[TransformationStep]
+    schema_profile: SchemaProfile
+    validation: ValidationResults
+    explanation: str
+    errors: list[str] = Field(default_factory=list)
+
+
+class WorkflowContext(BaseModel):
+    workflow_id: str
+    source_schema: SchemaDefinition
+    destination_schema: SchemaDefinition
+    schema_profile: SchemaProfile | None = None
+    mapping_candidates: list[MappingRecommendation] = Field(default_factory=list)
+    transformation_plan: list[TransformationStep] = Field(default_factory=list)
+    validation_results: ValidationResults | None = None
+    agent_outputs: list[AgentOutput] = Field(default_factory=list)
+    final_recommendation: dict[str, Any] | None = None
+    explanation: str | None = None
+    audit_reference: str | None = None
+    errors: list[str] = Field(default_factory=list)
+
+
+class MigrationResult(BaseModel):
+    workflow_id: str
+    status: Literal[&quot;READY&quot;, &quot;REVIEW_REQUIRED&quot;, &quot;BLOCKED&quot;]
+    score: float
+    summary: str
+    mappings: list[MappingRecommendation]
+    transformation_plan: list[TransformationStep]
+    validation: ValidationResults
+    schema_profile: SchemaProfile
+    agent_outputs: list[AgentOutput]
+    agent_sequence: list[str]
+    triggered_rules: list[str]
+    explanation: str
+    audit_reference: str
+
+
+class DemoScenario(BaseModel):
+    id: str
+    name: str
+    description: str
+    request: MigrationRequest</file><file path="backend/app/services/agents/decision_agent.py">from app.models.schemas import MappingRecommendation, ValidationResults
+
+
+def decide(
+    mappings: list[MappingRecommendation], validation: ValidationResults
+) -&gt; tuple[str, float, str, list[str]]:
+    rules: list[str] = []
+
+    def add_rule(rule: str) -&gt; None:
+        if rule not in rules:
+            rules.append(rule)
+
+    for mapping in mappings:
+        if mapping.status in {&quot;DIRECT_MAP&quot;, &quot;TRANSFORM&quot;}:
+            name_rule = (
+                &quot;EXACT_NAME_COMPATIBLE_TYPE&quot;
+                if any(&quot;Exact normalized field name&quot; in item for item in mapping.evidence)
+                else &quot;KNOWN_ALIAS_COMPATIBLE_TYPE&quot;
+            )
+            add_rule(name_rule)
+        if mapping.status == &quot;TRANSFORM&quot;:
+            add_rule(&quot;CONVERTIBLE_TYPE_REQUIRES_TRANSFORM&quot;)
+        elif mapping.status == &quot;DEFAULT&quot;:
+            add_rule(&quot;CONFIGURED_TARGET_DEFAULT&quot;)
+        elif mapping.status == &quot;UNMAPPED&quot;:
+            add_rule(&quot;OPTIONAL_TARGET_LEFT_UNMAPPED&quot;)
+        elif mapping.status == &quot;REVIEW&quot;:
+            add_rule(&quot;AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW&quot;)
+
+    if any(issue.code == &quot;REQUIRED_FIELD_UNRESOLVED&quot; for issue in validation.issues):
+        add_rule(&quot;REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT&quot;)
+    conversion_failures = [
+        issue
+        for issue in validation.issues
+        if issue.code == &quot;SAMPLE_CONVERSION_FAILED&quot;
+    ]
+    if any(issue.severity == &quot;error&quot; for issue in conversion_failures):
+        add_rule(&quot;REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION&quot;)
+    elif conversion_failures:
+        add_rule(&quot;OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW&quot;)
+    if validation.relationship_conflicts:
+        add_rule(&quot;UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW&quot;)
+
+    if validation.required_coverage &lt; 1:
+        status = &quot;BLOCKED&quot;
+        if any(issue.severity == &quot;error&quot; for issue in conversion_failures):
+            targets = &quot;, &quot;.join(
+                issue.target_fields[0]
+                for issue in conversion_failures
+                if issue.severity == &quot;error&quot; and issue.target_fields
+            )
+            summary = (
+                f&quot;Sample conversion failed for required target field(s) {targets}; &quot;
+                &quot;correct the source values before migration.&quot;
+            )
+        else:
+            summary = &quot;Required target fields are unresolved; resolve them before migration.&quot;
+    elif conversion_failures:
+        targets = &quot;, &quot;.join(
+            issue.target_fields[0]
+            for issue in conversion_failures
+            if issue.target_fields
+        )
+        status = &quot;REVIEW_REQUIRED&quot;
+        summary = (
+            f&quot;Sample conversion failed for optional target field(s) {targets}; &quot;
+            &quot;confirm or correct the source values before migration.&quot;
+        )
+    elif validation.relationship_conflicts or any(mapping.status == &quot;REVIEW&quot; for mapping in mappings):
+        status = &quot;REVIEW_REQUIRED&quot;
+        summary = &quot;Review flagged mappings and relationship conflicts before migration.&quot;
+    else:
+        status = &quot;READY&quot;
+        summary = &quot;Mappings passed deterministic checks; review transformation steps before use.&quot;
+    score = (
+        sum(mapping.confidence for mapping in mappings) / len(mappings)
+        if mappings
+        else 0
+    )
+    return status, round(score, 3), summary, rules</file><file path="backend/app/services/agents/transformation_planner.py">from datetime import date, datetime
 
 from app.models.schemas import (
     MappingRecommendation,
@@ -1317,7 +2038,7 @@ def validate_mappings(
         relationship_count=len(request.destination_schema.relationships),
         relationship_conflicts=relationship_conflicts,
         issues=issues,
-    )</file><file path="backend/app/services/orchestrators/__init__.py"></file><file path="backend/app/services/orchestrators/migration_orchestrator.py">from datetime import datetime, timezone
+    )</file><file path="backend/app/services/orchestrators/migration_orchestrator.py">from datetime import datetime, timezone
 from uuid import uuid4
 
 from app.models.schemas import (
@@ -1575,19 +2296,10 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
         triggered_rules=rules,
         explanation=explanation,
         audit_reference=audit.audit_reference,
-    )</file><file path="backend/Dockerfile">FROM python:3.12-slim
+    )</file><file path="backend/tests/test_migration_workflow.py">import json
+from pathlib import Path
 
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY app ./app
-
-EXPOSE 8000
-CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</file><file path="backend/requirements.txt">fastapi&gt;=0.111,&lt;0.116
-uvicorn[standard]&gt;=0.30,&lt;0.35
-pydantic&gt;=2.7,&lt;2.10
-pytest&gt;=8.0,&lt;9.0
-httpx&gt;=0.27,&lt;0.29</file><file path="backend/tests/test_migration_workflow.py">from fastapi.testclient import TestClient
+from fastapi.testclient import TestClient
 
 from app.main import app
 from app.services.orchestrators.migration_orchestrator import AUDIT_LOG
@@ -1803,64 +2515,30 @@ def test_unconvertible_required_sample_blocks_migration():
     assert conversion_issue[&quot;severity&quot;] == &quot;error&quot;
     assert &quot;required target&quot; in conversion_issue[&quot;message&quot;]
     assert &quot;REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION&quot; in result[&quot;triggered_rules&quot;]
-    assert &quot;REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT&quot; not in result[&quot;triggered_rules&quot;]</file><file path="docker-compose.yml">services:
-  backend:
-    build:
-      context: ./backend
-    ports:
-      - &quot;8000:8000&quot;
-    environment:
-      - CRM_ALLOWED_ORIGINS=http://localhost:5173
+    assert &quot;REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT&quot; not in result[&quot;triggered_rules&quot;]
 
-  frontend:
-    build:
-      context: ./frontend
-    ports:
-      - &quot;5173:80&quot;
-    depends_on:
-      - backend</file><file path="frontend/Dockerfile">FROM node:22-alpine AS build
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
 
-FROM nginx:alpine
-COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80</file><file path="frontend/index.html">&lt;!doctype html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-  &lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot; /&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
-    &lt;meta name=&quot;theme-color&quot; content=&quot;#f5f7fb&quot; /&gt;
-    &lt;title&gt;CRM Migration Intelligence&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
-    &lt;script type=&quot;module&quot; src=&quot;/src/main.tsx&quot;&gt;&lt;/script&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</file><file path="frontend/package.json">{
-  &quot;name&quot;: &quot;crm-migration-mapping-intelligence&quot;,
-  &quot;version&quot;: &quot;0.1.0&quot;,
-  &quot;private&quot;: true,
-  &quot;type&quot;: &quot;module&quot;,
-  &quot;scripts&quot;: {
-    &quot;dev&quot;: &quot;vite --host 0.0.0.0&quot;,
-    &quot;build&quot;: &quot;tsc &amp;&amp; vite build&quot;,
-    &quot;preview&quot;: &quot;vite preview --host 0.0.0.0&quot;
-  },
-  &quot;dependencies&quot;: {
-    &quot;@vitejs/plugin-react&quot;: &quot;latest&quot;,
-    &quot;vite&quot;: &quot;latest&quot;,
-    &quot;typescript&quot;: &quot;latest&quot;,
-    &quot;react&quot;: &quot;latest&quot;,
-    &quot;react-dom&quot;: &quot;latest&quot;
-  },
-  &quot;devDependencies&quot;: {
-    &quot;@types/react&quot;: &quot;^18.3.0&quot;,
-    &quot;@types/react-dom&quot;: &quot;^18.3.0&quot;
-  }
-}</file><file path="frontend/src/api.ts">export const API_BASE = import.meta.env.VITE_API_BASE_URL || &apos;http://localhost:8000&apos;;
+def test_conversion_failure_ui_samples_have_expected_decisions():
+    sample_dir = Path(__file__).resolve().parents[2] / &quot;ui_test_samples&quot;
+    cases = [
+        (&quot;05_optional_conversion_failure_review.json&quot;, &quot;REVIEW_REQUIRED&quot;, &quot;warning&quot;, 1.0),
+        (&quot;06_required_conversion_failure_blocked.json&quot;, &quot;BLOCKED&quot;, &quot;error&quot;, 0.0),
+    ]
+
+    for filename, expected_status, expected_severity, expected_coverage in cases:
+        request = json.loads((sample_dir / filename).read_text(encoding=&quot;utf-8&quot;))
+        response = client.post(&quot;/api/migrations/analyze&quot;, json=request)
+
+        assert response.status_code == 200
+        result = response.json()
+        issue = next(
+            item
+            for item in result[&quot;validation&quot;][&quot;issues&quot;]
+            if item[&quot;code&quot;] == &quot;SAMPLE_CONVERSION_FAILED&quot;
+        )
+        assert result[&quot;status&quot;] == expected_status
+        assert issue[&quot;severity&quot;] == expected_severity
+        assert result[&quot;validation&quot;][&quot;required_coverage&quot;] == expected_coverage</file><file path="frontend/src/api.ts">export const API_BASE = import.meta.env.VITE_API_BASE_URL || &apos;http://localhost:8000&apos;;
 
 export type MigrationRequest = {
   source_schema: { name: string; tables: unknown[]; relationships?: unknown[] };
@@ -2460,16 +3138,7 @@ function describeRule(rule: string) {
   return descriptions[rule] ?? rule.replace(/_/g, &apos; &apos;).toLowerCase();
 }
 
-export default App;</file><file path="frontend/src/main.tsx">import React from &apos;react&apos;;
-import ReactDOM from &apos;react-dom/client&apos;;
-import App from &apos;./App&apos;;
-import &apos;./styles.css&apos;;
-
-ReactDOM.createRoot(document.getElementById(&apos;root&apos;)!).render(
-  &lt;React.StrictMode&gt;
-    &lt;App /&gt;
-  &lt;/React.StrictMode&gt;,
-);</file><file path="frontend/src/styles.css">:root {
+export default App;</file><file path="frontend/src/styles.css">:root {
   font-family: &apos;DM Sans&apos;, Inter, ui-sans-serif, system-ui, sans-serif;
   color: #17241f;
   background: #f5f7f5;
@@ -2737,26 +3406,7 @@ footer span { padding: 0 5px; }
   .summary-card { padding: 12px; }
   .metric-value { font-size: 20px; }
   .agent-grid { grid-template-columns: 1fr; }
-}</file><file path="frontend/src/vite-env.d.ts">/// &lt;reference types=&quot;vite/client&quot; /&gt;</file><file path="frontend/tsconfig.json">{
-  &quot;compilerOptions&quot;: {
-    &quot;target&quot;: &quot;ES2020&quot;,
-    &quot;useDefineForClassFields&quot;: true,
-    &quot;lib&quot;: [&quot;ES2020&quot;, &quot;DOM&quot;, &quot;DOM.Iterable&quot;],
-    &quot;module&quot;: &quot;ESNext&quot;,
-    &quot;skipLibCheck&quot;: true,
-    &quot;moduleResolution&quot;: &quot;Bundler&quot;,
-    &quot;allowImportingTsExtensions&quot;: true,
-    &quot;resolveJsonModule&quot;: true,
-    &quot;isolatedModules&quot;: true,
-    &quot;noEmit&quot;: true,
-    &quot;jsx&quot;: &quot;react-jsx&quot;,
-    &quot;strict&quot;: true
-  },
-  &quot;include&quot;: [&quot;src&quot;]
-}</file><file path="frontend/vite.config.ts">import { defineConfig } from &apos;vite&apos;;
-import react from &apos;@vitejs/plugin-react&apos;;
-
-export default defineConfig({ plugins: [react()] });</file><file path="README.md"># CRM Data Migration Mapping Intelligence
+}</file><file path="README.md"># CRM Data Migration Mapping Intelligence
 
 A deterministic, explainable MVP for recommending mappings between source and destination CRM schemas. The implementation follows the ABIP reference project&apos;s layered FastAPI + React structure while keeping the Product Bible as the domain source of truth.
 
@@ -2767,7 +3417,7 @@ A deterministic, explainable MVP for recommending mappings between source and de
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
 - Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory audit trail.
-- Three example JSON requests for testing: direct mappings, aliases and transforms, and relationship review.
+- Six upload-ready JSON examples for direct mappings, aliases and transformations, relationship review, and optional/required conversion failures.
 - JSON schema upload/editor. Analysis is advisory only and does not write production data.
 
 ## Run locally
@@ -2854,518 +3504,4 @@ cd frontend
 npm run build
 ```
 
-Deterministic rules are authoritative. This MVP does not use an LLM, perform production writes, or claim autonomous/production-ready migration.</file><file path="ui_test_samples/01_direct_mapping.json">{
-  &quot;source_schema&quot;: {
-    &quot;name&quot;: &quot;Northstar CRM&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;companies&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;website&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      },
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;company_id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;foreign_key&quot;: &quot;companies.id&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: [
-      {
-        &quot;name&quot;: &quot;contact_company&quot;,
-        &quot;source_table&quot;: &quot;contacts&quot;,
-        &quot;source_field&quot;: &quot;company_id&quot;,
-        &quot;target_table&quot;: &quot;companies&quot;,
-        &quot;target_field&quot;: &quot;id&quot;
-      }
-    ]
-  },
-  &quot;destination_schema&quot;: {
-    &quot;name&quot;: &quot;Unified CRM&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;companies&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;website&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      },
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;company_id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;foreign_key&quot;: &quot;companies.id&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: [
-      {
-        &quot;name&quot;: &quot;contact_company&quot;,
-        &quot;source_table&quot;: &quot;contacts&quot;,
-        &quot;source_field&quot;: &quot;company_id&quot;,
-        &quot;target_table&quot;: &quot;companies&quot;,
-        &quot;target_field&quot;: &quot;id&quot;
-      }
-    ]
-  },
-  &quot;sample_rows&quot;: {
-    &quot;companies&quot;: [
-      {
-        &quot;id&quot;: 31,
-        &quot;name&quot;: &quot;Juniper Works&quot;,
-        &quot;website&quot;: &quot;https://juniper.example&quot;
-      },
-      {
-        &quot;id&quot;: 32,
-        &quot;name&quot;: &quot;Blue Oak Studio&quot;,
-        &quot;website&quot;: null
-      }
-    ],
-    &quot;contacts&quot;: [
-      {
-        &quot;id&quot;: 401,
-        &quot;email&quot;: &quot;samira@example.test&quot;,
-        &quot;company_id&quot;: 31
-      },
-      {
-        &quot;id&quot;: 402,
-        &quot;email&quot;: &quot;devon@example.test&quot;,
-        &quot;company_id&quot;: 32
-      }
-    ]
-  },
-  &quot;aliases&quot;: {}
-}</file><file path="ui_test_samples/02_aliases_and_transforms.json">{
-  &quot;source_schema&quot;: {
-    &quot;name&quot;: &quot;Salesforce Export&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;customer&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;customer_id&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;email_address&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          {
-            &quot;name&quot;: &quot;created_on&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          {
-            &quot;name&quot;: &quot;lifecycle_stage&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;destination_schema&quot;: {
-    &quot;name&quot;: &quot;Customer Platform&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;customer&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          {
-            &quot;name&quot;: &quot;created_at&quot;,
-            &quot;type&quot;: &quot;datetime&quot;
-          },
-          {
-            &quot;name&quot;: &quot;status&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;default&quot;: &quot;new&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;sample_rows&quot;: {
-    &quot;customer&quot;: [
-      {
-        &quot;customer_id&quot;: &quot;204&quot;,
-        &quot;email_address&quot;: &quot; alex@example.test &quot;,
-        &quot;created_on&quot;: &quot;2024-06-02T09:30:00&quot;
-      },
-      {
-        &quot;customer_id&quot;: &quot;205&quot;,
-        &quot;email_address&quot;: &quot;lee@example.test&quot;,
-        &quot;created_on&quot;: &quot;2024-06-04T15:10:00&quot;
-      }
-    ]
-  },
-  &quot;aliases&quot;: {
-    &quot;customer.id&quot;: [
-      &quot;customer.customer_id&quot;
-    ],
-    &quot;customer.email&quot;: [
-      &quot;customer.email_address&quot;
-    ],
-    &quot;customer.created_at&quot;: [
-      &quot;customer.created_on&quot;
-    ]
-  }
-}</file><file path="ui_test_samples/03_review_required_relationship.json">{
-  &quot;source_schema&quot;: {
-    &quot;name&quot;: &quot;Flat Service Export&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;organizations&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;org_code&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;org_name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          }
-        ]
-      },
-      {
-        &quot;name&quot;: &quot;people&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;person_code&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;full_name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;organization_label&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;destination_schema&quot;: {
-    &quot;name&quot;: &quot;Relational Service CRM&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;organizations&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          }
-        ]
-      },
-      {
-        &quot;name&quot;: &quot;people&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;full_name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;organization_id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;foreign_key&quot;: &quot;organizations.id&quot;
-          },
-          {
-            &quot;name&quot;: &quot;region_code&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: [
-      {
-        &quot;name&quot;: &quot;person_organization&quot;,
-        &quot;source_table&quot;: &quot;people&quot;,
-        &quot;source_field&quot;: &quot;organization_id&quot;,
-        &quot;target_table&quot;: &quot;organizations&quot;,
-        &quot;target_field&quot;: &quot;id&quot;
-      }
-    ]
-  },
-  &quot;sample_rows&quot;: {
-    &quot;organizations&quot;: [
-      {
-        &quot;org_code&quot;: &quot;ORG-A&quot;,
-        &quot;org_name&quot;: &quot;Cedar Grove&quot;
-      }
-    ],
-    &quot;people&quot;: [
-      {
-        &quot;person_code&quot;: 703,
-        &quot;full_name&quot;: &quot;Morgan Lee&quot;,
-        &quot;organization_label&quot;: &quot;Cedar Grove&quot;
-      }
-    ]
-  },
-  &quot;aliases&quot;: {
-    &quot;organizations.id&quot;: [
-      &quot;organizations.org_code&quot;
-    ],
-    &quot;organizations.name&quot;: [
-      &quot;organizations.org_name&quot;
-    ],
-    &quot;people.id&quot;: [
-      &quot;people.person_code&quot;
-    ]
-  }
-}</file><file path="ui_test_samples/04_review_required_relationship.json">{
-  &quot;source_schema&quot;: {
-    &quot;name&quot;: &quot;Export without relationship metadata&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;accounts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;account_code&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;account_name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          }
-        ]
-      },
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;contact_code&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;full_name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;account_code&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;destination_schema&quot;: {
-    &quot;name&quot;: &quot;Relational CRM&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;accounts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          }
-        ]
-      },
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;primary_key&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;full_name&quot;,
-            &quot;type&quot;: &quot;string&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true
-          },
-          {
-            &quot;name&quot;: &quot;account_id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;nullable&quot;: false,
-            &quot;required&quot;: true,
-            &quot;foreign_key&quot;: &quot;accounts.id&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: [
-      {
-        &quot;name&quot;: &quot;contact_account&quot;,
-        &quot;source_table&quot;: &quot;contacts&quot;,
-        &quot;source_field&quot;: &quot;account_id&quot;,
-        &quot;target_table&quot;: &quot;accounts&quot;,
-        &quot;target_field&quot;: &quot;id&quot;
-      }
-    ]
-  },
-  &quot;sample_rows&quot;: {
-    &quot;accounts&quot;: [
-      {
-        &quot;account_code&quot;: 120,
-        &quot;account_name&quot;: &quot;Cedar Grove&quot;
-      }
-    ],
-    &quot;contacts&quot;: [
-      {
-        &quot;contact_code&quot;: 804,
-        &quot;full_name&quot;: &quot;Morgan Lee&quot;,
-        &quot;account_code&quot;: 120
-      }
-    ]
-  },
-  &quot;aliases&quot;: {
-    &quot;accounts.id&quot;: [
-      &quot;accounts.account_code&quot;
-    ],
-    &quot;accounts.name&quot;: [
-      &quot;accounts.account_name&quot;
-    ],
-    &quot;contacts.id&quot;: [
-      &quot;contacts.contact_code&quot;
-    ],
-    &quot;contacts.account_id&quot;: [
-      &quot;contacts.account_code&quot;
-    ]
-  }
-}</file><file path="ui_test_samples/README.md"># UI test JSON samples
-
-Use the frontend&apos;s **Upload JSON** control to load any of these request files, then select **Run analysis**.
-
-- `01_direct_mapping.json` — matching field names/types and a preserved relationship. Expected: **READY**, direct mappings.
-- `02_aliases_and_transforms.json` — known aliases, string-to-integer/date conversions, a destination default, and whitespace in a sample. Expected: transformation steps and evidence.
-- `03_review_required_relationship.json` — required target fields are unresolved, and a relationship cannot be verified. Expected: **BLOCKED**.
-- `04_review_required_relationship.json` — all required target fields have mappings, but source relationship metadata is missing. Expected: **REVIEW_REQUIRED** (not blocked).
-
-These are request payloads for `POST /api/migrations/analyze`, not complete migration instructions. The app only analyzes schemas; it does not write or migrate production data.
-
-- `04_review_required_relationship.json` — same relationship mismatch, with a default for the otherwise unresolved required region. Expected: **REVIEW_REQUIRED** because required coverage is complete but the destination relationship is not preserved.</file></files></repomix>
+Deterministic rules are authoritative. This MVP does not use an LLM, perform production writes, or claim autonomous/production-ready migration.</file></files></repomix>

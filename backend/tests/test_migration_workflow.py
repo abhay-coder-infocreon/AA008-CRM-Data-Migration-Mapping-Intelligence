@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -215,3 +218,26 @@ def test_unconvertible_required_sample_blocks_migration():
     assert "required target" in conversion_issue["message"]
     assert "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION" in result["triggered_rules"]
     assert "REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT" not in result["triggered_rules"]
+
+
+def test_conversion_failure_ui_samples_have_expected_decisions():
+    sample_dir = Path(__file__).resolve().parents[2] / "ui_test_samples"
+    cases = [
+        ("05_optional_conversion_failure_review.json", "REVIEW_REQUIRED", "warning", 1.0),
+        ("06_required_conversion_failure_blocked.json", "BLOCKED", "error", 0.0),
+    ]
+
+    for filename, expected_status, expected_severity, expected_coverage in cases:
+        request = json.loads((sample_dir / filename).read_text(encoding="utf-8"))
+        response = client.post("/api/migrations/analyze", json=request)
+
+        assert response.status_code == 200
+        result = response.json()
+        issue = next(
+            item
+            for item in result["validation"]["issues"]
+            if item["code"] == "SAMPLE_CONVERSION_FAILED"
+        )
+        assert result["status"] == expected_status
+        assert issue["severity"] == expected_severity
+        assert result["validation"]["required_coverage"] == expected_coverage

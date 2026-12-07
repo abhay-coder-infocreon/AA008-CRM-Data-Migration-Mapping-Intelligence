@@ -1,0 +1,53 @@
+{
+  "source_schema": {
+    "name": "Legacy CRM Export",
+    "tables": [
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "legacy_id",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "New CRM",
+    "tables": [
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "sample_rows": {
+    "contacts": [
+      {
+        "legacy_id": "not-a-number",
+        "email": "taylor@example.test"
+      }
+    ]
+  },
+  "aliases": {
+    "contacts.id": [
+      "contacts.legacy_id"
+    ]
+  }
+}
