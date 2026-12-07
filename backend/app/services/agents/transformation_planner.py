@@ -74,6 +74,7 @@ def plan_transformations(
                     preview_note=preview_error or (
                         None if samples else "No sample values were supplied for this field."
                     ),
+                    preview_error=preview_error,
                 )
             )
         elif mapping.status == "DEFAULT":
@@ -108,6 +109,7 @@ def plan_transformations(
                             sample_outputs=outputs,
                             preview_available=bool(values) and preview_error is None,
                             preview_note=preview_error,
+                            preview_error=preview_error,
                         )
                     )
     return steps

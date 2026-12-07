@@ -134,6 +134,7 @@ class TransformationStep(BaseModel):
     sample_outputs: list[Any] = Field(default_factory=list)
     preview_available: bool = False
     preview_note: str | None = None
+    preview_error: str | None = None
 
 
 class ValidationIssue(BaseModel):

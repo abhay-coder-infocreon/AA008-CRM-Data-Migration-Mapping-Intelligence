@@ -99,7 +99,9 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
             or ["No conversions, defaults, or normalizations were required by the configured rules."],
         )
     )
-    context.validation_results = validate_mappings(request, context.mapping_candidates)
+    context.validation_results = validate_mappings(
+        request, context.mapping_candidates, context.transformation_plan
+    )
     context.agent_outputs.append(
         AgentOutput(
             agent="Validation Agent",
@@ -137,25 +139,60 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
         context.mapping_candidates, context.validation_results
     )
     context.final_recommendation = {"status": status, "score": score, "summary": summary}
+    conversion_failures = [
+        issue
+        for issue in context.validation_results.issues
+        if issue.code == "SAMPLE_CONVERSION_FAILED"
+    ]
+    blocking_conversion_failures = [
+        issue for issue in conversion_failures if issue.severity == "error"
+    ]
+    if context.validation_results.required_coverage < 1:
+        decision_reason = (
+            "Blocked because sample conversion failed for required target field(s): "
+            + ", ".join(
+                issue.target_fields[0]
+                for issue in blocking_conversion_failures
+                if issue.target_fields
+            )
+            + ". Correct the source values before migration."
+            if blocking_conversion_failures
+            else "Blocked because at least one required target field has no safe mapping or default."
+        )
+    elif conversion_failures:
+        decision_reason = (
+            "Human review is required because sample conversion failed for optional target "
+            "field(s): "
+            + ", ".join(
+                issue.target_fields[0]
+                for issue in conversion_failures
+                if issue.target_fields
+            )
+            + ". Confirm or correct those source values."
+        )
+    elif status == "REVIEW_REQUIRED":
+        decision_reason = (
+            "Human review is required because a relationship is not verified or a field "
+            "mapping is ambiguous/unsafe."
+        )
+    else:
+        decision_reason = (
+            "No required-field gaps, unresolved relationships, or unsafe mappings were found."
+        )
+
     context.agent_outputs.append(
         AgentOutput(
             agent="Migration Decision Agent",
             summary=f"{status}: {summary}",
             evidence_count=len(context.mapping_candidates) + len(context.validation_results.issues),
             details=[
-                (
-                    "Blocked because at least one required target field has no safe mapping or default."
-                    if context.validation_results.required_coverage < 1
-                    else (
-                        "Human review is required because a relationship is not verified or a field mapping is ambiguous/unsafe."
-                        if status == "REVIEW_REQUIRED"
-                        else "No required-field gaps, unresolved relationships, or unsafe mappings were found."
-                    )
-                ),
+                decision_reason,
                 (
                     f"Decision inputs: {context.validation_results.required_targets_covered}/"
                     f"{context.validation_results.required_targets} required fields covered; "
                     f"{context.validation_results.relationship_conflicts} relationship conflict(s); "
+                    f"{sum(issue.code == 'SAMPLE_CONVERSION_FAILED' for issue in context.validation_results.issues)} "
+                    "sample conversion failure(s); "
                     f"{sum(mapping.status == 'REVIEW' for mapping in context.mapping_candidates)} "
                     "field mapping(s) marked for review."
                 ),
@@ -176,6 +213,10 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
         f"{context.validation_results.relationship_conflicts} destination relationship(s) "
         "could not be verified against source metadata."
     )
+    if conversion_failures:
+        explanation += " Sample conversion findings: " + " ".join(
+            issue.message for issue in conversion_failures
+        )
     context.explanation = explanation
     executed_at = datetime.now(timezone.utc).isoformat()
     audit = AuditRecord(

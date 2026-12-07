@@ -151,6 +151,10 @@ td strong { color: #2b3d31; font-size: 10px; font-weight: 600; }
 .issue { display: flex; align-items: start; gap: 8px; padding: 8px; background: #fff8f1; border-radius: 5px; }
 .issue-icon { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 100%; color: #9e6d23; background: #f7e3be; font-size: 9px; font-weight: 700; }
 .issue strong { font-size: 8px; text-transform: capitalize; color: #735a36; }
+.issue-severity { margin-left: 4px; color: #9b7a44; font-size: 7px; text-transform: uppercase; }
+.issue.error { background: #fff1ee; }
+.issue.error .issue-icon { color: #9b473a; background: #f5d6d0; }
+.issue.error strong, .issue.error .issue-severity { color: #93483e; }
 .issue p { font-size: 9px; color: #887a65; margin: 3px 0 0; line-height: 1.45; }
 .small-empty { padding: 12px 5px; color: #8b978e; font-size: 10px; }
 .explanation-card { display: flex; gap: 13px; padding: 18px; margin-top: 14px; background: #f7faf7; }

@@ -160,7 +160,58 @@ def test_unconvertible_sample_is_explained_without_fabricating_preview():
     preview = result["transformation_plan"][0]
 
     assert response.status_code == 200
+    assert result["status"] == "REVIEW_REQUIRED"
     assert preview["preview_available"] is False
     assert preview["sample_outputs"] == []
     assert "could not be processed" in preview["preview_note"]
     assert "Confirm the source value format" in result["agent_outputs"][2]["details"][0]
+    conversion_issue = next(
+        issue
+        for issue in result["validation"]["issues"]
+        if issue["code"] == "SAMPLE_CONVERSION_FAILED"
+    )
+    assert conversion_issue["severity"] == "warning"
+    assert conversion_issue["target_fields"] == ["contacts.id"]
+    assert "not-a-number" in conversion_issue["message"]
+    assert result["validation"]["review_count"] == 1
+    assert result["agent_outputs"][3]["evidence_count"] == 1
+    assert "Sample conversion failed" in result["summary"]
+    assert "not-a-number" in result["explanation"]
+    assert "OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW" in result["triggered_rules"]
+
+
+def test_unconvertible_required_sample_blocks_migration():
+    response = client.post(
+        "/api/migrations/analyze",
+        json={
+            "source_schema": {
+                "name": "source",
+                "tables": [{"name": "contacts", "columns": [{"name": "legacy_id", "type": "string"}]}],
+            },
+            "destination_schema": {
+                "name": "target",
+                "tables": [
+                    {
+                        "name": "contacts",
+                        "columns": [{"name": "id", "type": "integer", "required": True}],
+                    }
+                ],
+            },
+            "sample_rows": {"contacts": [{"legacy_id": "not-a-number"}]},
+            "aliases": {"contacts.id": ["contacts.legacy_id"]},
+        },
+    )
+    result = response.json()
+
+    assert response.status_code == 200
+    assert result["status"] == "BLOCKED"
+    assert result["validation"]["required_coverage"] == 0
+    conversion_issue = next(
+        issue
+        for issue in result["validation"]["issues"]
+        if issue["code"] == "SAMPLE_CONVERSION_FAILED"
+    )
+    assert conversion_issue["severity"] == "error"
+    assert "required target" in conversion_issue["message"]
+    assert "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION" in result["triggered_rules"]
+    assert "REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT" not in result["triggered_rules"]

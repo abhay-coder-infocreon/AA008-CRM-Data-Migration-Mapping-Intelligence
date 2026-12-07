@@ -33,6 +33,7 @@ export type TransformationStep = {
   sample_outputs: unknown[];
   preview_available: boolean;
   preview_note: string | null;
+  preview_error: string | null;
 };
 
 export type ValidationIssue = {

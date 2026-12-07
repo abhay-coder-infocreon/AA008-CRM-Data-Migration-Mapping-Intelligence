@@ -229,7 +229,7 @@ function App() {
                 <section className="card">
                   <SectionHeading eyebrow="RULES 5 · 6" title="Validation & constraint summary" count={result.validation.issues.length} />
                   <div className="validation-overview"><div><strong>{result.validation.required_targets_covered}/{result.validation.required_targets}</strong><span>required targets covered</span></div><div><strong>{result.validation.relationship_count - result.validation.relationship_conflicts}/{result.validation.relationship_count}</strong><span>relationships verified</span></div></div>
-                  {result.validation.issues.length ? <div className="issue-list">{result.validation.issues.map((issue, index) => <div className="issue" key={`${issue.code}-${index}`}><span className="issue-icon">!</span><div><strong>{issue.code.replace(/_/g, ' ')}</strong><p>{issue.message}</p></div></div>)}</div> : <EmptyState>Required coverage and relationship checks passed.</EmptyState>}
+                  {result.validation.issues.length ? <div className="issue-list">{result.validation.issues.map((issue, index) => <div className={`issue ${statusClass(issue.severity)}`} key={`${issue.code}-${index}`}><span className="issue-icon">!</span><div><strong>{issue.code.replace(/_/g, ' ')} <span className="issue-severity">{issue.severity}</span></strong><p>{issue.message}</p></div></div>)}</div> : <EmptyState>Required coverage and relationship checks passed.</EmptyState>}
                 </section>
               </div>
 
@@ -297,9 +297,9 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
           <section className="audit-detail-section">
             <h3>Validation &amp; constraint summary ({validation.issues.length})</h3>
             <div className="validation-overview"><div><strong>{validation.required_targets_covered}/{validation.required_targets}</strong><span>required targets covered</span></div><div><strong>{validation.relationship_count - validation.relationship_conflicts}/{validation.relationship_count}</strong><span>relationships verified</span></div></div>
-            {validation.issues.length ? <div className="issue-list">{validation.issues.map((issue, index) => <div className="issue" key={`${issue.code}-${index}`}>
+            {validation.issues.length ? <div className="issue-list">{validation.issues.map((issue, index) => <div className={`issue ${statusClass(issue.severity)}`} key={`${issue.code}-${index}`}>
               <span className="issue-icon">!</span>
-              <div><strong>{issue.code.replace(/_/g, ' ')}</strong><p>{issue.message}</p><small>Target fields: {issue.target_fields.join(', ')}</small></div>
+              <div><strong>{issue.code.replace(/_/g, ' ')} <span className="issue-severity">{issue.severity}</span></strong><p>{issue.message}</p><small>Target fields: {issue.target_fields.join(', ')}</small></div>
             </div>)}</div> : <EmptyState>No validation issues were found.</EmptyState>}
             {entry.errors.length > 0 && <div className="issue-list">{entry.errors.map((error, index) => <div className="issue" key={`error-${index}`}><span className="issue-icon">!</span><p>{error}</p></div>)}</div>}
           </section>
@@ -446,6 +446,8 @@ function describeRule(rule: string) {
     CONFIGURED_TARGET_DEFAULT: 'No source match → use configured target default',
     OPTIONAL_TARGET_LEFT_UNMAPPED: 'Optional target without a source → left unmapped',
     REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT: 'Required target without a safe mapping/default → blocked',
+    REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION: 'Sample conversion failed for required target → blocked',
+    OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW: 'Sample conversion failed for optional target → human review',
     UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW: 'Target relationship missing from source metadata → review',
     AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW: 'Ambiguous or unsafe field match → human review',
   };

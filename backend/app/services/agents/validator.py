@@ -2,6 +2,7 @@ from app.models.schemas import (
     MappingRecommendation,
     MigrationRequest,
     Relationship,
+    TransformationStep,
     ValidationIssue,
     ValidationResults,
 )
@@ -32,7 +33,9 @@ def _source_relationship_exists(
 
 
 def validate_mappings(
-    request: MigrationRequest, mappings: list[MappingRecommendation]
+    request: MigrationRequest,
+    mappings: list[MappingRecommendation],
+    transformation_plan: list[TransformationStep],
 ) -> ValidationResults:
     destination_columns = {
         f"{table.name}.{column.name}": column
@@ -58,6 +61,33 @@ def validate_mappings(
                     target_fields=[key],
                 )
             )
+
+    failed_conversions: set[str] = set()
+    for step in transformation_plan:
+        if not step.preview_error:
+            continue
+        failed_conversions.add(step.target_field)
+        target_column = destination_columns.get(step.target_field)
+        is_required = bool(
+            target_column and (target_column.required or not target_column.nullable)
+        )
+        issues.append(
+            ValidationIssue(
+                code="SAMPLE_CONVERSION_FAILED",
+                severity="error" if is_required else "warning",
+                message=(
+                    f"Sample conversion failed for {'required' if is_required else 'optional'} "
+                    f"target {step.target_field} from {step.source_field or 'the supplied default'} "
+                    f"using {step.operation}. {step.preview_error} "
+                    + (
+                        "This required field must be corrected before migration."
+                        if is_required
+                        else "Confirm or correct these source values before migration."
+                    )
+                ),
+                target_fields=[step.target_field],
+            )
+        )
 
     relationship_conflicts = 0
     for relationship in request.destination_schema.relationships:
@@ -88,9 +118,19 @@ def validate_mappings(
                 )
             )
 
-    required_covered = len(required_fields) - sum(
-        issue.code == "REQUIRED_FIELD_UNRESOLVED" for issue in issues
-    )
+    unresolved_required = {
+        issue.target_fields[0]
+        for issue in issues
+        if issue.target_fields
+        and (
+            issue.code == "REQUIRED_FIELD_UNRESOLVED"
+            or (
+                issue.code == "SAMPLE_CONVERSION_FAILED"
+                and issue.severity == "error"
+            )
+        )
+    }
+    required_covered = len(required_fields) - len(unresolved_required)
     return ValidationResults(
         required_targets=len(required_fields),
         required_targets_covered=required_covered,
@@ -99,7 +139,8 @@ def validate_mappings(
             mapping.status in {"DIRECT_MAP", "TRANSFORM", "DEFAULT"} for mapping in mappings
         ),
         review_count=sum(mapping.status == "REVIEW" for mapping in mappings)
-        + sum(issue.code == "RELATIONSHIP_NOT_PRESERVED" for issue in issues),
+        + len(failed_conversions)
+        + relationship_conflicts,
         relationship_count=len(request.destination_schema.relationships),
         relationship_conflicts=relationship_conflicts,
         issues=issues,
