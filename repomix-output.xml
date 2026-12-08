@@ -15,12 +15,11 @@ or other automated processes.</purpose><file_format>The content is organized as 
 - Be aware that this file may contain sensitive information. Handle it with
   the same level of security as you would the original repository.</usage_guidelines><notes>- Some files may have been excluded based on .gitignore rules and Repomix&apos;s configuration
 - Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
-- Only files matching these patterns are included: **/*.py, **/*.tsx, **/*.ts, **/*.css, **/*.html, **/*.json, **/*.md, **/*.txt, **/Dockerfile, docker-compose.yml, .gitignore
+- Only files matching these patterns are included: .gitignore, **/*.py, **/*.tsx, **/*.ts, **/*.css, **/*.html, **/*.json, **/*.md, **/*.txt, **/Dockerfile, docker-compose.yml
 - Files matching patterns in .gitignore are excluded
 - Files matching default ignore patterns are excluded
 - Content has been formatted for parsing in xml style
 - Files are sorted by Git change count (files with more changes are at the bottom)</notes></file_summary><directory_structure>.gitignore
-AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md
 backend/app/__init__.py
 backend/app/data/__init__.py
 backend/app/data/scenarios.py
@@ -52,6 +51,9 @@ frontend/src/styles.css
 frontend/src/vite-env.d.ts
 frontend/tsconfig.json
 frontend/vite.config.ts
+md_files/02_Deterministic_AgenticAI_Architecture_Guide.md
+md_files/04_Workflow_Shared_Context_Explainability_Guide.md
+md_files/AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md
 README.md
 ui_test_samples/01_direct_mapping.json
 ui_test_samples/02_aliases_and_transforms.json
@@ -59,134 +61,400 @@ ui_test_samples/03_review_required_relationship.json
 ui_test_samples/04_review_required_relationship.json
 ui_test_samples/05_optional_conversion_failure_review.json
 ui_test_samples/06_required_conversion_failure_blocked.json
-ui_test_samples/README.md</directory_structure><files>This section contains the contents of the repository&apos;s files.<file path="ui_test_samples/05_optional_conversion_failure_review.json">{
-  &quot;source_schema&quot;: {
-    &quot;name&quot;: &quot;Legacy CRM Export&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;legacy_id&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;destination_schema&quot;: {
-    &quot;name&quot;: &quot;New CRM&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;sample_rows&quot;: {
-    &quot;contacts&quot;: [
-      {
-        &quot;legacy_id&quot;: &quot;not-a-number&quot;,
-        &quot;email&quot;: &quot;taylor@example.test&quot;
-      }
-    ]
-  },
-  &quot;aliases&quot;: {
-    &quot;contacts.id&quot;: [
-      &quot;contacts.legacy_id&quot;
-    ]
-  }
-}</file><file path="ui_test_samples/06_required_conversion_failure_blocked.json">{
-  &quot;source_schema&quot;: {
-    &quot;name&quot;: &quot;Legacy CRM Export&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;legacy_id&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;destination_schema&quot;: {
-    &quot;name&quot;: &quot;New CRM&quot;,
-    &quot;tables&quot;: [
-      {
-        &quot;name&quot;: &quot;contacts&quot;,
-        &quot;columns&quot;: [
-          {
-            &quot;name&quot;: &quot;id&quot;,
-            &quot;type&quot;: &quot;integer&quot;,
-            &quot;required&quot;: true,
-            &quot;nullable&quot;: false
-          },
-          {
-            &quot;name&quot;: &quot;email&quot;,
-            &quot;type&quot;: &quot;string&quot;
-          }
-        ]
-      }
-    ],
-    &quot;relationships&quot;: []
-  },
-  &quot;sample_rows&quot;: {
-    &quot;contacts&quot;: [
-      {
-        &quot;legacy_id&quot;: &quot;not-a-number&quot;,
-        &quot;email&quot;: &quot;taylor@example.test&quot;
-      }
-    ]
-  },
-  &quot;aliases&quot;: {
-    &quot;contacts.id&quot;: [
-      &quot;contacts.legacy_id&quot;
-    ]
-  }
-}</file><file path=".gitignore"># Python environments and generated files
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.coverage
-htmlcov/
+ui_test_samples/README.md</directory_structure><files>This section contains the contents of the repository&apos;s files.<file path="md_files/02_Deterministic_AgenticAI_Architecture_Guide.md"># RealRails Batch 2 — Deterministic Agentic AI Architecture Guide
+## Purpose
 
-# Node dependencies and build output
-node_modules/
-dist/
-npm-debug.log*
+This is the standard Phase 1 engineering contract for all approved case studies.
 
-# Local environment and editor files
-.env
-.env.*
-!.env.example
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db</file><file path="AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md"># AA008 — CRM Data Migration Mapping Intelligence
+The domain changes.  
+The architecture remains consistent.
+
+---
+
+## Standard Architecture
+
+```text
+Business Input
+    ↓
+Input Validation / Adapter
+    ↓
+Context Builder
+    ↓
+Run-Scoped Shared Workflow Context
+    ↓
+Specialized Domain Agents
+    ↓
+Deterministic Rules / Scoring / Matching
+    ↓
+Decision / Recommendation Agent
+    ↓
+Structured Recommendation
+    ↓
+Explanation + Evidence
+    ↓
+Audit Trail
+    ↓
+Business UI
+```
+
+---
+
+## 1. Business Input
+
+Use a structured request model.
+
+Examples:
+
+- appointment request
+- vendor offer set
+- ticket
+- work order
+- invoice
+- project snapshot
+
+Validate required fields before agent execution.
+
+---
+
+## 2. Context Builder
+
+The Context Builder prepares the information required for one workflow run.
+
+Responsibilities may include:
+
+- normalize input
+- load seeded/reference data
+- derive safe calculated fields
+- initialize workflow ID
+- initialize agent-output container
+- initialize errors/status
+
+Do not put final business decision logic in the Context Builder.
+
+---
+
+## 3. Run-Scoped Shared Workflow Context
+
+Recommended high-level shape:
+
+```text
+workflow_id
+business_input
+validated_input
+shared_context
+agent_outputs
+final_recommendation
+explanation
+audit_reference
+errors
+```
+
+Case-specific fields may live inside `shared_context` and `agent_outputs`.
+
+This context exists for the current workflow run.
+
+Do not call it long-term memory.
+
+---
+
+## 4. Specialized Domain Agents
+
+Each agent must have:
+
+- one clear responsibility
+- defined input
+- defined output
+- limited decision boundary
+- traceable execution
+
+Avoid agents that merely rename data.
+
+A useful agent should perform meaningful domain analysis, validation, scoring, matching, or classification.
+
+---
+
+## 5. Deterministic Rules
+
+Rules should be:
+
+- explicit
+- repeatable
+- testable
+- explainable
+- represented in code or configuration
+
+Examples:
+
+```text
+IF required information missing
+THEN REQUEST_MORE_INFO
+
+IF risk_score &gt;= configured threshold
+THEN REVIEW
+
+IF candidate violates hard constraint
+THEN remove candidate
+```
+
+The same valid input + same rules should produce the same result.
+
+---
+
+## 6. Decision / Recommendation Agent
+
+The Decision Agent:
+
+- reads prior agent outputs
+- applies final precedence/weighting
+- produces one structured recommendation
+- returns reasons/evidence
+
+Recommended output pattern:
+
+```json
+{
+  &quot;status&quot;: &quot;RECOMMENDED_ACTION&quot;,
+  &quot;score&quot;: 82,
+  &quot;reasons&quot;: [&quot;...&quot;],
+  &quot;evidence&quot;: [&quot;...&quot;],
+  &quot;review_required&quot;: false
+}
+```
+
+The exact fields should fit the Product Bible.
+
+---
+
+## 7. Explanation
+
+Explanation must be derived from actual execution evidence.
+
+It may use deterministic templates in Phase 1.
+
+It must not invent facts.
+
+---
+
+## 8. Audit
+
+Minimum audit information:
+
+```text
+workflow_id
+timestamp
+input reference
+agent execution order
+major agent outputs
+triggered rules
+final recommendation
+error/fallback status
+```
+
+An in-memory audit store is acceptable for Phase 1.
+
+---
+
+## 9. Default Technical Stack
+
+Preferred common stack:
+
+### Backend
+- Python 3.11+
+- FastAPI
+- Pydantic
+- pytest
+
+### Frontend
+- React
+- Vite
+- TypeScript
+
+### Data
+- seeded JSON/Python data for simple cases
+- SQLite only when simple persistence materially helps the Product Bible
+
+The objective is consistency and learning, not infrastructure complexity.
+
+---
+
+## 10. Required Boundary
+
+Phase 1 does **not** require:
+
+- LangGraph
+- LLMs
+- RAG
+- vector DB
+- MCP
+- knowledge graph
+- long-term memory
+- Kubernetes
+- production enterprise integration
+
+Those are not signs of quality when the Product Bible does not require them.</file><file path="md_files/04_Workflow_Shared_Context_Explainability_Guide.md"># RealRails Batch 2 — Workflow, Shared Context &amp; Explainability Guide
+## Purpose
+
+Use this guide in Phase 1.2 to make the working application explain its own Agentic AI flow.
+
+---
+
+## What the Reviewer Must Understand
+
+The application should make it possible to answer:
+
+1. What business input started the workflow?
+2. Which agents executed?
+3. What does each agent do?
+4. What did each agent read?
+5. What did each agent produce?
+6. How did the shared context change?
+7. Which deterministic rules influenced the result?
+8. Where was the final recommendation made?
+9. Why was that recommendation produced?
+10. Where is the audit evidence?
+
+---
+
+## Required Concept
+
+Use the term:
+
+&gt; **Run-scoped shared workflow context**
+
+It is the structured state used during one workflow execution.
+
+It is not automatically:
+
+- long-term memory
+- semantic memory
+- persistent agent memory
+- an AI brain
+
+---
+
+## Recommended Context View
+
+A case may expose:
+
+```text
+workflow_id
+business_input
+validated_input
+
+shared_context
+  ├─ reference/domain data
+  ├─ calculated fields
+  └─ current workflow status
+
+agent_outputs
+  ├─ agent_a
+  ├─ agent_b
+  ├─ agent_c
+  └─ ...
+
+final_recommendation
+explanation
+audit_reference
+errors
+```
+
+Only show fields that actually exist.
+
+---
+
+## Recommended UI Patterns
+
+Use one simple pattern or combination:
+
+- agent execution timeline
+- workflow console
+- expandable agent cards
+- shared-context panel
+- decision-evidence panel
+- audit panel
+
+The UI should be functional, not theatrical.
+
+Avoid creating a separate animated HTML learning assignment.
+
+---
+
+## Agent Card Minimum
+
+A reviewer should be able to see:
+
+```text
+Agent Name
+Responsibility
+Input Used
+Output Produced
+Status
+Evidence / Rule Result
+```
+
+Do not pretend agents are natural-language chat participants unless that is actually implemented.
+
+---
+
+## Explanation Rules
+
+Explanation should be derived from:
+
+- agent outputs
+- triggered rules
+- scores
+- matched evidence
+- missing-data flags
+- decision result
+
+In Phase 1, deterministic explanation templates are sufficient.
+
+Do not invent evidence.
+
+---
+
+## Audit Rules
+
+Audit should allow a reviewer to trace:
+
+```text
+Input
+→ Execution
+→ Agent Outputs
+→ Rule Triggers
+→ Final Recommendation
+```
+
+An in-memory audit is acceptable for the MVP if clearly stated.
+
+---
+
+## Product Bible Alignment
+
+The Product Bible controls:
+
+- agent names/responsibilities
+- domain fields
+- rule meaning
+- decision output
+- evidence requirements
+
+The generic workflow view must adapt to the selected case.
+
+Do not force every project to display identical domain content.
+
+---
+
+## Completion Check
+
+- [ ] actual agents are visible
+- [ ] execution order is accurate
+- [ ] shared context is visible or inspectable
+- [ ] rule/evidence is visible
+- [ ] final recommendation is visible
+- [ ] explanation is evidence-based
+- [ ] audit reference exists
+- [ ] UI does not claim nonexistent functionality</file><file path="md_files/AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md"># AA008 — CRM Data Migration Mapping Intelligence
 ## RealRails Agentic AI Batch 2 — Product Bible
 
 &gt; **Role of this file:** This Product Bible is the domain source of truth for this case study.  
@@ -448,7 +716,28 @@ When this Product Bible is given to an AI assistant together with a RealRails Gi
 3. Use the **generic RealRails feeder documents** as the engineering method.
 4. Use the latest **Repomix** as the implementation truth.
 5. Use **ABIP only as an architecture-learning reference**.
-6. Do not invent unrelated features, agents, data, or future-phase technologies.</file><file path="backend/app/__init__.py"></file><file path="backend/app/data/__init__.py"></file><file path="backend/app/data/scenarios.py">from app.models.schemas import DemoScenario
+6. Do not invent unrelated features, agents, data, or future-phase technologies.</file><file path=".gitignore"># Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node dependencies and build output
+node_modules/
+dist/
+npm-debug.log*
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db</file><file path="backend/app/__init__.py"></file><file path="backend/app/data/__init__.py"></file><file path="backend/app/data/scenarios.py">from app.models.schemas import DemoScenario
 
 
 SCENARIOS = [
@@ -1467,20 +1756,113 @@ export default defineConfig({ plugins: [react()] });</file><file path="ui_test_s
       &quot;contacts.account_code&quot;
     ]
   }
-}</file><file path="ui_test_samples/README.md"># UI test JSON samples
-
-Use the frontend&apos;s **Upload JSON** control to load any of these request files, then select **Run analysis**.
-
-- `01_direct_mapping.json` — matching field names/types and a preserved relationship. Expected: **READY**, direct mappings.
-- `02_aliases_and_transforms.json` — known aliases, string-to-integer/date conversions, a destination default, and whitespace in a sample. Expected: transformation steps and evidence.
-- `03_review_required_relationship.json` — required target fields are unresolved, and a relationship cannot be verified. Expected: **BLOCKED**.
-- `04_review_required_relationship.json` — all required target fields have mappings, but source relationship metadata is missing. Expected: **REVIEW_REQUIRED** (not blocked).
-- `05_optional_conversion_failure_review.json` — an optional integer target is matched to non-numeric text. Expected: **REVIEW_REQUIRED** with a `SAMPLE_CONVERSION_FAILED` warning.
-- `06_required_conversion_failure_blocked.json` — the same invalid sample targets a required integer field. Expected: **BLOCKED** with a `SAMPLE_CONVERSION_FAILED` error.
-
-These are request payloads for `POST /api/migrations/analyze`, not complete migration instructions. The app only analyzes schemas; it does not write or migrate production data.
-
-- `04_review_required_relationship.json` — same relationship mismatch, with a default for the otherwise unresolved required region. Expected: **REVIEW_REQUIRED** because required coverage is complete but the destination relationship is not preserved.</file><file path="backend/app/models/schemas.py">from __future__ import annotations
+}</file><file path="ui_test_samples/05_optional_conversion_failure_review.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Legacy CRM Export&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;legacy_id&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;New CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;sample_rows&quot;: {
+    &quot;contacts&quot;: [
+      {
+        &quot;legacy_id&quot;: &quot;not-a-number&quot;,
+        &quot;email&quot;: &quot;taylor@example.test&quot;
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;contacts.id&quot;: [
+      &quot;contacts.legacy_id&quot;
+    ]
+  }
+}</file><file path="ui_test_samples/06_required_conversion_failure_blocked.json">{
+  &quot;source_schema&quot;: {
+    &quot;name&quot;: &quot;Legacy CRM Export&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;legacy_id&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;destination_schema&quot;: {
+    &quot;name&quot;: &quot;New CRM&quot;,
+    &quot;tables&quot;: [
+      {
+        &quot;name&quot;: &quot;contacts&quot;,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;id&quot;,
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;required&quot;: true,
+            &quot;nullable&quot;: false
+          },
+          {
+            &quot;name&quot;: &quot;email&quot;,
+            &quot;type&quot;: &quot;string&quot;
+          }
+        ]
+      }
+    ],
+    &quot;relationships&quot;: []
+  },
+  &quot;sample_rows&quot;: {
+    &quot;contacts&quot;: [
+      {
+        &quot;legacy_id&quot;: &quot;not-a-number&quot;,
+        &quot;email&quot;: &quot;taylor@example.test&quot;
+      }
+    ]
+  },
+  &quot;aliases&quot;: {
+    &quot;contacts.id&quot;: [
+      &quot;contacts.legacy_id&quot;
+    ]
+  }
+}</file><file path="backend/app/models/schemas.py">from __future__ import annotations
 
 from typing import Any, Literal
 
@@ -1642,6 +2024,10 @@ class AgentOutput(BaseModel):
     summary: str
     evidence_count: int
     details: list[str] = Field(default_factory=list)
+    responsibility: str = &quot;&quot;
+    input_summary: list[str] = Field(default_factory=list)
+    context_updates: list[str] = Field(default_factory=list)
+    output_artifact: str | None = None
 
 
 class AuditRecord(BaseModel):
@@ -1693,6 +2079,7 @@ class MigrationResult(BaseModel):
     triggered_rules: list[str]
     explanation: str
     audit_reference: str
+    errors: list[str] = Field(default_factory=list)
 
 
 class DemoScenario(BaseModel):
@@ -2059,6 +2446,11 @@ AUDIT_LOG: list[AuditRecord] = []
 
 def run_migration(request: MigrationRequest) -&gt; MigrationResult:
     workflow_id = str(uuid4())
+    source_field_count = sum(len(table.columns) for table in request.source_schema.tables)
+    destination_field_count = sum(
+        len(table.columns) for table in request.destination_schema.tables
+    )
+    sample_row_count = sum(len(rows) for rows in request.sample_rows.values())
     context = WorkflowContext(
         workflow_id=workflow_id,
         source_schema=request.source_schema,
@@ -2093,6 +2485,17 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
                     f&quot;source fields.&quot;
                 ),
             ],
+            responsibility=(
+                &quot;Profiles source and destination fields, types, constraints, relationships, &quot;
+                &quot;and supplied source sample values.&quot;
+            ),
+            input_summary=[
+                f&quot;source_schema: {len(request.source_schema.tables)} tables, {source_field_count} fields.&quot;,
+                f&quot;destination_schema: {len(request.destination_schema.tables)} tables, {destination_field_count} fields.&quot;,
+                f&quot;sample_rows: {sample_row_count} rows across {len(request.sample_rows)} tables.&quot;,
+            ],
+            context_updates=[&quot;schema_profile&quot;, &quot;agent_outputs&quot;],
+            output_artifact=&quot;schema_profile&quot;,
         )
     )
     context.mapping_candidates = map_fields(request)
@@ -2109,6 +2512,16 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
                 )
                 for mapping in context.mapping_candidates
             ],
+            responsibility=(
+                &quot;Matches candidate source and target fields by normalized name and configured &quot;
+                &quot;aliases, then assigns deterministic mapping status and confidence.&quot;
+            ),
+            input_summary=[
+                f&quot;source_schema + destination_schema: {source_field_count} source fields and {destination_field_count} target fields.&quot;,
+                f&quot;aliases: {len(request.aliases)} configured target field(s).&quot;,
+            ],
+            context_updates=[&quot;mapping_candidates&quot;, &quot;agent_outputs&quot;],
+            output_artifact=&quot;mapping_candidates&quot;,
         )
     )
     context.transformation_plan = plan_transformations(request, context.mapping_candidates)
@@ -2137,6 +2550,17 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
                 for step in context.transformation_plan
             ]
             or [&quot;No conversions, defaults, or normalizations were required by the configured rules.&quot;],
+            responsibility=(
+                &quot;Plans deterministic conversions, configured defaults, and sample-evidenced &quot;
+                &quot;normalizations, with previews only for supplied sample values.&quot;
+            ),
+            input_summary=[
+                f&quot;source_schema + destination_schema: {source_field_count} source fields and {destination_field_count} target fields.&quot;,
+                f&quot;mapping_candidates: {len(context.mapping_candidates)} target fields ({sum(mapping.status == &apos;TRANSFORM&apos; for mapping in context.mapping_candidates)} conversions and {sum(mapping.status == &apos;DEFAULT&apos; for mapping in context.mapping_candidates)} defaults).&quot;,
+                f&quot;sample_rows: {sample_row_count} rows available for transformation previews.&quot;,
+            ],
+            context_updates=[&quot;transformation_plan&quot;, &quot;agent_outputs&quot;],
+            output_artifact=&quot;transformation_plan&quot;,
         )
     )
     context.validation_results = validate_mappings(
@@ -2173,6 +2597,17 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
                     &quot;were verified against source metadata.&quot;
                 ),
             ],
+            responsibility=(
+                &quot;Checks required target coverage, sample conversion results, and destination &quot;
+                &quot;relationship preservation against source metadata.&quot;
+            ),
+            input_summary=[
+                f&quot;mapping_candidates: {len(context.mapping_candidates)} target field mappings.&quot;,
+                f&quot;transformation_plan: {len(context.transformation_plan)} planned step(s).&quot;,
+                f&quot;destination constraints: {context.validation_results.required_targets} required fields and {context.validation_results.relationship_count} relationships.&quot;,
+            ],
+            context_updates=[&quot;validation_results&quot;, &quot;agent_outputs&quot;],
+            output_artifact=&quot;validation_results&quot;,
         )
     )
     status, score, summary, rules = decide(
@@ -2238,6 +2673,16 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
                 ),
                 f&quot;Overall mapping confidence: {score:.0%}.&quot;,
             ],
+            responsibility=(
+                &quot;Applies deterministic decision precedence to mapping and validation results, &quot;
+                &quot;then returns a migration recommendation and average mapping confidence.&quot;
+            ),
+            input_summary=[
+                f&quot;mapping_candidates: {len(context.mapping_candidates)} target fields.&quot;,
+                f&quot;validation_results: {context.validation_results.required_targets_covered}/{context.validation_results.required_targets} required fields covered; {context.validation_results.relationship_conflicts} relationship conflict(s); {len(context.validation_results.issues)} issue(s).&quot;,
+            ],
+            context_updates=[&quot;final_recommendation&quot;, &quot;agent_outputs&quot;],
+            output_artifact=&quot;final_recommendation&quot;,
         )
     )
 
@@ -2296,7 +2741,1084 @@ def run_migration(request: MigrationRequest) -&gt; MigrationResult:
         triggered_rules=rules,
         explanation=explanation,
         audit_reference=audit.audit_reference,
-    )</file><file path="backend/tests/test_migration_workflow.py">import json
+        errors=context.errors,
+    )</file><file path="frontend/src/api.ts">export const API_BASE = import.meta.env.VITE_API_BASE_URL || &apos;http://localhost:8000&apos;;
+
+type MigrationTable = { name: string; columns: unknown[] };
+
+export type MigrationRequest = {
+  source_schema: { name: string; tables: MigrationTable[]; relationships?: unknown[] };
+  destination_schema: { name: string; tables: MigrationTable[]; relationships?: unknown[] };
+  sample_rows?: Record&lt;string, Record&lt;string, unknown&gt;[]&gt;;
+  aliases?: Record&lt;string, string[]&gt;;
+};
+
+export type Mapping = {
+  source_field: string | null;
+  target_field: string;
+  status: &apos;DIRECT_MAP&apos; | &apos;TRANSFORM&apos; | &apos;DEFAULT&apos; | &apos;UNMAPPED&apos; | &apos;REVIEW&apos;;
+  confidence: number;
+  evidence: string[];
+  transformation: string | null;
+  default_value: unknown;
+};
+
+export type AgentOutput = {
+  agent: string;
+  summary: string;
+  evidence_count: number;
+  details: string[];
+  responsibility: string;
+  input_summary: string[];
+  context_updates: string[];
+  output_artifact: string | null;
+};
+
+export type TransformationStep = {
+  source_field: string | null;
+  target_field: string;
+  operation: string;
+  reason: string;
+  sample_evidence: unknown[];
+  sample_outputs: unknown[];
+  preview_available: boolean;
+  preview_note: string | null;
+  preview_error: string | null;
+};
+
+export type ValidationIssue = {
+  code: string;
+  severity: string;
+  message: string;
+  target_fields: string[];
+};
+
+export type ValidationResults = {
+  required_targets: number;
+  required_targets_covered: number;
+  required_coverage: number;
+  compatible_mapping_count: number;
+  review_count: number;
+  relationship_count: number;
+  relationship_conflicts: number;
+  issues: ValidationIssue[];
+};
+
+export type SchemaProfile = {
+  source_table_count: number;
+  destination_table_count: number;
+  source_field_count: number;
+  destination_field_count: number;
+  source_relationship_count: number;
+  destination_relationship_count: number;
+  fields: {
+    field: string;
+    schema_side: &apos;source&apos; | &apos;destination&apos;;
+    declared_type: string;
+    nullable: boolean;
+    required: boolean;
+    primary_key: boolean;
+    foreign_key: string | null;
+    sample_count: number;
+    null_count: number;
+    distinct_count: number;
+    sample_values: unknown[];
+  }[];
+  relationships: {
+    schema_side: &apos;source&apos; | &apos;destination&apos;;
+    name: string;
+    source_table: string;
+    source_field: string;
+    target_table: string;
+    target_field: string;
+  }[];
+};
+
+export type AuditEntry = {
+  audit_reference: string;
+  workflow_id: string;
+  executed_at: string;
+  agent_sequence: string[];
+  agent_outputs: AgentOutput[];
+  triggered_rules: string[];
+  final_status: string;
+  final_recommendation: { status: string; score: number; summary: string };
+  source_schema_name: string;
+  destination_schema_name: string;
+  mapping_count: number;
+  mappings: Mapping[];
+  transformation_plan: TransformationStep[];
+  schema_profile: SchemaProfile;
+  validation: ValidationResults;
+  explanation: string;
+  errors: string[];
+};
+
+export type MigrationResult = {
+  workflow_id: string;
+  status: &apos;READY&apos; | &apos;REVIEW_REQUIRED&apos; | &apos;BLOCKED&apos;;
+  score: number;
+  summary: string;
+  mappings: Mapping[];
+  transformation_plan: TransformationStep[];
+  validation: ValidationResults;
+  schema_profile: SchemaProfile;
+  agent_outputs: AgentOutput[];
+  agent_sequence: string[];
+  triggered_rules: string[];
+  explanation: string;
+  audit_reference: string;
+  errors: string[];
+};
+
+async function requestJson&lt;T&gt;(path: string, init?: RequestInit): Promise&lt;T&gt; {
+  const response = await fetch(`${API_BASE}${path}`, init);
+  if (!response.ok) {
+    let detail = `Request failed (${response.status})`;
+    try {
+      const body = await response.json();
+      detail = typeof body.detail === &apos;string&apos; ? body.detail : JSON.stringify(body.detail ?? body);
+    } catch {
+      // Preserve the HTTP status message when the server does not return JSON.
+    }
+    throw new Error(detail);
+  }
+  return response.json() as Promise&lt;T&gt;;
+}
+
+export const analyzeMigration = (request: MigrationRequest) =&gt;
+  requestJson&lt;MigrationResult&gt;(&apos;/api/migrations/analyze&apos;, {
+    method: &apos;POST&apos;,
+    headers: { &apos;Content-Type&apos;: &apos;application/json&apos; },
+    body: JSON.stringify(request),
+  });
+
+export const getAudit = () =&gt; requestJson&lt;AuditEntry[]&gt;(&apos;/api/audit&apos;);</file><file path="frontend/src/App.tsx">import { ChangeEvent, useEffect, useState } from &apos;react&apos;;
+import {
+  analyzeMigration,
+  AgentOutput,
+  AuditEntry,
+  getAudit,
+  Mapping,
+  MigrationRequest,
+  MigrationResult,
+  SchemaProfile,
+  TransformationStep,
+} from &apos;./api&apos;;
+
+const statusClass = (status: string) =&gt; status.toLowerCase().replace(/_/g, &apos;-&apos;);
+
+function App() {
+  const [request, setRequest] = useState&lt;MigrationRequest | null&gt;(null);
+  const [resultRequest, setResultRequest] = useState&lt;MigrationRequest | null&gt;(null);
+  const [requestText, setRequestText] = useState(&apos;&apos;);
+  const [inputValid, setInputValid] = useState(true);
+  const [result, setResult] = useState&lt;MigrationResult | null&gt;(null);
+  const [audit, setAudit] = useState&lt;Awaited&lt;ReturnType&lt;typeof getAudit&gt;&gt;&gt;([]);
+  const [error, setError] = useState(&apos;&apos;);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() =&gt; {
+    getAudit()
+      .then(setAudit)
+      .catch((cause: Error) =&gt; setError(`Could not load audit history: ${cause.message}`));
+  }, []);
+
+  const uploadJson = async (event: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text()) as MigrationRequest;
+      if (!parsed.source_schema?.tables?.length || !parsed.destination_schema?.tables?.length) {
+        throw new Error(&apos;JSON must include source_schema and destination_schema tables.&apos;);
+      }
+      setRequest(parsed);
+      setResultRequest(null);
+      setRequestText(JSON.stringify(parsed, null, 2));
+      setInputValid(true);
+      setResult(null);
+      setError(&apos;&apos;);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : &apos;Unable to read the selected JSON file.&apos;);
+    } finally {
+      event.target.value = &apos;&apos;;
+    }
+  };
+
+  const runAnalysis = async () =&gt; {
+    if (!request || !inputValid) return;
+    const submittedRequest = request;
+    setLoading(true);
+    setError(&apos;&apos;);
+    try {
+      const analysis = await analyzeMigration(submittedRequest);
+      setResult(analysis);
+      setResultRequest(submittedRequest);
+      setAudit(await getAudit());
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : &apos;Analysis failed.&apos;);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateJson = (value: string) =&gt; {
+    setRequestText(value);
+    try {
+      setRequest(JSON.parse(value) as MigrationRequest);
+      setInputValid(true);
+      setError(&apos;&apos;);
+    } catch {
+      setInputValid(false);
+      setError(&apos;Input JSON is not valid yet. Correct it before running the analysis.&apos;);
+    }
+  };
+
+  return (
+    &lt;div className=&quot;app-shell&quot;&gt;
+      &lt;aside className=&quot;sidebar&quot;&gt;
+        &lt;a className=&quot;brand&quot; href=&quot;#&quot; aria-label=&quot;Migration Intelligence home&quot;&gt;
+          &lt;span className=&quot;brand-mark&quot;&gt;M&lt;/span&gt;
+          &lt;span&gt;migrate&lt;span className=&quot;brand-light&quot;&gt;wise&lt;/span&gt;&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;div className=&quot;side-label&quot;&gt;WORKSPACE&lt;/div&gt;
+        &lt;a className=&quot;nav-item active&quot; href=&quot;#overview&quot;&gt;&lt;span&gt;◫&lt;/span&gt; Migration overview&lt;/a&gt;
+        &lt;a className=&quot;nav-item&quot; href=&quot;#mapping&quot;&gt;&lt;span&gt;⇄&lt;/span&gt; Field mappings&lt;/a&gt;
+        &lt;a className=&quot;nav-item&quot; href=&quot;#audit&quot;&gt;&lt;span&gt;◷&lt;/span&gt; Audit history&lt;/a&gt;
+        &lt;div className=&quot;sidebar-bottom&quot;&gt;
+          &lt;span className=&quot;online-dot&quot; /&gt; Deterministic engine
+          &lt;small&gt;CRM MIGRATION MVP · PHASE 1&lt;/small&gt;
+        &lt;/div&gt;
+      &lt;/aside&gt;
+
+      &lt;main className=&quot;main-content&quot;&gt;
+        &lt;header className=&quot;topbar&quot;&gt;
+          &lt;div className=&quot;breadcrumb&quot;&gt;Workspace &lt;span&gt;/&lt;/span&gt; Schema migration&lt;/div&gt;
+          &lt;div className=&quot;top-status&quot;&gt;&lt;span className=&quot;online-dot&quot; /&gt; API connected&lt;/div&gt;
+        &lt;/header&gt;
+
+        &lt;div className=&quot;content-wrap&quot;&gt;
+          &lt;section className=&quot;page-heading&quot; id=&quot;overview&quot;&gt;
+            &lt;div&gt;
+              &lt;div className=&quot;eyebrow&quot;&gt;DATA OPERATIONS &lt;span&gt;·&lt;/span&gt; MAPPING WORKSPACE&lt;/div&gt;
+              &lt;h1&gt;Migration intelligence&lt;/h1&gt;
+              &lt;p&gt;Map source CRM fields to your target schema with deterministic recommendations and traceable evidence.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div className=&quot;heading-tag&quot;&gt;&lt;span className=&quot;online-dot&quot; /&gt; Rules-first analysis&lt;/div&gt;
+          &lt;/section&gt;
+
+          &lt;section className=&quot;workbench card&quot;&gt;
+            &lt;div className=&quot;section-title&quot;&gt;
+              &lt;div&gt;
+                &lt;h2&gt;Configure a mapping run&lt;/h2&gt;
+                &lt;p&gt;Upload your source and destination schema JSON to begin the analysis.&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div className=&quot;run-controls&quot;&gt;
+                &lt;label className=&quot;upload-button&quot;&gt;
+                  &lt;input type=&quot;file&quot; accept=&quot;.json,application/json&quot; onChange={uploadJson} /&gt;
+                  &lt;span&gt;↑&lt;/span&gt; Upload JSON
+                &lt;/label&gt;
+                &lt;button className=&quot;primary-button&quot; disabled={!request || !inputValid || loading} onClick={runAnalysis}&gt;
+                  {loading ? &lt;&gt;&lt;span className=&quot;spinner&quot; /&gt; Analyzing…&lt;/&gt; : &lt;&gt;Run analysis &lt;span&gt;→&lt;/span&gt;&lt;/&gt;}
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;details className=&quot;input-editor&quot;&gt;
+              &lt;summary&gt;Review or edit schema input &lt;span&gt;JSON · source, target, samples, aliases&lt;/span&gt;&lt;/summary&gt;
+              &lt;textarea
+                aria-label=&quot;Migration request JSON&quot;
+                value={requestText}
+                onChange={(event) =&gt; updateJson(event.target.value)}
+                spellCheck={false}
+              /&gt;
+            &lt;/details&gt;
+          &lt;/section&gt;
+
+          {error &amp;&amp; &lt;div className=&quot;error-banner&quot; role=&quot;alert&quot;&gt;&lt;strong&gt;Could not complete the request.&lt;/strong&gt; {error}&lt;/div&gt;}
+
+          {result ? (
+            &lt;&gt;
+              &lt;section className=&quot;summary-grid&quot; aria-label=&quot;Analysis summary&quot;&gt;
+                &lt;div className={`summary-card status-card ${statusClass(result.status)}`}&gt;
+                  &lt;div className=&quot;metric-label&quot;&gt;RECOMMENDATION&lt;/div&gt;
+                  &lt;div className=&quot;status-value&quot;&gt;&lt;span className=&quot;status-dot&quot; /&gt;{result.status.replace(/_/g, &apos; &apos;)}&lt;/div&gt;
+                  &lt;div className=&quot;metric-foot&quot;&gt;{result.summary}&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;MetricCard label=&quot;MAPPING CONFIDENCE&quot; value={`${Math.round(result.score * 100)}%`} foot=&quot;Average deterministic confidence&quot; /&gt;
+                &lt;MetricCard label=&quot;REQUIRED COVERAGE&quot; value={`${Math.round(result.validation.required_coverage * 100)}%`} foot={`${result.validation.required_targets_covered} of ${result.validation.required_targets} required fields`} /&gt;
+                &lt;MetricCard label=&quot;REVIEW ITEMS&quot; value={String(result.validation.review_count)} foot={`${result.validation.relationship_conflicts} relationship conflicts`} /&gt;
+              &lt;/section&gt;
+
+              {resultRequest &amp;&amp; &lt;WorkflowOverview request={resultRequest} result={result} /&gt;}
+
+              &lt;section className=&quot;card schema-card&quot;&gt;
+                &lt;SectionHeading eyebrow=&quot;SCHEMA ANALYZER OUTPUT&quot; title=&quot;Schema profile&quot; count={result.schema_profile.fields.length} /&gt;
+                &lt;div className=&quot;schema-summary&quot;&gt;
+                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.source_table_count}&lt;/strong&gt; source tables&lt;/span&gt;
+                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.source_field_count}&lt;/strong&gt; source fields&lt;/span&gt;
+                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.destination_table_count}&lt;/strong&gt; target tables&lt;/span&gt;
+                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.destination_field_count}&lt;/strong&gt; target fields&lt;/span&gt;
+                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.source_relationship_count}&lt;/strong&gt; source relationships&lt;/span&gt;
+                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.destination_relationship_count}&lt;/strong&gt; target relationships&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;table-scroll profile-scroll&quot;&gt;&lt;table&gt;
+                  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;SCHEMA&lt;/th&gt;&lt;th&gt;FIELD&lt;/th&gt;&lt;th&gt;TYPE&lt;/th&gt;&lt;th&gt;CONSTRAINTS&lt;/th&gt;&lt;th&gt;SAMPLE PROFILE&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                  &lt;tbody&gt;{result.schema_profile.fields.map((field) =&gt; &lt;tr key={`${field.schema_side}-${field.field}`}&gt;
+                    &lt;td&gt;&lt;span className={`schema-tag ${field.schema_side}`}&gt;{field.schema_side}&lt;/span&gt;&lt;/td&gt;
+                    &lt;td&gt;&lt;strong&gt;{field.field}&lt;/strong&gt;&lt;/td&gt;
+                    &lt;td&gt;{field.declared_type}&lt;/td&gt;
+                    &lt;td&gt;{[field.primary_key ? &apos;primary key&apos; : &apos;&apos;, field.foreign_key ? `FK → ${field.foreign_key}` : &apos;&apos;, field.required ? &apos;required&apos; : &apos;&apos;, !field.nullable ? &apos;not nullable&apos; : &apos;&apos;].filter(Boolean).join(&apos; · &apos;) || &apos;—&apos;}&lt;/td&gt;
+                    &lt;td&gt;{field.schema_side === &apos;source&apos; ? `${field.sample_count} rows · ${field.null_count} null · ${field.distinct_count} distinct` : &apos;Not sampled&apos;}&lt;/td&gt;
+                  &lt;/tr&gt;)}&lt;/tbody&gt;
+                &lt;/table&gt;&lt;/div&gt;
+                {result.schema_profile.relationships.length &gt; 0 &amp;&amp; &lt;div className=&quot;relationship-list&quot;&gt;
+                  &lt;span className=&quot;profile-label&quot;&gt;RELATIONSHIPS&lt;/span&gt;
+                  {result.schema_profile.relationships.map((relationship) =&gt; &lt;span className={`relationship-chip ${relationship.schema_side}`} key={`${relationship.schema_side}-${relationship.name}`}&gt;
+                    &lt;strong&gt;{relationship.schema_side}&lt;/strong&gt; {relationship.source_table}.{relationship.source_field} → {relationship.target_table}.{relationship.target_field}
+                  &lt;/span&gt;)}
+                &lt;/div&gt;}
+              &lt;/section&gt;
+
+              &lt;section className=&quot;card mapping-card&quot; id=&quot;mapping&quot;&gt;
+                &lt;div className=&quot;section-title mapping-heading&quot;&gt;
+                  &lt;div&gt;
+                    &lt;div className=&quot;eyebrow&quot;&gt;RECOMMENDATION OUTPUT&lt;/div&gt;
+                    &lt;h2&gt;Field mapping plan &lt;span className=&quot;count-pill&quot;&gt;{result.mappings.length}&lt;/span&gt;&lt;/h2&gt;
+                    &lt;p&gt;Every match includes its deterministic evidence and proposed action.&lt;/p&gt;
+                  &lt;/div&gt;
+                  &lt;span className=&quot;audit-chip&quot;&gt;Audit · {result.audit_reference}&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div className=&quot;table-scroll&quot;&gt;
+                  &lt;table&gt;
+                    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;SOURCE FIELD&lt;/th&gt;&lt;th aria-label=&quot;mapping direction&quot; /&gt;&lt;th&gt;TARGET FIELD&lt;/th&gt;&lt;th&gt;RECOMMENDATION&lt;/th&gt;&lt;th&gt;CONFIDENCE&lt;/th&gt;&lt;th&gt;EVIDENCE&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                    &lt;tbody&gt;
+                      {result.mappings.map((mapping) =&gt; &lt;MappingRow key={mapping.target_field} mapping={mapping} /&gt;)}
+                    &lt;/tbody&gt;
+                  &lt;/table&gt;
+                &lt;/div&gt;
+              &lt;/section&gt;
+
+              &lt;section className=&quot;card detail-card&quot;&gt;
+                &lt;SectionHeading eyebrow=&quot;EXPLANATION &amp; SAMPLE DATA&quot; title=&quot;Field-by-field explanation&quot; count={result.mappings.length} /&gt;
+                &lt;p className=&quot;section-help&quot;&gt;Open a field to see why it matched, which rule applied, the source and destination types, and a sample-only input/output preview. No CRM data is changed.&lt;/p&gt;
+                &lt;div className=&quot;mapping-explanation-list&quot;&gt;{result.mappings.map((mapping) =&gt; &lt;MappingExplanation
+                  key={mapping.target_field}
+                  mapping={mapping}
+                  schemaProfile={result.schema_profile}
+                  transformationPlan={result.transformation_plan}
+                /&gt;)}&lt;/div&gt;
+              &lt;/section&gt;
+
+              &lt;div className=&quot;lower-grid&quot;&gt;
+                &lt;section className=&quot;card&quot;&gt;
+                  &lt;SectionHeading eyebrow=&quot;RULES 3 · 4&quot; title=&quot;Transformation plan &amp; data preview&quot; count={result.transformation_plan.length} /&gt;
+                  {result.transformation_plan.length ? &lt;div className=&quot;transform-list&quot;&gt;
+                    {result.transformation_plan.map((step) =&gt; &lt;div className=&quot;transform-item&quot; key={`${step.target_field}-${step.operation}`}&gt;
+                      &lt;span className=&quot;transform-icon&quot;&gt;ƒx&lt;/span&gt;
+                      &lt;div className=&quot;transform-content&quot;&gt;
+                        &lt;strong&gt;{step.operation.replace(/_/g, &apos; &apos;)}&lt;/strong&gt;
+                        &lt;p&gt;{step.source_field ?? &apos;Destination default&apos;} &lt;span&gt;→&lt;/span&gt; {step.target_field}&lt;/p&gt;
+                        &lt;small&gt;{step.reason}&lt;/small&gt;
+                        &lt;div className=&quot;preview-row&quot;&gt;
+                          &lt;span&gt;&lt;b&gt;Sample input&lt;/b&gt;&lt;code&gt;{formatValues(step.sample_evidence)}&lt;/code&gt;&lt;/span&gt;
+                          &lt;span&gt;&lt;b&gt;Expected output&lt;/b&gt;&lt;code&gt;{step.preview_available ? formatValues(step.sample_outputs) : (step.preview_note ?? &apos;Preview unavailable.&apos;)}&lt;/code&gt;&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;small className=&quot;preview-disclaimer&quot;&gt;Preview only; this operation has not been run on CRM records.&lt;/small&gt;
+                      &lt;/div&gt;
+                    &lt;/div&gt;)}
+                  &lt;/div&gt; : &lt;EmptyState&gt;No transformations required for this schema.&lt;/EmptyState&gt;}
+                &lt;/section&gt;
+                &lt;section className=&quot;card&quot;&gt;
+                  &lt;SectionHeading eyebrow=&quot;RULES 5 · 6&quot; title=&quot;Validation &amp; constraint summary&quot; count={result.validation.issues.length} /&gt;
+                  &lt;div className=&quot;validation-overview&quot;&gt;&lt;div&gt;&lt;strong&gt;{result.validation.required_targets_covered}/{result.validation.required_targets}&lt;/strong&gt;&lt;span&gt;required targets covered&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;{result.validation.relationship_count - result.validation.relationship_conflicts}/{result.validation.relationship_count}&lt;/strong&gt;&lt;span&gt;relationships verified&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+                  {result.validation.issues.length ? &lt;div className=&quot;issue-list&quot;&gt;{result.validation.issues.map((issue, index) =&gt; &lt;div className={`issue ${statusClass(issue.severity)}`} key={`${issue.code}-${index}`}&gt;&lt;span className=&quot;issue-icon&quot;&gt;!&lt;/span&gt;&lt;div&gt;&lt;strong&gt;{issue.code.replace(/_/g, &apos; &apos;)} &lt;span className=&quot;issue-severity&quot;&gt;{issue.severity}&lt;/span&gt;&lt;/strong&gt;&lt;p&gt;{issue.message}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;Required coverage and relationship checks passed.&lt;/EmptyState&gt;}
+                &lt;/section&gt;
+              &lt;/div&gt;
+
+              &lt;section className=&quot;card explanation-card&quot;&gt;
+                &lt;div className=&quot;explanation-icon&quot;&gt;✳&lt;/div&gt;
+                &lt;div&gt;&lt;div className=&quot;eyebrow&quot;&gt;EXPLANATION &amp;amp; RULE CITATIONS&lt;/div&gt;&lt;h2&gt;Why this recommendation?&lt;/h2&gt;&lt;p&gt;{result.explanation}&lt;/p&gt;&lt;div className=&quot;rule-list&quot;&gt;{result.triggered_rules.map((rule) =&gt; &lt;span key={rule}&gt;{describeRule(rule)}&lt;/span&gt;)}&lt;/div&gt;&lt;/div&gt;
+              &lt;/section&gt;
+
+              &lt;section className=&quot;card agents-card&quot;&gt;
+                &lt;SectionHeading eyebrow=&quot;RUN-SCOPED WORKFLOW&quot; title=&quot;Agent execution trace&quot; count={result.agent_sequence.length} /&gt;
+                &lt;p className=&quot;section-help&quot;&gt;Agents are shown in the sequence recorded by the orchestrator. Expand a step to inspect its inputs, structured output, and context updates.&lt;/p&gt;
+                &lt;div className=&quot;agent-grid&quot;&gt;{result.agent_sequence.map((agentName, index) =&gt; {
+                  const agent = result.agent_outputs.find((output) =&gt; output.agent === agentName);
+                  return agent ? &lt;AgentTraceCard
+                    key={agent.agent}
+                    agent={agent}
+                    index={index}
+                    workflow={result}
+                  /&gt; : null;
+                })}&lt;/div&gt;
+              &lt;/section&gt;
+            &lt;/&gt;
+          ) : &lt;section className=&quot;empty-workspace&quot;&gt;&lt;span className=&quot;empty-mark&quot;&gt;⇄&lt;/span&gt;&lt;h2&gt;Your mapping results will appear here&lt;/h2&gt;&lt;p&gt;Upload a schema JSON file, then run the deterministic analysis.&lt;/p&gt;&lt;/section&gt;}
+
+          &lt;section className=&quot;card audit-card&quot; id=&quot;audit&quot;&gt;
+            &lt;SectionHeading eyebrow=&quot;IN-MEMORY · LATEST 100 RUNS&quot; title=&quot;Audit trail&quot; count={audit.length} /&gt;
+            &lt;p className=&quot;section-help&quot;&gt;Expand any run to inspect its decision, validation findings, field-by-field evidence, agent outputs, and rules. Records clear when the backend restarts.&lt;/p&gt;
+            {audit.length ? &lt;div className=&quot;audit-list&quot;&gt;{audit.map((entry) =&gt; &lt;AuditRun key={entry.audit_reference} entry={entry} /&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;Run an analysis to create the first audit record.&lt;/EmptyState&gt;}
+          &lt;/section&gt;
+          &lt;footer&gt;CRM Migration Mapping Intelligence &lt;span&gt;·&lt;/span&gt; Deterministic MVP · No production migration writes&lt;/footer&gt;
+        &lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+function AuditRun({ entry }: { entry: AuditEntry }) {
+  const validation = entry.validation;
+
+  return (
+    &lt;details className=&quot;audit-run&quot;&gt;
+      &lt;summary className=&quot;audit-run-summary&quot;&gt;
+        &lt;span className=&quot;audit-run-identity&quot;&gt;
+          &lt;strong className=&quot;audit-ref&quot;&gt;{entry.audit_reference}&lt;/strong&gt;
+          &lt;small&gt;{new Date(entry.executed_at).toLocaleString()} · {entry.source_schema_name} → {entry.destination_schema_name}&lt;/small&gt;
+        &lt;/span&gt;
+        &lt;span className={`status-badge ${statusClass(entry.final_status)}`}&gt;{entry.final_status.replace(/_/g, &apos; &apos;)}&lt;/span&gt;
+        &lt;span className=&quot;audit-run-count&quot;&gt;{entry.mapping_count} fields · {validation.review_count} review item{validation.review_count === 1 ? &apos;&apos; : &apos;s&apos;}&lt;/span&gt;
+        &lt;span className=&quot;audit-expand&quot;&gt;View details &lt;span&gt;⌄&lt;/span&gt;&lt;/span&gt;
+      &lt;/summary&gt;
+      &lt;div className=&quot;audit-run-body&quot;&gt;
+        &lt;div className=&quot;audit-decision&quot;&gt;
+          &lt;div className=&quot;eyebrow&quot;&gt;WHY THIS DECISION&lt;/div&gt;
+          &lt;strong&gt;{entry.final_recommendation.summary}&lt;/strong&gt;
+          &lt;p&gt;{entry.explanation}&lt;/p&gt;
+          &lt;div className=&quot;audit-metrics&quot;&gt;
+            &lt;span&gt;&lt;strong&gt;{Math.round(validation.required_coverage * 100)}%&lt;/strong&gt; required coverage&lt;/span&gt;
+            &lt;span&gt;&lt;strong&gt;{validation.required_targets_covered}/{validation.required_targets}&lt;/strong&gt; required fields&lt;/span&gt;
+            &lt;span&gt;&lt;strong&gt;{validation.relationship_conflicts}&lt;/strong&gt; relationship conflicts&lt;/span&gt;
+            &lt;span&gt;&lt;strong&gt;{Math.round(entry.final_recommendation.score * 100)}%&lt;/strong&gt; confidence&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div className=&quot;audit-detail-grid&quot;&gt;
+          &lt;section className=&quot;audit-detail-section&quot;&gt;
+            &lt;h3&gt;Validation &amp;amp; constraint summary ({validation.issues.length})&lt;/h3&gt;
+            &lt;div className=&quot;validation-overview&quot;&gt;&lt;div&gt;&lt;strong&gt;{validation.required_targets_covered}/{validation.required_targets}&lt;/strong&gt;&lt;span&gt;required targets covered&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;{validation.relationship_count - validation.relationship_conflicts}/{validation.relationship_count}&lt;/strong&gt;&lt;span&gt;relationships verified&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+            {validation.issues.length ? &lt;div className=&quot;issue-list&quot;&gt;{validation.issues.map((issue, index) =&gt; &lt;div className={`issue ${statusClass(issue.severity)}`} key={`${issue.code}-${index}`}&gt;
+              &lt;span className=&quot;issue-icon&quot;&gt;!&lt;/span&gt;
+              &lt;div&gt;&lt;strong&gt;{issue.code.replace(/_/g, &apos; &apos;)} &lt;span className=&quot;issue-severity&quot;&gt;{issue.severity}&lt;/span&gt;&lt;/strong&gt;&lt;p&gt;{issue.message}&lt;/p&gt;&lt;small&gt;Target fields: {issue.target_fields.join(&apos;, &apos;)}&lt;/small&gt;&lt;/div&gt;
+            &lt;/div&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;No validation issues were found.&lt;/EmptyState&gt;}
+            {entry.errors.length &gt; 0 &amp;&amp; &lt;div className=&quot;issue-list&quot;&gt;{entry.errors.map((error, index) =&gt; &lt;div className=&quot;issue&quot; key={`error-${index}`}&gt;&lt;span className=&quot;issue-icon&quot;&gt;!&lt;/span&gt;&lt;p&gt;{error}&lt;/p&gt;&lt;/div&gt;)}&lt;/div&gt;}
+          &lt;/section&gt;
+
+          &lt;section className=&quot;audit-detail-section&quot;&gt;
+            &lt;h3&gt;Field-by-field explanation ({entry.mappings.length})&lt;/h3&gt;
+            &lt;div className=&quot;mapping-explanation-list&quot;&gt;{entry.mappings.map((mapping) =&gt; &lt;MappingExplanation
+              key={mapping.target_field}
+              mapping={mapping}
+              schemaProfile={entry.schema_profile}
+              transformationPlan={entry.transformation_plan}
+            /&gt;)}&lt;/div&gt;
+          &lt;/section&gt;
+        &lt;/div&gt;
+
+        {entry.transformation_plan.length &gt; 0 &amp;&amp; &lt;section className=&quot;audit-detail-section&quot;&gt;
+          &lt;h3&gt;Planned transformations ({entry.transformation_plan.length})&lt;/h3&gt;
+          &lt;ul className=&quot;audit-plain-list&quot;&gt;{entry.transformation_plan.map((step) =&gt; &lt;li key={`${step.target_field}-${step.operation}`}&gt;
+            &lt;strong&gt;{step.operation.replace(/_/g, &apos; &apos;)}&lt;/strong&gt;: {step.source_field ?? &apos;Destination default&apos;} → {step.target_field}. {step.reason}
+            &lt;div className=&quot;audit-preview&quot;&gt;&lt;strong&gt;Sample input:&lt;/strong&gt; {formatValues(step.sample_evidence)} &lt;span&gt;·&lt;/span&gt; &lt;strong&gt;Expected output:&lt;/strong&gt; {step.preview_available ? formatValues(step.sample_outputs) : (step.preview_note ?? &apos;Preview unavailable.&apos;)}&lt;/div&gt;
+          &lt;/li&gt;)}&lt;/ul&gt;
+        &lt;/section&gt;}
+
+        &lt;section className=&quot;audit-detail-section&quot;&gt;
+          &lt;h3&gt;Agent findings&lt;/h3&gt;
+          &lt;div className=&quot;agent-grid&quot;&gt;{entry.agent_sequence.map((agentName, index) =&gt; {
+            const agent = entry.agent_outputs.find((output) =&gt; output.agent === agentName);
+            return agent ? &lt;AgentTraceCard
+              key={`${entry.audit_reference}-${agent.agent}`}
+              agent={agent}
+              index={index}
+              workflow={entry}
+            /&gt; : null;
+          })}&lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;section className=&quot;audit-detail-section&quot;&gt;
+          &lt;h3&gt;Rules triggered&lt;/h3&gt;
+          {entry.triggered_rules.length ? &lt;div className=&quot;rule-list&quot;&gt;{entry.triggered_rules.map((rule) =&gt; &lt;span key={rule}&gt;{describeRule(rule)}&lt;/span&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;No decision rules were recorded.&lt;/EmptyState&gt;}
+          &lt;p className=&quot;audit-workflow-id&quot;&gt;Workflow ID: {entry.workflow_id}&lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+  );
+}
+
+function WorkflowOverview({ request, result }: { request: MigrationRequest; result: MigrationResult }) {
+  const sourceFields = request.source_schema.tables.reduce(
+    (count, table) =&gt; count + table.columns.length,
+    0,
+  );
+  const destinationFields = request.destination_schema.tables.reduce(
+    (count, table) =&gt; count + table.columns.length,
+    0,
+  );
+  const sampleRowCount = Object.values(request.sample_rows ?? {}).reduce(
+    (count, rows) =&gt; count + rows.length,
+    0,
+  );
+  const contextItems: [string, string][] = [
+    [&apos;workflow_id&apos;, result.workflow_id],
+    [&apos;source_schema&apos;, `${request.source_schema.name} · ${request.source_schema.tables.length} tables · ${sourceFields} fields`],
+    [&apos;destination_schema&apos;, `${request.destination_schema.name} · ${request.destination_schema.tables.length} tables · ${destinationFields} fields`],
+    [&apos;schema_profile&apos;, `${result.schema_profile.fields.length} fields profiled · ${result.schema_profile.relationships.length} relationships`],
+    [&apos;mapping_candidates&apos;, `${result.mappings.length} target fields`],
+    [&apos;transformation_plan&apos;, `${result.transformation_plan.length} planned steps`],
+    [&apos;validation_results&apos;, `${result.validation.issues.length} issue(s) · ${result.validation.required_targets_covered}/${result.validation.required_targets} required fields covered`],
+    [&apos;agent_outputs&apos;, result.agent_sequence.join(&apos; → &apos;)],
+    [&apos;final_recommendation&apos;, `${result.status} · ${Math.round(result.score * 100)}% average mapping confidence`],
+    [&apos;explanation&apos;, result.explanation],
+    [&apos;audit_reference&apos;, result.audit_reference],
+    [&apos;errors&apos;, result.errors.length ? result.errors.join(&apos; · &apos;) : &apos;None recorded&apos;],
+  ];
+
+  return (
+    &lt;section className=&quot;card workflow-overview&quot; aria-label=&quot;Business input and run-scoped shared workflow context&quot;&gt;
+      &lt;div className=&quot;workflow-overview-heading&quot;&gt;
+        &lt;div&gt;
+          &lt;div className=&quot;eyebrow&quot;&gt;WORKFLOW CONTEXT&lt;/div&gt;
+          &lt;h2&gt;Business input &amp;amp; run-scoped shared workflow context&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;span className=&quot;workflow-id-chip&quot;&gt;Workflow · {result.workflow_id}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;workflow-overview-grid&quot;&gt;
+        &lt;section className=&quot;workflow-input-panel&quot;&gt;
+          &lt;h3&gt;Business input used in this run&lt;/h3&gt;
+          &lt;p&gt;Validated request submitted to the API before agent execution.&lt;/p&gt;
+          &lt;dl&gt;
+            &lt;div&gt;&lt;dt&gt;Source&lt;/dt&gt;&lt;dd&gt;{request.source_schema.name} · {request.source_schema.tables.length} tables · {sourceFields} fields&lt;/dd&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;dt&gt;Destination&lt;/dt&gt;&lt;dd&gt;{request.destination_schema.name} · {request.destination_schema.tables.length} tables · {destinationFields} fields&lt;/dd&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;dt&gt;Sample rows&lt;/dt&gt;&lt;dd&gt;{sampleRowCount} supplied across {Object.keys(request.sample_rows ?? {}).length} tables&lt;/dd&gt;&lt;/div&gt;
+            &lt;div&gt;&lt;dt&gt;Alias targets&lt;/dt&gt;&lt;dd&gt;{Object.keys(request.aliases ?? {}).length} configured&lt;/dd&gt;&lt;/div&gt;
+          &lt;/dl&gt;
+          &lt;div className=&quot;context-builder-note&quot;&gt;
+            &lt;strong&gt;Context initialization · Migration orchestrator&lt;/strong&gt;
+            &lt;span&gt;Creates the workflow ID and initializes context with source and destination schemas before the five domain agents run.&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;details className=&quot;business-input-json&quot;&gt;
+            &lt;summary&gt;Inspect supplied business input&lt;/summary&gt;
+            &lt;pre&gt;{JSON.stringify(request, null, 2)}&lt;/pre&gt;
+          &lt;/details&gt;
+        &lt;/section&gt;
+        &lt;section className=&quot;workflow-context-panel&quot;&gt;
+          &lt;h3&gt;Current context snapshot&lt;/h3&gt;
+          &lt;p&gt;Run-local state after recommendation and audit creation.&lt;/p&gt;
+          &lt;dl className=&quot;context-item-list&quot;&gt;
+            {contextItems.map(([key, value]) =&gt; &lt;div key={key}&gt;
+              &lt;dt&gt;{key}&lt;/dt&gt;
+              &lt;dd&gt;{value}&lt;/dd&gt;
+            &lt;/div&gt;)}
+          &lt;/dl&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  );
+}
+
+function AgentTraceCard({
+  agent,
+  index,
+  workflow,
+}: {
+  agent: AgentOutput;
+  index: number;
+  workflow: MigrationResult | AuditEntry;
+}) {
+  const structuredOutput = getStructuredOutput(agent, workflow);
+
+  return (
+    &lt;article className=&quot;agent-step&quot;&gt;
+      &lt;div className=&quot;agent-card-heading&quot;&gt;
+        &lt;span className=&quot;agent-number&quot;&gt;{String(index + 1).padStart(2, &apos;0&apos;)}&lt;/span&gt;
+        &lt;div className=&quot;agent-title&quot;&gt;&lt;strong&gt;{agent.agent}&lt;/strong&gt;&lt;small&gt;{agent.evidence_count} evidence item{agent.evidence_count === 1 ? &apos;&apos; : &apos;s&apos;}&lt;/small&gt;&lt;/div&gt;
+        &lt;span className=&quot;agent-complete&quot;&gt;Completed&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p className=&quot;agent-responsibility&quot;&gt;{agent.responsibility}&lt;/p&gt;
+      &lt;p className=&quot;agent-summary&quot;&gt;{agent.summary}&lt;/p&gt;
+      &lt;details className=&quot;agent-inspection&quot;&gt;
+        &lt;summary&gt;Inspect inputs, structured output &amp;amp; context updates&lt;/summary&gt;
+        &lt;div className=&quot;agent-inspection-grid&quot;&gt;
+          &lt;section&gt;
+            &lt;h4&gt;Important input&lt;/h4&gt;
+            &lt;ul className=&quot;agent-findings&quot;&gt;{agent.input_summary.map((item, itemIndex) =&gt; &lt;li key={`${agent.agent}-input-${itemIndex}`}&gt;{item}&lt;/li&gt;)}&lt;/ul&gt;
+          &lt;/section&gt;
+          &lt;section&gt;
+            &lt;h4&gt;Context fields updated&lt;/h4&gt;
+            &lt;div className=&quot;context-update-list&quot;&gt;{agent.context_updates.map((field) =&gt; &lt;code key={`${agent.agent}-${field}`}&gt;{field}&lt;/code&gt;)}&lt;/div&gt;
+          &lt;/section&gt;
+        &lt;/div&gt;
+        &lt;details className=&quot;agent-output-json&quot;&gt;
+          &lt;summary&gt;Structured output · {agent.output_artifact ?? &apos;agent result&apos;}&lt;/summary&gt;
+          &lt;pre&gt;{JSON.stringify(structuredOutput, null, 2)}&lt;/pre&gt;
+        &lt;/details&gt;
+        {agent.details.length &gt; 0 &amp;&amp; &lt;section className=&quot;agent-evidence-section&quot;&gt;
+          &lt;h4&gt;Evidence and findings&lt;/h4&gt;
+          &lt;ul className=&quot;agent-findings&quot;&gt;{agent.details.map((detail, detailIndex) =&gt; &lt;li key={`${agent.agent}-finding-${detailIndex}`}&gt;{detail}&lt;/li&gt;)}&lt;/ul&gt;
+        &lt;/section&gt;}
+      &lt;/details&gt;
+    &lt;/article&gt;
+  );
+}
+
+function getStructuredOutput(agent: AgentOutput, workflow: MigrationResult | AuditEntry) {
+  switch (agent.output_artifact) {
+    case &apos;schema_profile&apos;:
+      return workflow.schema_profile;
+    case &apos;mapping_candidates&apos;:
+      return workflow.mappings;
+    case &apos;transformation_plan&apos;:
+      return workflow.transformation_plan;
+    case &apos;validation_results&apos;:
+      return workflow.validation;
+    case &apos;final_recommendation&apos;:
+      return &apos;final_recommendation&apos; in workflow
+        ? workflow.final_recommendation
+        : {
+          status: workflow.status,
+          score: workflow.score,
+          summary: workflow.summary,
+        };
+    default:
+      return { summary: agent.summary, details: agent.details };
+  }
+}
+
+function MappingExplanation({
+  mapping,
+  schemaProfile,
+  transformationPlan,
+}: {
+  mapping: Mapping;
+  schemaProfile: SchemaProfile;
+  transformationPlan: TransformationStep[];
+}) {
+  const sourceProfile = schemaProfile.fields.find(
+    (field) =&gt; field.schema_side === &apos;source&apos; &amp;&amp; field.field === mapping.source_field,
+  );
+  const targetProfile = schemaProfile.fields.find(
+    (field) =&gt; field.schema_side === &apos;destination&apos; &amp;&amp; field.field === mapping.target_field,
+  );
+  const transformation = transformationPlan.find(
+    (step) =&gt; step.target_field === mapping.target_field,
+  );
+  const inputs = transformation?.sample_evidence ?? sourceProfile?.sample_values ?? [];
+  let output: string;
+
+  if (mapping.status === &apos;REVIEW&apos;) {
+    output = &apos;Not generated — a person must review this mapping.&apos;;
+  } else if (mapping.status === &apos;UNMAPPED&apos;) {
+    output = &apos;No value will be mapped for this optional target field.&apos;;
+  } else if (transformation) {
+    output = transformation.preview_available
+      ? formatValues(transformation.sample_outputs)
+      : (transformation.preview_note ?? &apos;Preview unavailable for the supplied sample values.&apos;);
+  } else if (mapping.status === &apos;DEFAULT&apos;) {
+    output = formatValues([mapping.default_value]);
+  } else if (mapping.status === &apos;DIRECT_MAP&apos;) {
+    output = inputs.length
+      ? formatValues(inputs)
+      : &apos;No sample values supplied; direct mapping leaves values unchanged.&apos;;
+  } else {
+    output = &apos;No output preview is available.&apos;;
+  }
+
+  return (
+    &lt;details className=&quot;mapping-explanation&quot;&gt;
+      &lt;summary&gt;
+        &lt;span className=&quot;mapping-explanation-fields&quot;&gt;
+          &lt;strong&gt;{mapping.source_field ?? &apos;No source field&apos;}&lt;/strong&gt;
+          &lt;span className=&quot;mapping-arrow&quot;&gt;→&lt;/span&gt;
+          &lt;strong&gt;{mapping.target_field}&lt;/strong&gt;
+        &lt;/span&gt;
+        &lt;span className={`status-badge ${statusClass(mapping.status)}`}&gt;{mapping.status.replace(/_/g, &apos; &apos;)}&lt;/span&gt;
+        &lt;span className=&quot;mapping-explanation-confidence&quot;&gt;{Math.round(mapping.confidence * 100)}% confidence&lt;/span&gt;
+      &lt;/summary&gt;
+      &lt;div className=&quot;mapping-explanation-body&quot;&gt;
+        &lt;div className=&quot;mapping-type-line&quot;&gt;
+          &lt;span&gt;Source type: &lt;strong&gt;{sourceProfile?.declared_type ?? &apos;not mapped&apos;}&lt;/strong&gt;&lt;/span&gt;
+          &lt;span&gt;Target type: &lt;strong&gt;{targetProfile?.declared_type ?? &apos;unknown&apos;}&lt;/strong&gt;&lt;/span&gt;
+          {targetProfile?.required &amp;&amp; &lt;span className=&quot;required-tag&quot;&gt;Required target&lt;/span&gt;}
+        &lt;/div&gt;
+        &lt;ul className=&quot;mapping-evidence-list&quot;&gt;
+          {mapping.evidence.map((evidence, index) =&gt; &lt;li key={`${mapping.target_field}-evidence-${index}`}&gt;{evidence}&lt;/li&gt;)}
+        &lt;/ul&gt;
+        {mapping.status === &apos;DEFAULT&apos; &amp;&amp; &lt;p className=&quot;mapping-default-note&quot;&gt;Configured target default: &lt;strong&gt;{formatValues([mapping.default_value])}&lt;/strong&gt;&lt;/p&gt;}
+        &lt;div className=&quot;sample-preview-grid&quot;&gt;
+          &lt;div&gt;&lt;strong&gt;Sample input&lt;/strong&gt;&lt;code&gt;{inputs.length ? formatValues(inputs) : &apos;No source sample rows supplied for this field.&apos;}&lt;/code&gt;&lt;/div&gt;
+          &lt;div&gt;&lt;strong&gt;Expected output preview&lt;/strong&gt;&lt;code&gt;{output}&lt;/code&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;small className=&quot;preview-disclaimer&quot;&gt;Illustrative preview from supplied sample rows only. The app does not execute this mapping on CRM data.&lt;/small&gt;
+      &lt;/div&gt;
+    &lt;/details&gt;
+  );
+}
+
+function formatValues(values: unknown[]) {
+  return values.length ? values.map((value) =&gt; JSON.stringify(value)).join(&apos;, &apos;) : &apos;No sample values supplied.&apos;;
+}
+
+function MetricCard({ label, value, foot }: { label: string; value: string; foot: string }) {
+  return &lt;div className=&quot;summary-card&quot;&gt;&lt;div className=&quot;metric-label&quot;&gt;{label}&lt;/div&gt;&lt;div className=&quot;metric-value&quot;&gt;{value}&lt;/div&gt;&lt;div className=&quot;metric-foot&quot;&gt;{foot}&lt;/div&gt;&lt;/div&gt;;
+}
+
+function SectionHeading({ eyebrow, title, count }: { eyebrow: string; title: string; count: number }) {
+  return &lt;div className=&quot;section-title compact-title&quot;&gt;&lt;div&gt;&lt;div className=&quot;eyebrow&quot;&gt;{eyebrow}&lt;/div&gt;&lt;h2&gt;{title} &lt;span className=&quot;count-pill&quot;&gt;{count}&lt;/span&gt;&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;;
+}
+
+function MappingRow({ mapping }: { mapping: Mapping }) {
+  return &lt;tr&gt;
+    &lt;td&gt;{mapping.source_field ? &lt;strong&gt;{mapping.source_field}&lt;/strong&gt; : &lt;span className=&quot;muted&quot;&gt;—&lt;/span&gt;}&lt;/td&gt;
+    &lt;td className=&quot;mapping-arrow&quot;&gt;→&lt;/td&gt;
+    &lt;td&gt;&lt;strong&gt;{mapping.target_field}&lt;/strong&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;span className={`status-badge ${statusClass(mapping.status)}`}&gt;{mapping.status.replace(/_/g, &apos; &apos;)}&lt;/span&gt;{mapping.transformation &amp;&amp; &lt;small className=&quot;transform-label&quot;&gt;{mapping.transformation.replace(/_/g, &apos; &apos;)}&lt;/small&gt;}&lt;/td&gt;
+    &lt;td&gt;&lt;div className=&quot;confidence&quot;&gt;&lt;span className=&quot;confidence-track&quot;&gt;&lt;span style={{ width: `${mapping.confidence * 100}%` }} /&gt;&lt;/span&gt;&lt;strong&gt;{Math.round(mapping.confidence * 100)}%&lt;/strong&gt;&lt;/div&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;span className=&quot;evidence-text&quot;&gt;{mapping.evidence.join(&apos; &apos;)}&lt;/span&gt;{mapping.default_value != null &amp;&amp; &lt;small className=&quot;transform-label&quot;&gt;Default: {String(mapping.default_value)}&lt;/small&gt;}&lt;/td&gt;
+  &lt;/tr&gt;;
+}
+
+function EmptyState({ children }: { children: string }) {
+  return &lt;div className=&quot;small-empty&quot;&gt;{children}&lt;/div&gt;;
+}
+
+function describeRule(rule: string) {
+  const descriptions: Record&lt;string, string&gt; = {
+    EXACT_NAME_COMPATIBLE_TYPE: &apos;Exact field name and compatible type → direct map&apos;,
+    KNOWN_ALIAS_COMPATIBLE_TYPE: &apos;Configured alias and compatible type → direct map&apos;,
+    CONVERTIBLE_TYPE_REQUIRES_TRANSFORM: &apos;Types can be converted → transformation required&apos;,
+    CONFIGURED_TARGET_DEFAULT: &apos;No source match → use configured target default&apos;,
+    OPTIONAL_TARGET_LEFT_UNMAPPED: &apos;Optional target without a source → left unmapped&apos;,
+    REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT: &apos;Required target without a safe mapping/default → blocked&apos;,
+    REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION: &apos;Sample conversion failed for required target → blocked&apos;,
+    OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW: &apos;Sample conversion failed for optional target → human review&apos;,
+    UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW: &apos;Target relationship missing from source metadata → review&apos;,
+    AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW: &apos;Ambiguous or unsafe field match → human review&apos;,
+  };
+  return descriptions[rule] ?? rule.replace(/_/g, &apos; &apos;).toLowerCase();
+}
+
+export default App;</file><file path="frontend/src/styles.css">:root {
+  font-family: &apos;DM Sans&apos;, Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #17241f;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; }
+button, select, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.app-shell { min-height: 100vh; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 238px; padding: 27px 17px 18px; background: #122a22; color: #e9f1eb; display: flex; flex-direction: column; z-index: 3; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font: 800 17px Manrope, sans-serif; letter-spacing: -.5px; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; color: #123026; border-radius: 9px; background: #b7efce; font-size: 15px; }
+.brand-light { color: #91c6a9; font-weight: 500; }
+.side-label { margin: 50px 10px 12px; color: #84a294; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+.nav-item { display: flex; gap: 12px; align-items: center; border-radius: 8px; padding: 11px 12px; margin: 2px 0; color: #bdd0c5; font-size: 12px; }
+.nav-item span { font-size: 17px; }
+.nav-item.active { background: #244238; color: #e4f5e9; }
+.sidebar-bottom { margin-top: auto; padding: 15px 10px; color: #c1d5c9; font-size: 11px; border-top: 1px solid #2e493e; }
+.sidebar-bottom small { display: block; color: #819b8d; font-size: 8px; letter-spacing: .8px; margin-top: 10px; }
+.online-dot { display: inline-block; vertical-align: middle; width: 7px; height: 7px; background: #67d99a; border-radius: 100%; margin-right: 7px; }
+.main-content { margin-left: 238px; min-height: 100vh; }
+.topbar { height: 61px; border-bottom: 1px solid #e8ece8; background: #fff; padding: 0 42px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #829089; }
+.breadcrumb span { margin: 0 8px; color: #b8c2bb; }
+.top-status { color: #4a6658; font-weight: 600; }
+.content-wrap { max-width: 1360px; padding: 35px 42px 25px; margin: auto; }
+.page-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 0 0 24px; }
+.eyebrow { color: #7d9084; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
+.eyebrow span { color: #bbc8be; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { font-family: Manrope, &apos;DM Sans&apos;, sans-serif; }
+.page-heading h1 { margin: 7px 0 5px; font-size: 27px; letter-spacing: -.8px; }
+.page-heading p { margin: 0; font-size: 12px; color: #75827b; }
+.heading-tag { color: #4d745c; font-size: 10px; font-weight: 600; padding-bottom: 4px; white-space: nowrap; }
+.card { background: #fff; border: 1px solid #e7ece8; border-radius: 10px; box-shadow: 0 2px 8px #18372808; }
+.workbench { padding: 20px 22px 15px; }
+.section-title { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.section-title h2 { font-size: 15px; margin: 5px 0 4px; letter-spacing: -.2px; }
+.section-title p { font-size: 11px; color: #859189; margin: 0; }
+.run-controls { display: flex; gap: 8px; }
+.upload-button, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: 700; }
+.upload-button { border: 1px solid #dfe7e1; color: #42584a; }
+.upload-button input { display: none; }
+.upload-button span { font-size: 15px; }
+.primary-button { border: 1px solid #167746; color: #fff; background: #167746; }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+.primary-button span { font-size: 15px; line-height: 1; }
+.spinner { width: 11px; height: 11px; border: 2px solid #ffffff70; border-top-color: #fff; border-radius: 100%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.input-editor { margin-top: 12px; }
+.input-editor summary { cursor: pointer; list-style: none; font-size: 10px; color: #4d6657; font-weight: 700; }
+.input-editor summary::-webkit-details-marker { display: none; }
+.input-editor summary::before { content: &apos;＋&apos;; display: inline-block; width: 19px; color: #348358; }
+.input-editor[open] summary::before { content: &apos;−&apos;; }
+.input-editor summary span { color: #9aa59f; font-weight: 400; margin-left: 8px; }
+.input-editor textarea { width: 100%; height: 190px; resize: vertical; margin-top: 10px; padding: 11px; border: 1px solid #e1e8e2; border-radius: 6px; font: 10px/1.5 Consolas, monospace; color: #365241; background: #fafcfb; }
+.error-banner { margin-top: 14px; padding: 12px 14px; border-radius: 7px; color: #8e3c2b; background: #fff0ec; border: 1px solid #f3d4ca; font-size: 11px; }
+.summary-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr .8fr; gap: 12px; margin-top: 15px; }
+.summary-card { min-width: 0; padding: 15px 16px; border: 1px solid #e7ece8; border-radius: 8px; background: #fff; }
+.status-card { border-left: 3px solid #29905a; }
+.status-card.review-required { border-left-color: #d49831; }
+.status-card.blocked { border-left-color: #c75344; }
+.metric-label { font-size: 8px; color: #89968e; font-weight: 700; letter-spacing: .8px; }
+.metric-value { font: 800 23px Manrope, sans-serif; margin: 6px 0 3px; }
+.status-value { display: flex; align-items: center; margin: 6px 0 4px; font: 800 14px Manrope, sans-serif; }
+.status-dot { height: 7px; width: 7px; background: #2da263; border-radius: 50%; margin-right: 7px; }
+.review-required .status-dot { background: #d49831; }
+.blocked .status-dot { background: #c75344; }
+.metric-foot { font-size: 9px; color: #849087; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workflow-overview { margin-top: 14px; padding: 18px; }
+.workflow-overview-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
+.workflow-overview-heading h2 { margin: 5px 0 0; font-size: 15px; }
+.workflow-id-chip { max-width: 45%; overflow-wrap: anywhere; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; color: #647d6c; font: 8px Consolas, monospace; }
+.workflow-overview-grid { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.5fr); gap: 12px; }
+.workflow-input-panel, .workflow-context-panel { min-width: 0; padding: 13px; border: 1px solid #edf0ed; border-radius: 7px; background: #fbfcfb; }
+.workflow-input-panel h3, .workflow-context-panel h3 { margin: 0; color: #40564a; font-size: 10px; }
+.workflow-input-panel &gt; p, .workflow-context-panel &gt; p { margin: 4px 0 10px; color: #87938a; font-size: 8px; line-height: 1.45; }
+.workflow-input-panel dl, .context-item-list { display: grid; gap: 7px; margin: 0; }
+.workflow-input-panel dl &gt; div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; }
+.workflow-input-panel dt, .context-item-list dt { color: #839087; font-size: 8px; }
+.workflow-input-panel dd, .context-item-list dd { margin: 0; color: #45594b; font-size: 8px; line-height: 1.45; overflow-wrap: anywhere; }
+.context-builder-note { display: grid; gap: 4px; padding: 9px; margin-top: 12px; border-left: 2px solid #7eaa88; background: #f2f7f3; }
+.context-builder-note strong { color: #45634d; font-size: 8px; }
+.context-builder-note span { color: #77877b; font-size: 8px; line-height: 1.45; }
+.business-input-json { margin-top: 10px; }
+.business-input-json summary { cursor: pointer; color: #477354; font-size: 8px; font-weight: 700; list-style: none; }
+.business-input-json summary::-webkit-details-marker { display: none; }
+.business-input-json summary::before { content: &apos;＋&apos;; display: inline-block; width: 15px; color: #4d8c5e; }
+.business-input-json[open] summary::before { content: &apos;−&apos;; }
+.business-input-json pre { max-height: 240px; overflow: auto; margin: 7px 0 0; padding: 8px; border-radius: 4px; color: #40584a; background: #f3f7f4; font: 8px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.context-item-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.context-item-list &gt; div { min-width: 0; padding: 7px; border: 1px solid #edf0ed; border-radius: 5px; background: #fff; }
+.context-item-list dt { margin-bottom: 3px; font-family: Consolas, monospace; color: #5e8068; }
+.mapping-card { margin-top: 14px; overflow: hidden; }
+.schema-card { margin-top: 14px; padding: 17px 18px; }
+.schema-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.schema-summary span { padding: 6px 8px; border-radius: 5px; background: #f7faf7; color: #78867c; font-size: 8px; }
+.schema-summary strong { color: #375442; font-size: 10px; }
+.profile-scroll { border: 1px solid #edf0ed; border-radius: 6px; }
+.schema-tag { display: inline-block; padding: 3px 5px; border-radius: 4px; background: #edf4ef; color: #40704f; font-size: 8px; text-transform: uppercase; }
+.schema-tag.destination { background: #eef2f8; color: #5b7192; }
+.relationship-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.profile-label { color: #89968e; font-size: 8px; font-weight: 700; letter-spacing: .6px; }
+.relationship-chip { padding: 5px 7px; border-radius: 4px; color: #64736a; background: #f5f8f5; font-size: 8px; }
+.relationship-chip strong { color: #477153; text-transform: uppercase; font-size: 7px; }
+.relationship-chip.destination strong { color: #62779b; }
+.mapping-heading { padding: 17px 18px 15px; }
+.count-pill { display: inline-flex; min-width: 18px; height: 18px; align-items: center; justify-content: center; padding: 0 5px; border-radius: 10px; background: #edf4ef; color: #568064; font: 700 9px &apos;DM Sans&apos;, sans-serif; vertical-align: 1px; }
+.audit-chip { white-space: nowrap; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; font: 9px Consolas, monospace; color: #647d6c; }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 9px 11px; background: #f8faf8; border-top: 1px solid #edf0ed; border-bottom: 1px solid #edf0ed; font-size: 8px; color: #829087; letter-spacing: .55px; white-space: nowrap; }
+td { padding: 11px; border-bottom: 1px solid #eff2ef; font-size: 10px; color: #536158; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: #2b3d31; font-size: 10px; font-weight: 600; }
+.mapping-arrow { color: #aab6ad; width: 25px; }
+.muted { color: #c4ccc6; }
+.status-badge { display: inline-block; border-radius: 4px; padding: 4px 6px; white-space: nowrap; font-size: 8px; font-weight: 700; background: #edf5ef; color: #39744c; }
+.status-badge.transform { background: #eef3fb; color: #5372a1; }
+.status-badge.default { background: #f3f0fa; color: #7460a0; }
+.status-badge.unmapped { background: #f0f2f1; color: #78827c; }
+.status-badge.review, .status-badge.review-required { background: #fff4e2; color: #a26d17; }
+.status-badge.blocked { background: #fff0ed; color: #ad5144; }
+.transform-label { display: block; color: #718477; font-size: 8px; margin-top: 4px; }
+.confidence { display: flex; align-items: center; gap: 6px; min-width: 74px; }
+.confidence-track { width: 40px; height: 4px; border-radius: 4px; background: #edf0ed; overflow: hidden; }
+.confidence-track span { display: block; height: 100%; background: #40a169; border-radius: inherit; }
+.confidence strong { font-size: 9px; }
+.evidence-text { display: block; min-width: 140px; max-width: 260px; color: #77847b; line-height: 1.45; }
+.detail-card { margin-top: 14px; padding: 17px 18px; }
+.mapping-explanation-list { display: grid; gap: 6px; }
+.mapping-explanation { border: 1px solid #e8ede9; border-radius: 6px; overflow: hidden; }
+.mapping-explanation[open] { border-color: #cfdfd2; }
+.mapping-explanation &gt; summary { display: grid; grid-template-columns: minmax(200px, 1fr) auto 110px; gap: 12px; align-items: center; padding: 9px 10px; cursor: pointer; list-style: none; background: #fbfcfb; }
+.mapping-explanation &gt; summary::-webkit-details-marker { display: none; }
+.mapping-explanation-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; overflow-wrap: anywhere; }
+.mapping-explanation-fields strong { color: #3b5042; font-size: 9px; }
+.mapping-explanation-confidence { color: #7a887f; font-size: 8px; text-align: right; white-space: nowrap; }
+.mapping-explanation-body { padding: 10px; border-top: 1px solid #edf0ed; }
+.mapping-type-line { display: flex; flex-wrap: wrap; gap: 8px 16px; color: #79867d; font-size: 8px; }
+.mapping-type-line strong { color: #455b4b; }
+.required-tag { padding: 2px 5px; border-radius: 4px; background: #fff3dd; color: #8a641c; font-weight: 700; }
+.mapping-evidence-list { display: grid; gap: 3px; margin: 8px 0; padding-left: 15px; color: #68776d; font-size: 8px; }
+.mapping-default-note { margin: 7px 0; color: #66756b; font-size: 8px; }
+.sample-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sample-preview-grid &gt; div { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 5px; background: #f7faf7; }
+.sample-preview-grid strong { color: #718078; font-size: 8px; }
+.sample-preview-grid code { color: #335541; font: 8px/1.5 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.preview-disclaimer { display: block; margin-top: 7px; color: #929d95; font-size: 7px; }
+.lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.lower-grid &gt; .card { padding: 17px 18px; min-width: 0; }
+.compact-title { align-items: start; margin-bottom: 13px; }
+.compact-title h2 { margin-bottom: 0; }
+.transform-list { display: grid; gap: 9px; }
+.transform-item { display: flex; gap: 10px; padding: 9px; border-radius: 6px; background: #f8faf8; }
+.transform-icon { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 auto; border-radius: 6px; background: #edf4ef; color: #42815a; font-size: 10px; font-weight: 700; }
+.transform-item strong { font-size: 9px; text-transform: capitalize; }
+.transform-item p { font-size: 9px; color: #627268; margin: 3px 0; }
+.transform-item p span { padding: 0 4px; color: #a5b0a8; }
+.transform-item small { color: #8a968e; font-size: 8px; line-height: 1.4; }
+.transform-content { min-width: 0; flex: 1; }
+.preview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+.preview-row &gt; span { display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid #edf0ed; border-radius: 4px; background: #fff; }
+.preview-row b { color: #7a887f; font-size: 7px; }
+.preview-row code { color: #355540; font: 8px/1.4 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.transform-content .preview-disclaimer { margin-top: 5px; }
+.validation-overview { display: flex; gap: 26px; border-radius: 6px; background: #f8faf8; padding: 11px; margin-bottom: 9px; }
+.validation-overview div { display: flex; flex-direction: column; gap: 3px; }
+.validation-overview strong { font: 700 13px Manrope, sans-serif; }
+.validation-overview span { font-size: 8px; color: #849087; }
+.issue-list { display: grid; gap: 7px; }
+.issue { display: flex; align-items: start; gap: 8px; padding: 8px; background: #fff8f1; border-radius: 5px; }
+.issue-icon { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 100%; color: #9e6d23; background: #f7e3be; font-size: 9px; font-weight: 700; }
+.issue strong { font-size: 8px; text-transform: capitalize; color: #735a36; }
+.issue-severity { margin-left: 4px; color: #9b7a44; font-size: 7px; text-transform: uppercase; }
+.issue.error { background: #fff1ee; }
+.issue.error .issue-icon { color: #9b473a; background: #f5d6d0; }
+.issue.error strong, .issue.error .issue-severity { color: #93483e; }
+.issue p { font-size: 9px; color: #887a65; margin: 3px 0 0; line-height: 1.45; }
+.small-empty { padding: 12px 5px; color: #8b978e; font-size: 10px; }
+.explanation-card { display: flex; gap: 13px; padding: 18px; margin-top: 14px; background: #f7faf7; }
+.explanation-icon { display: grid; place-items: center; flex: 0 0 auto; width: 31px; height: 31px; border-radius: 8px; background: #e8f3eb; color: #478459; font-size: 18px; }
+.explanation-card h2 { font-size: 13px; margin: 4px 0; }
+.explanation-card p { margin: 0; color: #68776d; font-size: 10px; line-height: 1.6; }
+.rule-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.rule-list span { border: 1px solid #e2eae3; color: #718078; padding: 4px 6px; border-radius: 4px; font-size: 7px; }
+.agents-card { margin-top: 14px; padding: 17px 18px; }
+.section-help { margin: -5px 0 13px; color: #78867d; font-size: 10px; line-height: 1.5; }
+.agent-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.agent-step { padding: 10px; border: 1px solid #edf0ed; border-radius: 6px; min-width: 0; background: #fff; }
+.agent-card-heading { display: flex; gap: 8px; align-items: center; }
+.agent-title { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 5px; }
+.agent-number { color: #568166; font: 700 9px Consolas, monospace; }
+.agent-title strong { font-size: 9px; line-height: 1.4; }
+.agent-title small { font-size: 8px; color: #87938a; }
+.agent-complete { padding: 4px 6px; border-radius: 4px; background: #edf5ef; color: #39744c; font-size: 7px; font-weight: 700; text-transform: uppercase; }
+.agent-responsibility { margin: 8px 0 4px; color: #65756a; font-size: 8px; line-height: 1.5; }
+.agent-summary { margin: 0; color: #45594b; font-size: 9px; font-weight: 600; line-height: 1.45; }
+.agent-inspection { margin-top: 8px; border-top: 1px solid #eff2ef; padding-top: 7px; }
+.agent-inspection &gt; summary, .agent-output-json &gt; summary { cursor: pointer; color: #477354; font-size: 8px; font-weight: 700; list-style: none; }
+.agent-inspection &gt; summary::-webkit-details-marker, .agent-output-json &gt; summary::-webkit-details-marker { display: none; }
+.agent-inspection &gt; summary::before, .agent-output-json &gt; summary::before { content: &apos;＋&apos;; display: inline-block; width: 15px; color: #4d8c5e; }
+.agent-inspection[open] &gt; summary::before, .agent-output-json[open] &gt; summary::before { content: &apos;−&apos;; }
+.agent-inspection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
+.agent-inspection h4 { margin: 0 0 5px; color: #76847a; font-size: 8px; }
+.context-update-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.context-update-list code { padding: 4px 5px; border-radius: 4px; background: #f0f5f1; color: #4e7257; font: 7px Consolas, monospace; overflow-wrap: anywhere; }
+.agent-output-json { margin-top: 9px; padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; background: #fbfcfb; }
+.agent-output-json pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 4px; color: #40584a; background: #f3f7f4; font: 8px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-evidence-section { margin-top: 9px; }
+.agent-findings { display: grid; gap: 5px; margin: 7px 0 0; padding-left: 15px; color: #68776d; font-size: 8px; line-height: 1.5; }
+.agent-findings li { padding-left: 1px; overflow-wrap: anywhere; }
+.audit-card { margin-top: 14px; padding: 17px 18px; }
+.audit-ref { font-family: Consolas, monospace; color: #537b61; }
+.audit-list { display: grid; gap: 8px; }
+.audit-run { border: 1px solid #e6ece7; border-radius: 7px; overflow: hidden; }
+.audit-run[open] { border-color: #d3e2d6; }
+.audit-run-summary { display: grid; grid-template-columns: minmax(190px, 1.5fr) auto minmax(125px, .8fr) auto; gap: 13px; align-items: center; padding: 11px 12px; cursor: pointer; list-style: none; background: #fbfcfb; }
+.audit-run-summary::-webkit-details-marker { display: none; }
+.audit-run-identity { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.audit-run-identity strong { font-size: 9px; }
+.audit-run-identity small { color: #78867d; font-size: 8px; overflow-wrap: anywhere; }
+.audit-run-count { color: #66756b; font-size: 8px; }
+.audit-expand { color: #39744c; font-size: 8px; white-space: nowrap; }
+.audit-expand span { display: inline-block; margin-left: 4px; transition: transform .15s ease; }
+.audit-run[open] .audit-expand span { transform: rotate(180deg); }
+.audit-run-body { display: grid; gap: 15px; padding: 14px; border-top: 1px solid #edf0ed; }
+.audit-decision { padding: 12px; border: 1px solid #e4ece5; border-radius: 6px; background: #f8fbf8; }
+.audit-decision &gt; strong { display: block; margin-top: 5px; color: #33493a; font-size: 11px; }
+.audit-decision &gt; p { margin: 7px 0 0; color: #68776d; font-size: 9px; line-height: 1.6; }
+.audit-metrics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.audit-metrics span { padding: 6px 8px; border-radius: 4px; background: #fff; color: #78867d; font-size: 8px; }
+.audit-metrics strong { color: #365b42; font-size: 9px; margin-right: 3px; }
+.audit-detail-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; }
+.audit-detail-section { min-width: 0; }
+.audit-detail-section h3 { margin: 0 0 9px; color: #42584a; font-size: 10px; }
+.issue small { display: block; margin-top: 5px; color: #8a7961; font-size: 8px; overflow-wrap: anywhere; }
+.audit-mapping-list { display: grid; gap: 6px; max-height: 340px; overflow: auto; }
+.audit-mapping { padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; }
+.audit-mapping-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.audit-mapping-top &gt; span:first-child { overflow-wrap: anywhere; }
+.audit-mapping p { margin: 5px 0 0; color: #78847b; font-size: 8px; line-height: 1.45; }
+.audit-plain-list { display: grid; gap: 6px; margin: 0; padding-left: 16px; color: #68776d; font-size: 9px; line-height: 1.5; }
+.audit-preview { margin-top: 4px; padding: 6px; border-radius: 4px; background: #f7faf7; color: #66756b; font-size: 8px; overflow-wrap: anywhere; }
+.audit-preview &gt; strong { color: #46604d; }
+.audit-preview span { padding: 0 4px; color: #a5b0a8; }
+.audit-agent-list { display: grid; gap: 5px; }
+.audit-agent { border: 1px solid #edf0ed; border-radius: 5px; }
+.audit-agent summary { display: grid; grid-template-columns: 23px minmax(130px, .7fr) 1.5fr; gap: 7px; align-items: start; padding: 8px; cursor: pointer; list-style: none; }
+.audit-agent summary::-webkit-details-marker { display: none; }
+.audit-agent summary strong { color: #35493b; font-size: 8px; }
+.audit-agent summary &gt; span:last-child { color: #79857c; font-size: 8px; line-height: 1.4; }
+.audit-agent .agent-findings { padding: 0 12px 9px 43px; margin-top: 0; }
+.audit-workflow-id { margin: 10px 0 0; color: #89958d; font: 8px Consolas, monospace; overflow-wrap: anywhere; }
+.empty-workspace { margin: 15px 0; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed #dce5dd; border-radius: 9px; background: #fbfcfb; text-align: center; }
+.empty-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; color: #548466; background: #eaf3ec; font-size: 20px; }
+.empty-workspace h2 { font-size: 14px; margin: 12px 0 5px; }
+.empty-workspace p { margin: 0; color: #89948d; font-size: 10px; }
+footer { color: #9aa49c; text-align: center; padding: 22px 0 0; font-size: 9px; }
+footer span { padding: 0 5px; }
+
+@media (max-width: 1100px) {
+  .content-wrap { padding-right: 24px; padding-left: 24px; }
+  .topbar { padding: 0 24px; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .workflow-overview-grid { grid-template-columns: 1fr; }
+  .audit-detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sidebar { position: static; width: auto; height: auto; padding: 12px 16px; flex-direction: row; align-items: center; }
+  .side-label, .nav-item, .sidebar-bottom { display: none; }
+  .main-content { margin: 0; }
+  .topbar { height: 46px; }
+  .content-wrap { padding: 24px 14px; }
+  .page-heading { align-items: start; flex-direction: column; }
+  .heading-tag { display: none; }
+  .workbench { padding: 15px; }
+  .section-title { align-items: start; flex-direction: column; }
+  .run-controls { width: 100%; }
+  .run-controls &gt; * { flex: 1; }
+  .summary-grid, .lower-grid { grid-template-columns: 1fr 1fr; }
+  .status-card { grid-column: span 2; }
+  .lower-grid { grid-template-columns: 1fr; }
+  .workflow-overview-heading { flex-direction: column; }
+  .workflow-id-chip { max-width: 100%; }
+  .context-item-list { grid-template-columns: 1fr; }
+  .agent-inspection-grid { grid-template-columns: 1fr; }
+  .audit-run-summary { grid-template-columns: 1fr auto; gap: 8px; }
+  .audit-run-count { grid-column: 1; }
+  .audit-expand { grid-column: 2; grid-row: 2; }
+  .audit-agent summary { grid-template-columns: 20px 1fr; }
+  .audit-agent summary &gt; span:last-child { grid-column: 2; }
+  .mapping-explanation &gt; summary { grid-template-columns: 1fr auto; gap: 7px; }
+  .mapping-explanation-confidence { grid-column: 1 / -1; text-align: left; }
+  .sample-preview-grid, .preview-row { grid-template-columns: 1fr; }
+  .mapping-heading { flex-direction: row; align-items: center; }
+  .audit-chip { font-size: 7px; }
+}
+@media (max-width: 480px) {
+  .summary-grid { gap: 7px; }
+  .summary-card { padding: 12px; }
+  .metric-value { font-size: 20px; }
+}</file><file path="ui_test_samples/README.md"># UI test JSON samples
+
+Use the frontend&apos;s **Upload JSON** control to load any of these request files, then select **Run analysis**.
+
+- `01_direct_mapping.json` — matching field names/types and a preserved relationship. Expected: **READY**, direct mappings.
+- `02_aliases_and_transforms.json` — known aliases, string-to-integer/date conversions, a destination default, and whitespace in a sample. Expected: transformation steps and evidence.
+- `03_review_required_relationship.json` — required target fields are unresolved, and a relationship cannot be verified. Expected: **BLOCKED**.
+- `04_review_required_relationship.json` — all required target fields have mappings, but source relationship metadata is missing. Expected: **REVIEW_REQUIRED** (not blocked).
+- `05_optional_conversion_failure_review.json` — an optional integer target is matched to non-numeric text. Expected: **REVIEW_REQUIRED** with a `SAMPLE_CONVERSION_FAILED` warning.
+- `06_required_conversion_failure_blocked.json` — the same invalid sample targets a required integer field. Expected: **BLOCKED** with a `SAMPLE_CONVERSION_FAILED` error.
+
+These are request payloads for `POST /api/migrations/analyze`, not complete migration instructions. The app only analyzes schemas; it does not write or migrate production data.
+
+- `04_review_required_relationship.json` — same relationship mismatch, with a default for the otherwise unresolved required region. Expected: **REVIEW_REQUIRED** because required coverage is complete but the destination relationship is not preserved.</file><file path="backend/tests/test_migration_workflow.py">import json
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -2333,6 +3855,36 @@ def test_simple_scenario_returns_direct_mappings_and_audit():
     assert result[&quot;audit_reference&quot;].startswith(&quot;AUD-&quot;)
     assert AUDIT_LOG[0].workflow_id == result[&quot;workflow_id&quot;]
     assert len(AUDIT_LOG[0].agent_outputs) == 5
+
+
+def test_agent_trace_records_inputs_context_changes_and_structured_outputs():
+    scenario = next(
+        item for item in client.get(&quot;/api/scenarios&quot;).json() if item[&quot;id&quot;] == &quot;naming-mismatch&quot;
+    )
+    response = client.post(&quot;/api/migrations/analyze&quot;, json=scenario[&quot;request&quot;])
+    result = response.json()
+
+    assert response.status_code == 200
+    assert result[&quot;agent_sequence&quot;] == [
+        &quot;Schema Analyzer Agent&quot;,
+        &quot;Field Mapping Agent&quot;,
+        &quot;Transformation Agent&quot;,
+        &quot;Validation Agent&quot;,
+        &quot;Migration Decision Agent&quot;,
+    ]
+    schema_agent, mapping_agent, transformation_agent, _, decision_agent = result[&quot;agent_outputs&quot;]
+    assert schema_agent[&quot;responsibility&quot;]
+    assert &quot;source_schema&quot; in schema_agent[&quot;input_summary&quot;][0]
+    assert schema_agent[&quot;output_artifact&quot;] == &quot;schema_profile&quot;
+    assert schema_agent[&quot;context_updates&quot;] == [&quot;schema_profile&quot;, &quot;agent_outputs&quot;]
+    assert mapping_agent[&quot;output_artifact&quot;] == &quot;mapping_candidates&quot;
+    assert &quot;source_schema + destination_schema&quot; in transformation_agent[&quot;input_summary&quot;][0]
+    assert &quot;mapping_candidates&quot; in decision_agent[&quot;input_summary&quot;][0]
+    assert decision_agent[&quot;output_artifact&quot;] == &quot;final_recommendation&quot;
+    assert result[&quot;errors&quot;] == []
+
+    audit = next(item for item in client.get(&quot;/api/audit&quot;).json() if item[&quot;workflow_id&quot;] == result[&quot;workflow_id&quot;])
+    assert audit[&quot;agent_outputs&quot;] == result[&quot;agent_outputs&quot;]
 
 
 def test_alias_scenario_exposes_transforms_and_evidence():
@@ -2538,882 +4090,15 @@ def test_conversion_failure_ui_samples_have_expected_decisions():
         )
         assert result[&quot;status&quot;] == expected_status
         assert issue[&quot;severity&quot;] == expected_severity
-        assert result[&quot;validation&quot;][&quot;required_coverage&quot;] == expected_coverage</file><file path="frontend/src/api.ts">export const API_BASE = import.meta.env.VITE_API_BASE_URL || &apos;http://localhost:8000&apos;;
-
-export type MigrationRequest = {
-  source_schema: { name: string; tables: unknown[]; relationships?: unknown[] };
-  destination_schema: { name: string; tables: unknown[]; relationships?: unknown[] };
-  sample_rows?: Record&lt;string, Record&lt;string, unknown&gt;[]&gt;;
-  aliases?: Record&lt;string, string[]&gt;;
-};
-
-export type Mapping = {
-  source_field: string | null;
-  target_field: string;
-  status: &apos;DIRECT_MAP&apos; | &apos;TRANSFORM&apos; | &apos;DEFAULT&apos; | &apos;UNMAPPED&apos; | &apos;REVIEW&apos;;
-  confidence: number;
-  evidence: string[];
-  transformation: string | null;
-  default_value: unknown;
-};
-
-export type AgentOutput = {
-  agent: string;
-  summary: string;
-  evidence_count: number;
-  details: string[];
-};
-
-export type TransformationStep = {
-  source_field: string | null;
-  target_field: string;
-  operation: string;
-  reason: string;
-  sample_evidence: unknown[];
-  sample_outputs: unknown[];
-  preview_available: boolean;
-  preview_note: string | null;
-  preview_error: string | null;
-};
-
-export type ValidationIssue = {
-  code: string;
-  severity: string;
-  message: string;
-  target_fields: string[];
-};
-
-export type ValidationResults = {
-  required_targets: number;
-  required_targets_covered: number;
-  required_coverage: number;
-  compatible_mapping_count: number;
-  review_count: number;
-  relationship_count: number;
-  relationship_conflicts: number;
-  issues: ValidationIssue[];
-};
-
-export type SchemaProfile = {
-  source_table_count: number;
-  destination_table_count: number;
-  source_field_count: number;
-  destination_field_count: number;
-  source_relationship_count: number;
-  destination_relationship_count: number;
-  fields: {
-    field: string;
-    schema_side: &apos;source&apos; | &apos;destination&apos;;
-    declared_type: string;
-    nullable: boolean;
-    required: boolean;
-    primary_key: boolean;
-    foreign_key: string | null;
-    sample_count: number;
-    null_count: number;
-    distinct_count: number;
-    sample_values: unknown[];
-  }[];
-  relationships: {
-    schema_side: &apos;source&apos; | &apos;destination&apos;;
-    name: string;
-    source_table: string;
-    source_field: string;
-    target_table: string;
-    target_field: string;
-  }[];
-};
-
-export type AuditEntry = {
-  audit_reference: string;
-  workflow_id: string;
-  executed_at: string;
-  agent_sequence: string[];
-  agent_outputs: AgentOutput[];
-  triggered_rules: string[];
-  final_status: string;
-  final_recommendation: { status: string; score: number; summary: string };
-  source_schema_name: string;
-  destination_schema_name: string;
-  mapping_count: number;
-  mappings: Mapping[];
-  transformation_plan: TransformationStep[];
-  schema_profile: SchemaProfile;
-  validation: ValidationResults;
-  explanation: string;
-  errors: string[];
-};
-
-export type MigrationResult = {
-  workflow_id: string;
-  status: &apos;READY&apos; | &apos;REVIEW_REQUIRED&apos; | &apos;BLOCKED&apos;;
-  score: number;
-  summary: string;
-  mappings: Mapping[];
-  transformation_plan: TransformationStep[];
-  validation: ValidationResults;
-  schema_profile: SchemaProfile;
-  agent_outputs: AgentOutput[];
-  agent_sequence: string[];
-  triggered_rules: string[];
-  explanation: string;
-  audit_reference: string;
-};
-
-async function requestJson&lt;T&gt;(path: string, init?: RequestInit): Promise&lt;T&gt; {
-  const response = await fetch(`${API_BASE}${path}`, init);
-  if (!response.ok) {
-    let detail = `Request failed (${response.status})`;
-    try {
-      const body = await response.json();
-      detail = typeof body.detail === &apos;string&apos; ? body.detail : JSON.stringify(body.detail ?? body);
-    } catch {
-      // Preserve the HTTP status message when the server does not return JSON.
-    }
-    throw new Error(detail);
-  }
-  return response.json() as Promise&lt;T&gt;;
-}
-
-export const analyzeMigration = (request: MigrationRequest) =&gt;
-  requestJson&lt;MigrationResult&gt;(&apos;/api/migrations/analyze&apos;, {
-    method: &apos;POST&apos;,
-    headers: { &apos;Content-Type&apos;: &apos;application/json&apos; },
-    body: JSON.stringify(request),
-  });
-
-export const getAudit = () =&gt; requestJson&lt;AuditEntry[]&gt;(&apos;/api/audit&apos;);</file><file path="frontend/src/App.tsx">import { ChangeEvent, useEffect, useState } from &apos;react&apos;;
-import {
-  analyzeMigration,
-  AuditEntry,
-  getAudit,
-  Mapping,
-  MigrationRequest,
-  MigrationResult,
-  SchemaProfile,
-  TransformationStep,
-} from &apos;./api&apos;;
-
-const statusClass = (status: string) =&gt; status.toLowerCase().replace(/_/g, &apos;-&apos;);
-
-function App() {
-  const [request, setRequest] = useState&lt;MigrationRequest | null&gt;(null);
-  const [requestText, setRequestText] = useState(&apos;&apos;);
-  const [inputValid, setInputValid] = useState(true);
-  const [result, setResult] = useState&lt;MigrationResult | null&gt;(null);
-  const [audit, setAudit] = useState&lt;Awaited&lt;ReturnType&lt;typeof getAudit&gt;&gt;&gt;([]);
-  const [error, setError] = useState(&apos;&apos;);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() =&gt; {
-    getAudit()
-      .then(setAudit)
-      .catch((cause: Error) =&gt; setError(`Could not load audit history: ${cause.message}`));
-  }, []);
-
-  const uploadJson = async (event: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    try {
-      const parsed = JSON.parse(await file.text()) as MigrationRequest;
-      if (!parsed.source_schema?.tables?.length || !parsed.destination_schema?.tables?.length) {
-        throw new Error(&apos;JSON must include source_schema and destination_schema tables.&apos;);
-      }
-      setRequest(parsed);
-      setRequestText(JSON.stringify(parsed, null, 2));
-      setInputValid(true);
-      setResult(null);
-      setError(&apos;&apos;);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : &apos;Unable to read the selected JSON file.&apos;);
-    } finally {
-      event.target.value = &apos;&apos;;
-    }
-  };
-
-  const runAnalysis = async () =&gt; {
-    if (!request || !inputValid) return;
-    setLoading(true);
-    setError(&apos;&apos;);
-    try {
-      const analysis = await analyzeMigration(request);
-      setResult(analysis);
-      setAudit(await getAudit());
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : &apos;Analysis failed.&apos;);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const updateJson = (value: string) =&gt; {
-    setRequestText(value);
-    try {
-      setRequest(JSON.parse(value) as MigrationRequest);
-      setInputValid(true);
-      setError(&apos;&apos;);
-    } catch {
-      setInputValid(false);
-      setError(&apos;Input JSON is not valid yet. Correct it before running the analysis.&apos;);
-    }
-  };
-
-  return (
-    &lt;div className=&quot;app-shell&quot;&gt;
-      &lt;aside className=&quot;sidebar&quot;&gt;
-        &lt;a className=&quot;brand&quot; href=&quot;#&quot; aria-label=&quot;Migration Intelligence home&quot;&gt;
-          &lt;span className=&quot;brand-mark&quot;&gt;M&lt;/span&gt;
-          &lt;span&gt;migrate&lt;span className=&quot;brand-light&quot;&gt;wise&lt;/span&gt;&lt;/span&gt;
-        &lt;/a&gt;
-        &lt;div className=&quot;side-label&quot;&gt;WORKSPACE&lt;/div&gt;
-        &lt;a className=&quot;nav-item active&quot; href=&quot;#overview&quot;&gt;&lt;span&gt;◫&lt;/span&gt; Migration overview&lt;/a&gt;
-        &lt;a className=&quot;nav-item&quot; href=&quot;#mapping&quot;&gt;&lt;span&gt;⇄&lt;/span&gt; Field mappings&lt;/a&gt;
-        &lt;a className=&quot;nav-item&quot; href=&quot;#audit&quot;&gt;&lt;span&gt;◷&lt;/span&gt; Audit history&lt;/a&gt;
-        &lt;div className=&quot;sidebar-bottom&quot;&gt;
-          &lt;span className=&quot;online-dot&quot; /&gt; Deterministic engine
-          &lt;small&gt;CRM MIGRATION MVP · PHASE 1&lt;/small&gt;
-        &lt;/div&gt;
-      &lt;/aside&gt;
-
-      &lt;main className=&quot;main-content&quot;&gt;
-        &lt;header className=&quot;topbar&quot;&gt;
-          &lt;div className=&quot;breadcrumb&quot;&gt;Workspace &lt;span&gt;/&lt;/span&gt; Schema migration&lt;/div&gt;
-          &lt;div className=&quot;top-status&quot;&gt;&lt;span className=&quot;online-dot&quot; /&gt; API connected&lt;/div&gt;
-        &lt;/header&gt;
-
-        &lt;div className=&quot;content-wrap&quot;&gt;
-          &lt;section className=&quot;page-heading&quot; id=&quot;overview&quot;&gt;
-            &lt;div&gt;
-              &lt;div className=&quot;eyebrow&quot;&gt;DATA OPERATIONS &lt;span&gt;·&lt;/span&gt; MAPPING WORKSPACE&lt;/div&gt;
-              &lt;h1&gt;Migration intelligence&lt;/h1&gt;
-              &lt;p&gt;Map source CRM fields to your target schema with deterministic recommendations and traceable evidence.&lt;/p&gt;
-            &lt;/div&gt;
-            &lt;div className=&quot;heading-tag&quot;&gt;&lt;span className=&quot;online-dot&quot; /&gt; Rules-first analysis&lt;/div&gt;
-          &lt;/section&gt;
-
-          &lt;section className=&quot;workbench card&quot;&gt;
-            &lt;div className=&quot;section-title&quot;&gt;
-              &lt;div&gt;
-                &lt;h2&gt;Configure a mapping run&lt;/h2&gt;
-                &lt;p&gt;Upload your source and destination schema JSON to begin the analysis.&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;div className=&quot;run-controls&quot;&gt;
-                &lt;label className=&quot;upload-button&quot;&gt;
-                  &lt;input type=&quot;file&quot; accept=&quot;.json,application/json&quot; onChange={uploadJson} /&gt;
-                  &lt;span&gt;↑&lt;/span&gt; Upload JSON
-                &lt;/label&gt;
-                &lt;button className=&quot;primary-button&quot; disabled={!request || !inputValid || loading} onClick={runAnalysis}&gt;
-                  {loading ? &lt;&gt;&lt;span className=&quot;spinner&quot; /&gt; Analyzing…&lt;/&gt; : &lt;&gt;Run analysis &lt;span&gt;→&lt;/span&gt;&lt;/&gt;}
-                &lt;/button&gt;
-              &lt;/div&gt;
-            &lt;/div&gt;
-            &lt;details className=&quot;input-editor&quot;&gt;
-              &lt;summary&gt;Review or edit schema input &lt;span&gt;JSON · source, target, samples, aliases&lt;/span&gt;&lt;/summary&gt;
-              &lt;textarea
-                aria-label=&quot;Migration request JSON&quot;
-                value={requestText}
-                onChange={(event) =&gt; updateJson(event.target.value)}
-                spellCheck={false}
-              /&gt;
-            &lt;/details&gt;
-          &lt;/section&gt;
-
-          {error &amp;&amp; &lt;div className=&quot;error-banner&quot; role=&quot;alert&quot;&gt;&lt;strong&gt;Could not complete the request.&lt;/strong&gt; {error}&lt;/div&gt;}
-
-          {result ? (
-            &lt;&gt;
-              &lt;section className=&quot;summary-grid&quot; aria-label=&quot;Analysis summary&quot;&gt;
-                &lt;div className={`summary-card status-card ${statusClass(result.status)}`}&gt;
-                  &lt;div className=&quot;metric-label&quot;&gt;RECOMMENDATION&lt;/div&gt;
-                  &lt;div className=&quot;status-value&quot;&gt;&lt;span className=&quot;status-dot&quot; /&gt;{result.status.replace(/_/g, &apos; &apos;)}&lt;/div&gt;
-                  &lt;div className=&quot;metric-foot&quot;&gt;{result.summary}&lt;/div&gt;
-                &lt;/div&gt;
-                &lt;MetricCard label=&quot;MAPPING CONFIDENCE&quot; value={`${Math.round(result.score * 100)}%`} foot=&quot;Average deterministic confidence&quot; /&gt;
-                &lt;MetricCard label=&quot;REQUIRED COVERAGE&quot; value={`${Math.round(result.validation.required_coverage * 100)}%`} foot={`${result.validation.required_targets_covered} of ${result.validation.required_targets} required fields`} /&gt;
-                &lt;MetricCard label=&quot;REVIEW ITEMS&quot; value={String(result.validation.review_count)} foot={`${result.validation.relationship_conflicts} relationship conflicts`} /&gt;
-              &lt;/section&gt;
-
-              &lt;section className=&quot;card schema-card&quot;&gt;
-                &lt;SectionHeading eyebrow=&quot;SCHEMA ANALYZER OUTPUT&quot; title=&quot;Schema profile&quot; count={result.schema_profile.fields.length} /&gt;
-                &lt;div className=&quot;schema-summary&quot;&gt;
-                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.source_table_count}&lt;/strong&gt; source tables&lt;/span&gt;
-                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.source_field_count}&lt;/strong&gt; source fields&lt;/span&gt;
-                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.destination_table_count}&lt;/strong&gt; target tables&lt;/span&gt;
-                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.destination_field_count}&lt;/strong&gt; target fields&lt;/span&gt;
-                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.source_relationship_count}&lt;/strong&gt; source relationships&lt;/span&gt;
-                  &lt;span&gt;&lt;strong&gt;{result.schema_profile.destination_relationship_count}&lt;/strong&gt; target relationships&lt;/span&gt;
-                &lt;/div&gt;
-                &lt;div className=&quot;table-scroll profile-scroll&quot;&gt;&lt;table&gt;
-                  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;SCHEMA&lt;/th&gt;&lt;th&gt;FIELD&lt;/th&gt;&lt;th&gt;TYPE&lt;/th&gt;&lt;th&gt;CONSTRAINTS&lt;/th&gt;&lt;th&gt;SAMPLE PROFILE&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-                  &lt;tbody&gt;{result.schema_profile.fields.map((field) =&gt; &lt;tr key={`${field.schema_side}-${field.field}`}&gt;
-                    &lt;td&gt;&lt;span className={`schema-tag ${field.schema_side}`}&gt;{field.schema_side}&lt;/span&gt;&lt;/td&gt;
-                    &lt;td&gt;&lt;strong&gt;{field.field}&lt;/strong&gt;&lt;/td&gt;
-                    &lt;td&gt;{field.declared_type}&lt;/td&gt;
-                    &lt;td&gt;{[field.primary_key ? &apos;primary key&apos; : &apos;&apos;, field.foreign_key ? `FK → ${field.foreign_key}` : &apos;&apos;, field.required ? &apos;required&apos; : &apos;&apos;, !field.nullable ? &apos;not nullable&apos; : &apos;&apos;].filter(Boolean).join(&apos; · &apos;) || &apos;—&apos;}&lt;/td&gt;
-                    &lt;td&gt;{field.schema_side === &apos;source&apos; ? `${field.sample_count} rows · ${field.null_count} null · ${field.distinct_count} distinct` : &apos;Not sampled&apos;}&lt;/td&gt;
-                  &lt;/tr&gt;)}&lt;/tbody&gt;
-                &lt;/table&gt;&lt;/div&gt;
-                {result.schema_profile.relationships.length &gt; 0 &amp;&amp; &lt;div className=&quot;relationship-list&quot;&gt;
-                  &lt;span className=&quot;profile-label&quot;&gt;RELATIONSHIPS&lt;/span&gt;
-                  {result.schema_profile.relationships.map((relationship) =&gt; &lt;span className={`relationship-chip ${relationship.schema_side}`} key={`${relationship.schema_side}-${relationship.name}`}&gt;
-                    &lt;strong&gt;{relationship.schema_side}&lt;/strong&gt; {relationship.source_table}.{relationship.source_field} → {relationship.target_table}.{relationship.target_field}
-                  &lt;/span&gt;)}
-                &lt;/div&gt;}
-              &lt;/section&gt;
-
-              &lt;section className=&quot;card mapping-card&quot; id=&quot;mapping&quot;&gt;
-                &lt;div className=&quot;section-title mapping-heading&quot;&gt;
-                  &lt;div&gt;
-                    &lt;div className=&quot;eyebrow&quot;&gt;RECOMMENDATION OUTPUT&lt;/div&gt;
-                    &lt;h2&gt;Field mapping plan &lt;span className=&quot;count-pill&quot;&gt;{result.mappings.length}&lt;/span&gt;&lt;/h2&gt;
-                    &lt;p&gt;Every match includes its deterministic evidence and proposed action.&lt;/p&gt;
-                  &lt;/div&gt;
-                  &lt;span className=&quot;audit-chip&quot;&gt;Audit · {result.audit_reference}&lt;/span&gt;
-                &lt;/div&gt;
-                &lt;div className=&quot;table-scroll&quot;&gt;
-                  &lt;table&gt;
-                    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;SOURCE FIELD&lt;/th&gt;&lt;th aria-label=&quot;mapping direction&quot; /&gt;&lt;th&gt;TARGET FIELD&lt;/th&gt;&lt;th&gt;RECOMMENDATION&lt;/th&gt;&lt;th&gt;CONFIDENCE&lt;/th&gt;&lt;th&gt;EVIDENCE&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-                    &lt;tbody&gt;
-                      {result.mappings.map((mapping) =&gt; &lt;MappingRow key={mapping.target_field} mapping={mapping} /&gt;)}
-                    &lt;/tbody&gt;
-                  &lt;/table&gt;
-                &lt;/div&gt;
-              &lt;/section&gt;
-
-              &lt;section className=&quot;card detail-card&quot;&gt;
-                &lt;SectionHeading eyebrow=&quot;EXPLANATION &amp; SAMPLE DATA&quot; title=&quot;Field-by-field explanation&quot; count={result.mappings.length} /&gt;
-                &lt;p className=&quot;section-help&quot;&gt;Open a field to see why it matched, which rule applied, the source and destination types, and a sample-only input/output preview. No CRM data is changed.&lt;/p&gt;
-                &lt;div className=&quot;mapping-explanation-list&quot;&gt;{result.mappings.map((mapping) =&gt; &lt;MappingExplanation
-                  key={mapping.target_field}
-                  mapping={mapping}
-                  schemaProfile={result.schema_profile}
-                  transformationPlan={result.transformation_plan}
-                /&gt;)}&lt;/div&gt;
-              &lt;/section&gt;
-
-              &lt;div className=&quot;lower-grid&quot;&gt;
-                &lt;section className=&quot;card&quot;&gt;
-                  &lt;SectionHeading eyebrow=&quot;RULES 3 · 4&quot; title=&quot;Transformation plan &amp; data preview&quot; count={result.transformation_plan.length} /&gt;
-                  {result.transformation_plan.length ? &lt;div className=&quot;transform-list&quot;&gt;
-                    {result.transformation_plan.map((step) =&gt; &lt;div className=&quot;transform-item&quot; key={`${step.target_field}-${step.operation}`}&gt;
-                      &lt;span className=&quot;transform-icon&quot;&gt;ƒx&lt;/span&gt;
-                      &lt;div className=&quot;transform-content&quot;&gt;
-                        &lt;strong&gt;{step.operation.replace(/_/g, &apos; &apos;)}&lt;/strong&gt;
-                        &lt;p&gt;{step.source_field ?? &apos;Destination default&apos;} &lt;span&gt;→&lt;/span&gt; {step.target_field}&lt;/p&gt;
-                        &lt;small&gt;{step.reason}&lt;/small&gt;
-                        &lt;div className=&quot;preview-row&quot;&gt;
-                          &lt;span&gt;&lt;b&gt;Sample input&lt;/b&gt;&lt;code&gt;{formatValues(step.sample_evidence)}&lt;/code&gt;&lt;/span&gt;
-                          &lt;span&gt;&lt;b&gt;Expected output&lt;/b&gt;&lt;code&gt;{step.preview_available ? formatValues(step.sample_outputs) : (step.preview_note ?? &apos;Preview unavailable.&apos;)}&lt;/code&gt;&lt;/span&gt;
-                        &lt;/div&gt;
-                        &lt;small className=&quot;preview-disclaimer&quot;&gt;Preview only; this operation has not been run on CRM records.&lt;/small&gt;
-                      &lt;/div&gt;
-                    &lt;/div&gt;)}
-                  &lt;/div&gt; : &lt;EmptyState&gt;No transformations required for this schema.&lt;/EmptyState&gt;}
-                &lt;/section&gt;
-                &lt;section className=&quot;card&quot;&gt;
-                  &lt;SectionHeading eyebrow=&quot;RULES 5 · 6&quot; title=&quot;Validation &amp; constraint summary&quot; count={result.validation.issues.length} /&gt;
-                  &lt;div className=&quot;validation-overview&quot;&gt;&lt;div&gt;&lt;strong&gt;{result.validation.required_targets_covered}/{result.validation.required_targets}&lt;/strong&gt;&lt;span&gt;required targets covered&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;{result.validation.relationship_count - result.validation.relationship_conflicts}/{result.validation.relationship_count}&lt;/strong&gt;&lt;span&gt;relationships verified&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-                  {result.validation.issues.length ? &lt;div className=&quot;issue-list&quot;&gt;{result.validation.issues.map((issue, index) =&gt; &lt;div className={`issue ${statusClass(issue.severity)}`} key={`${issue.code}-${index}`}&gt;&lt;span className=&quot;issue-icon&quot;&gt;!&lt;/span&gt;&lt;div&gt;&lt;strong&gt;{issue.code.replace(/_/g, &apos; &apos;)} &lt;span className=&quot;issue-severity&quot;&gt;{issue.severity}&lt;/span&gt;&lt;/strong&gt;&lt;p&gt;{issue.message}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;Required coverage and relationship checks passed.&lt;/EmptyState&gt;}
-                &lt;/section&gt;
-              &lt;/div&gt;
-
-              &lt;section className=&quot;card explanation-card&quot;&gt;
-                &lt;div className=&quot;explanation-icon&quot;&gt;✳&lt;/div&gt;
-                &lt;div&gt;&lt;div className=&quot;eyebrow&quot;&gt;EXPLANATION &amp;amp; RULE CITATIONS&lt;/div&gt;&lt;h2&gt;Why this recommendation?&lt;/h2&gt;&lt;p&gt;{result.explanation}&lt;/p&gt;&lt;div className=&quot;rule-list&quot;&gt;{result.triggered_rules.map((rule) =&gt; &lt;span key={rule}&gt;{describeRule(rule)}&lt;/span&gt;)}&lt;/div&gt;&lt;/div&gt;
-              &lt;/section&gt;
-
-              &lt;section className=&quot;card agents-card&quot;&gt;
-                &lt;SectionHeading eyebrow=&quot;RUN-SCOPED WORKFLOW&quot; title=&quot;Agent execution trace&quot; count={result.agent_outputs.length} /&gt;
-                &lt;p className=&quot;section-help&quot;&gt;Open a step to see exactly what it checked and what it found. Review the Validation and Decision steps first when a run is flagged.&lt;/p&gt;
-                &lt;div className=&quot;agent-grid&quot;&gt;{result.agent_outputs.map((agent, index) =&gt; &lt;details className=&quot;agent-step&quot; key={agent.agent} open={agent.agent === &apos;Validation Agent&apos; &amp;&amp; result.validation.issues.length &gt; 0}&gt;
-                  &lt;summary&gt;
-                    &lt;span className=&quot;agent-number&quot;&gt;0{index + 1}&lt;/span&gt;
-                    &lt;span className=&quot;agent-title&quot;&gt;&lt;strong&gt;{agent.agent}&lt;/strong&gt;&lt;small&gt;{agent.evidence_count} evidence item{agent.evidence_count === 1 ? &apos;&apos; : &apos;s&apos;}&lt;/small&gt;&lt;/span&gt;
-                    &lt;span className=&quot;agent-toggle&quot;&gt;Details&lt;/span&gt;
-                  &lt;/summary&gt;
-                  &lt;p className=&quot;agent-summary&quot;&gt;{agent.summary}&lt;/p&gt;
-                  &lt;ul className=&quot;agent-findings&quot;&gt;{agent.details.map((detail, detailIndex) =&gt; &lt;li key={`${agent.agent}-${detailIndex}`}&gt;{detail}&lt;/li&gt;)}&lt;/ul&gt;
-                &lt;/details&gt;)}&lt;/div&gt;
-              &lt;/section&gt;
-            &lt;/&gt;
-          ) : &lt;section className=&quot;empty-workspace&quot;&gt;&lt;span className=&quot;empty-mark&quot;&gt;⇄&lt;/span&gt;&lt;h2&gt;Your mapping results will appear here&lt;/h2&gt;&lt;p&gt;Upload a schema JSON file, then run the deterministic analysis.&lt;/p&gt;&lt;/section&gt;}
-
-          &lt;section className=&quot;card audit-card&quot; id=&quot;audit&quot;&gt;
-            &lt;SectionHeading eyebrow=&quot;IN-MEMORY · LATEST 100 RUNS&quot; title=&quot;Audit trail&quot; count={audit.length} /&gt;
-            &lt;p className=&quot;section-help&quot;&gt;Expand any run to inspect its decision, validation findings, field-by-field evidence, agent outputs, and rules. Records clear when the backend restarts.&lt;/p&gt;
-            {audit.length ? &lt;div className=&quot;audit-list&quot;&gt;{audit.map((entry) =&gt; &lt;AuditRun key={entry.audit_reference} entry={entry} /&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;Run an analysis to create the first audit record.&lt;/EmptyState&gt;}
-          &lt;/section&gt;
-          &lt;footer&gt;CRM Migration Mapping Intelligence &lt;span&gt;·&lt;/span&gt; Deterministic MVP · No production migration writes&lt;/footer&gt;
-        &lt;/div&gt;
-      &lt;/main&gt;
-    &lt;/div&gt;
-  );
-}
-
-function AuditRun({ entry }: { entry: AuditEntry }) {
-  const validation = entry.validation;
-
-  return (
-    &lt;details className=&quot;audit-run&quot;&gt;
-      &lt;summary className=&quot;audit-run-summary&quot;&gt;
-        &lt;span className=&quot;audit-run-identity&quot;&gt;
-          &lt;strong className=&quot;audit-ref&quot;&gt;{entry.audit_reference}&lt;/strong&gt;
-          &lt;small&gt;{new Date(entry.executed_at).toLocaleString()} · {entry.source_schema_name} → {entry.destination_schema_name}&lt;/small&gt;
-        &lt;/span&gt;
-        &lt;span className={`status-badge ${statusClass(entry.final_status)}`}&gt;{entry.final_status.replace(/_/g, &apos; &apos;)}&lt;/span&gt;
-        &lt;span className=&quot;audit-run-count&quot;&gt;{entry.mapping_count} fields · {validation.review_count} review item{validation.review_count === 1 ? &apos;&apos; : &apos;s&apos;}&lt;/span&gt;
-        &lt;span className=&quot;audit-expand&quot;&gt;View details &lt;span&gt;⌄&lt;/span&gt;&lt;/span&gt;
-      &lt;/summary&gt;
-      &lt;div className=&quot;audit-run-body&quot;&gt;
-        &lt;div className=&quot;audit-decision&quot;&gt;
-          &lt;div className=&quot;eyebrow&quot;&gt;WHY THIS DECISION&lt;/div&gt;
-          &lt;strong&gt;{entry.final_recommendation.summary}&lt;/strong&gt;
-          &lt;p&gt;{entry.explanation}&lt;/p&gt;
-          &lt;div className=&quot;audit-metrics&quot;&gt;
-            &lt;span&gt;&lt;strong&gt;{Math.round(validation.required_coverage * 100)}%&lt;/strong&gt; required coverage&lt;/span&gt;
-            &lt;span&gt;&lt;strong&gt;{validation.required_targets_covered}/{validation.required_targets}&lt;/strong&gt; required fields&lt;/span&gt;
-            &lt;span&gt;&lt;strong&gt;{validation.relationship_conflicts}&lt;/strong&gt; relationship conflicts&lt;/span&gt;
-            &lt;span&gt;&lt;strong&gt;{Math.round(entry.final_recommendation.score * 100)}%&lt;/strong&gt; confidence&lt;/span&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;div className=&quot;audit-detail-grid&quot;&gt;
-          &lt;section className=&quot;audit-detail-section&quot;&gt;
-            &lt;h3&gt;Validation &amp;amp; constraint summary ({validation.issues.length})&lt;/h3&gt;
-            &lt;div className=&quot;validation-overview&quot;&gt;&lt;div&gt;&lt;strong&gt;{validation.required_targets_covered}/{validation.required_targets}&lt;/strong&gt;&lt;span&gt;required targets covered&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;{validation.relationship_count - validation.relationship_conflicts}/{validation.relationship_count}&lt;/strong&gt;&lt;span&gt;relationships verified&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-            {validation.issues.length ? &lt;div className=&quot;issue-list&quot;&gt;{validation.issues.map((issue, index) =&gt; &lt;div className={`issue ${statusClass(issue.severity)}`} key={`${issue.code}-${index}`}&gt;
-              &lt;span className=&quot;issue-icon&quot;&gt;!&lt;/span&gt;
-              &lt;div&gt;&lt;strong&gt;{issue.code.replace(/_/g, &apos; &apos;)} &lt;span className=&quot;issue-severity&quot;&gt;{issue.severity}&lt;/span&gt;&lt;/strong&gt;&lt;p&gt;{issue.message}&lt;/p&gt;&lt;small&gt;Target fields: {issue.target_fields.join(&apos;, &apos;)}&lt;/small&gt;&lt;/div&gt;
-            &lt;/div&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;No validation issues were found.&lt;/EmptyState&gt;}
-            {entry.errors.length &gt; 0 &amp;&amp; &lt;div className=&quot;issue-list&quot;&gt;{entry.errors.map((error, index) =&gt; &lt;div className=&quot;issue&quot; key={`error-${index}`}&gt;&lt;span className=&quot;issue-icon&quot;&gt;!&lt;/span&gt;&lt;p&gt;{error}&lt;/p&gt;&lt;/div&gt;)}&lt;/div&gt;}
-          &lt;/section&gt;
-
-          &lt;section className=&quot;audit-detail-section&quot;&gt;
-            &lt;h3&gt;Field-by-field explanation ({entry.mappings.length})&lt;/h3&gt;
-            &lt;div className=&quot;mapping-explanation-list&quot;&gt;{entry.mappings.map((mapping) =&gt; &lt;MappingExplanation
-              key={mapping.target_field}
-              mapping={mapping}
-              schemaProfile={entry.schema_profile}
-              transformationPlan={entry.transformation_plan}
-            /&gt;)}&lt;/div&gt;
-          &lt;/section&gt;
-        &lt;/div&gt;
-
-        {entry.transformation_plan.length &gt; 0 &amp;&amp; &lt;section className=&quot;audit-detail-section&quot;&gt;
-          &lt;h3&gt;Planned transformations ({entry.transformation_plan.length})&lt;/h3&gt;
-          &lt;ul className=&quot;audit-plain-list&quot;&gt;{entry.transformation_plan.map((step) =&gt; &lt;li key={`${step.target_field}-${step.operation}`}&gt;
-            &lt;strong&gt;{step.operation.replace(/_/g, &apos; &apos;)}&lt;/strong&gt;: {step.source_field ?? &apos;Destination default&apos;} → {step.target_field}. {step.reason}
-            &lt;div className=&quot;audit-preview&quot;&gt;&lt;strong&gt;Sample input:&lt;/strong&gt; {formatValues(step.sample_evidence)} &lt;span&gt;·&lt;/span&gt; &lt;strong&gt;Expected output:&lt;/strong&gt; {step.preview_available ? formatValues(step.sample_outputs) : (step.preview_note ?? &apos;Preview unavailable.&apos;)}&lt;/div&gt;
-          &lt;/li&gt;)}&lt;/ul&gt;
-        &lt;/section&gt;}
-
-        &lt;section className=&quot;audit-detail-section&quot;&gt;
-          &lt;h3&gt;Agent findings&lt;/h3&gt;
-          &lt;div className=&quot;audit-agent-list&quot;&gt;{entry.agent_outputs.map((agent, index) =&gt; &lt;details className=&quot;audit-agent&quot; key={`${entry.audit_reference}-${agent.agent}`}&gt;
-            &lt;summary&gt;&lt;span className=&quot;agent-number&quot;&gt;0{index + 1}&lt;/span&gt;&lt;strong&gt;{agent.agent}&lt;/strong&gt;&lt;span&gt;{agent.summary}&lt;/span&gt;&lt;/summary&gt;
-            &lt;ul className=&quot;agent-findings&quot;&gt;{agent.details.map((detail, detailIndex) =&gt; &lt;li key={`${agent.agent}-${detailIndex}`}&gt;{detail}&lt;/li&gt;)}&lt;/ul&gt;
-          &lt;/details&gt;)}&lt;/div&gt;
-        &lt;/section&gt;
-
-        &lt;section className=&quot;audit-detail-section&quot;&gt;
-          &lt;h3&gt;Rules triggered&lt;/h3&gt;
-          {entry.triggered_rules.length ? &lt;div className=&quot;rule-list&quot;&gt;{entry.triggered_rules.map((rule) =&gt; &lt;span key={rule}&gt;{describeRule(rule)}&lt;/span&gt;)}&lt;/div&gt; : &lt;EmptyState&gt;No decision rules were recorded.&lt;/EmptyState&gt;}
-          &lt;p className=&quot;audit-workflow-id&quot;&gt;Workflow ID: {entry.workflow_id}&lt;/p&gt;
-        &lt;/section&gt;
-      &lt;/div&gt;
-    &lt;/details&gt;
-  );
-}
-
-function MappingExplanation({
-  mapping,
-  schemaProfile,
-  transformationPlan,
-}: {
-  mapping: Mapping;
-  schemaProfile: SchemaProfile;
-  transformationPlan: TransformationStep[];
-}) {
-  const sourceProfile = schemaProfile.fields.find(
-    (field) =&gt; field.schema_side === &apos;source&apos; &amp;&amp; field.field === mapping.source_field,
-  );
-  const targetProfile = schemaProfile.fields.find(
-    (field) =&gt; field.schema_side === &apos;destination&apos; &amp;&amp; field.field === mapping.target_field,
-  );
-  const transformation = transformationPlan.find(
-    (step) =&gt; step.target_field === mapping.target_field,
-  );
-  const inputs = transformation?.sample_evidence ?? sourceProfile?.sample_values ?? [];
-  let output: string;
-
-  if (mapping.status === &apos;REVIEW&apos;) {
-    output = &apos;Not generated — a person must review this mapping.&apos;;
-  } else if (mapping.status === &apos;UNMAPPED&apos;) {
-    output = &apos;No value will be mapped for this optional target field.&apos;;
-  } else if (transformation) {
-    output = transformation.preview_available
-      ? formatValues(transformation.sample_outputs)
-      : (transformation.preview_note ?? &apos;Preview unavailable for the supplied sample values.&apos;);
-  } else if (mapping.status === &apos;DEFAULT&apos;) {
-    output = formatValues([mapping.default_value]);
-  } else if (mapping.status === &apos;DIRECT_MAP&apos;) {
-    output = inputs.length
-      ? formatValues(inputs)
-      : &apos;No sample values supplied; direct mapping leaves values unchanged.&apos;;
-  } else {
-    output = &apos;No output preview is available.&apos;;
-  }
-
-  return (
-    &lt;details className=&quot;mapping-explanation&quot;&gt;
-      &lt;summary&gt;
-        &lt;span className=&quot;mapping-explanation-fields&quot;&gt;
-          &lt;strong&gt;{mapping.source_field ?? &apos;No source field&apos;}&lt;/strong&gt;
-          &lt;span className=&quot;mapping-arrow&quot;&gt;→&lt;/span&gt;
-          &lt;strong&gt;{mapping.target_field}&lt;/strong&gt;
-        &lt;/span&gt;
-        &lt;span className={`status-badge ${statusClass(mapping.status)}`}&gt;{mapping.status.replace(/_/g, &apos; &apos;)}&lt;/span&gt;
-        &lt;span className=&quot;mapping-explanation-confidence&quot;&gt;{Math.round(mapping.confidence * 100)}% confidence&lt;/span&gt;
-      &lt;/summary&gt;
-      &lt;div className=&quot;mapping-explanation-body&quot;&gt;
-        &lt;div className=&quot;mapping-type-line&quot;&gt;
-          &lt;span&gt;Source type: &lt;strong&gt;{sourceProfile?.declared_type ?? &apos;not mapped&apos;}&lt;/strong&gt;&lt;/span&gt;
-          &lt;span&gt;Target type: &lt;strong&gt;{targetProfile?.declared_type ?? &apos;unknown&apos;}&lt;/strong&gt;&lt;/span&gt;
-          {targetProfile?.required &amp;&amp; &lt;span className=&quot;required-tag&quot;&gt;Required target&lt;/span&gt;}
-        &lt;/div&gt;
-        &lt;ul className=&quot;mapping-evidence-list&quot;&gt;
-          {mapping.evidence.map((evidence, index) =&gt; &lt;li key={`${mapping.target_field}-evidence-${index}`}&gt;{evidence}&lt;/li&gt;)}
-        &lt;/ul&gt;
-        {mapping.status === &apos;DEFAULT&apos; &amp;&amp; &lt;p className=&quot;mapping-default-note&quot;&gt;Configured target default: &lt;strong&gt;{formatValues([mapping.default_value])}&lt;/strong&gt;&lt;/p&gt;}
-        &lt;div className=&quot;sample-preview-grid&quot;&gt;
-          &lt;div&gt;&lt;strong&gt;Sample input&lt;/strong&gt;&lt;code&gt;{inputs.length ? formatValues(inputs) : &apos;No source sample rows supplied for this field.&apos;}&lt;/code&gt;&lt;/div&gt;
-          &lt;div&gt;&lt;strong&gt;Expected output preview&lt;/strong&gt;&lt;code&gt;{output}&lt;/code&gt;&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;small className=&quot;preview-disclaimer&quot;&gt;Illustrative preview from supplied sample rows only. The app does not execute this mapping on CRM data.&lt;/small&gt;
-      &lt;/div&gt;
-    &lt;/details&gt;
-  );
-}
-
-function formatValues(values: unknown[]) {
-  return values.length ? values.map((value) =&gt; JSON.stringify(value)).join(&apos;, &apos;) : &apos;No sample values supplied.&apos;;
-}
-
-function MetricCard({ label, value, foot }: { label: string; value: string; foot: string }) {
-  return &lt;div className=&quot;summary-card&quot;&gt;&lt;div className=&quot;metric-label&quot;&gt;{label}&lt;/div&gt;&lt;div className=&quot;metric-value&quot;&gt;{value}&lt;/div&gt;&lt;div className=&quot;metric-foot&quot;&gt;{foot}&lt;/div&gt;&lt;/div&gt;;
-}
-
-function SectionHeading({ eyebrow, title, count }: { eyebrow: string; title: string; count: number }) {
-  return &lt;div className=&quot;section-title compact-title&quot;&gt;&lt;div&gt;&lt;div className=&quot;eyebrow&quot;&gt;{eyebrow}&lt;/div&gt;&lt;h2&gt;{title} &lt;span className=&quot;count-pill&quot;&gt;{count}&lt;/span&gt;&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;;
-}
-
-function MappingRow({ mapping }: { mapping: Mapping }) {
-  return &lt;tr&gt;
-    &lt;td&gt;{mapping.source_field ? &lt;strong&gt;{mapping.source_field}&lt;/strong&gt; : &lt;span className=&quot;muted&quot;&gt;—&lt;/span&gt;}&lt;/td&gt;
-    &lt;td className=&quot;mapping-arrow&quot;&gt;→&lt;/td&gt;
-    &lt;td&gt;&lt;strong&gt;{mapping.target_field}&lt;/strong&gt;&lt;/td&gt;
-    &lt;td&gt;&lt;span className={`status-badge ${statusClass(mapping.status)}`}&gt;{mapping.status.replace(/_/g, &apos; &apos;)}&lt;/span&gt;{mapping.transformation &amp;&amp; &lt;small className=&quot;transform-label&quot;&gt;{mapping.transformation.replace(/_/g, &apos; &apos;)}&lt;/small&gt;}&lt;/td&gt;
-    &lt;td&gt;&lt;div className=&quot;confidence&quot;&gt;&lt;span className=&quot;confidence-track&quot;&gt;&lt;span style={{ width: `${mapping.confidence * 100}%` }} /&gt;&lt;/span&gt;&lt;strong&gt;{Math.round(mapping.confidence * 100)}%&lt;/strong&gt;&lt;/div&gt;&lt;/td&gt;
-    &lt;td&gt;&lt;span className=&quot;evidence-text&quot;&gt;{mapping.evidence.join(&apos; &apos;)}&lt;/span&gt;{mapping.default_value != null &amp;&amp; &lt;small className=&quot;transform-label&quot;&gt;Default: {String(mapping.default_value)}&lt;/small&gt;}&lt;/td&gt;
-  &lt;/tr&gt;;
-}
-
-function EmptyState({ children }: { children: string }) {
-  return &lt;div className=&quot;small-empty&quot;&gt;{children}&lt;/div&gt;;
-}
-
-function describeRule(rule: string) {
-  const descriptions: Record&lt;string, string&gt; = {
-    EXACT_NAME_COMPATIBLE_TYPE: &apos;Exact field name and compatible type → direct map&apos;,
-    KNOWN_ALIAS_COMPATIBLE_TYPE: &apos;Configured alias and compatible type → direct map&apos;,
-    CONVERTIBLE_TYPE_REQUIRES_TRANSFORM: &apos;Types can be converted → transformation required&apos;,
-    CONFIGURED_TARGET_DEFAULT: &apos;No source match → use configured target default&apos;,
-    OPTIONAL_TARGET_LEFT_UNMAPPED: &apos;Optional target without a source → left unmapped&apos;,
-    REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT: &apos;Required target without a safe mapping/default → blocked&apos;,
-    REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION: &apos;Sample conversion failed for required target → blocked&apos;,
-    OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW: &apos;Sample conversion failed for optional target → human review&apos;,
-    UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW: &apos;Target relationship missing from source metadata → review&apos;,
-    AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW: &apos;Ambiguous or unsafe field match → human review&apos;,
-  };
-  return descriptions[rule] ?? rule.replace(/_/g, &apos; &apos;).toLowerCase();
-}
-
-export default App;</file><file path="frontend/src/styles.css">:root {
-  font-family: &apos;DM Sans&apos;, Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #17241f;
-  background: #f5f7f5;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 360px; }
-button, select, textarea { font: inherit; }
-a { color: inherit; text-decoration: none; }
-.app-shell { min-height: 100vh; }
-.sidebar { position: fixed; inset: 0 auto 0 0; width: 238px; padding: 27px 17px 18px; background: #122a22; color: #e9f1eb; display: flex; flex-direction: column; z-index: 3; }
-.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font: 800 17px Manrope, sans-serif; letter-spacing: -.5px; }
-.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; color: #123026; border-radius: 9px; background: #b7efce; font-size: 15px; }
-.brand-light { color: #91c6a9; font-weight: 500; }
-.side-label { margin: 50px 10px 12px; color: #84a294; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
-.nav-item { display: flex; gap: 12px; align-items: center; border-radius: 8px; padding: 11px 12px; margin: 2px 0; color: #bdd0c5; font-size: 12px; }
-.nav-item span { font-size: 17px; }
-.nav-item.active { background: #244238; color: #e4f5e9; }
-.sidebar-bottom { margin-top: auto; padding: 15px 10px; color: #c1d5c9; font-size: 11px; border-top: 1px solid #2e493e; }
-.sidebar-bottom small { display: block; color: #819b8d; font-size: 8px; letter-spacing: .8px; margin-top: 10px; }
-.online-dot { display: inline-block; vertical-align: middle; width: 7px; height: 7px; background: #67d99a; border-radius: 100%; margin-right: 7px; }
-.main-content { margin-left: 238px; min-height: 100vh; }
-.topbar { height: 61px; border-bottom: 1px solid #e8ece8; background: #fff; padding: 0 42px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #829089; }
-.breadcrumb span { margin: 0 8px; color: #b8c2bb; }
-.top-status { color: #4a6658; font-weight: 600; }
-.content-wrap { max-width: 1360px; padding: 35px 42px 25px; margin: auto; }
-.page-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 0 0 24px; }
-.eyebrow { color: #7d9084; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
-.eyebrow span { color: #bbc8be; }
-h1, h2, p { margin-top: 0; }
-h1, h2 { font-family: Manrope, &apos;DM Sans&apos;, sans-serif; }
-.page-heading h1 { margin: 7px 0 5px; font-size: 27px; letter-spacing: -.8px; }
-.page-heading p { margin: 0; font-size: 12px; color: #75827b; }
-.heading-tag { color: #4d745c; font-size: 10px; font-weight: 600; padding-bottom: 4px; white-space: nowrap; }
-.card { background: #fff; border: 1px solid #e7ece8; border-radius: 10px; box-shadow: 0 2px 8px #18372808; }
-.workbench { padding: 20px 22px 15px; }
-.section-title { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-.section-title h2 { font-size: 15px; margin: 5px 0 4px; letter-spacing: -.2px; }
-.section-title p { font-size: 11px; color: #859189; margin: 0; }
-.run-controls { display: flex; gap: 8px; }
-.upload-button, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: 700; }
-.upload-button { border: 1px solid #dfe7e1; color: #42584a; }
-.upload-button input { display: none; }
-.upload-button span { font-size: 15px; }
-.primary-button { border: 1px solid #167746; color: #fff; background: #167746; }
-.primary-button:disabled { opacity: .6; cursor: wait; }
-.primary-button span { font-size: 15px; line-height: 1; }
-.spinner { width: 11px; height: 11px; border: 2px solid #ffffff70; border-top-color: #fff; border-radius: 100%; animation: spin .7s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.input-editor { margin-top: 12px; }
-.input-editor summary { cursor: pointer; list-style: none; font-size: 10px; color: #4d6657; font-weight: 700; }
-.input-editor summary::-webkit-details-marker { display: none; }
-.input-editor summary::before { content: &apos;＋&apos;; display: inline-block; width: 19px; color: #348358; }
-.input-editor[open] summary::before { content: &apos;−&apos;; }
-.input-editor summary span { color: #9aa59f; font-weight: 400; margin-left: 8px; }
-.input-editor textarea { width: 100%; height: 190px; resize: vertical; margin-top: 10px; padding: 11px; border: 1px solid #e1e8e2; border-radius: 6px; font: 10px/1.5 Consolas, monospace; color: #365241; background: #fafcfb; }
-.error-banner { margin-top: 14px; padding: 12px 14px; border-radius: 7px; color: #8e3c2b; background: #fff0ec; border: 1px solid #f3d4ca; font-size: 11px; }
-.summary-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr .8fr; gap: 12px; margin-top: 15px; }
-.summary-card { min-width: 0; padding: 15px 16px; border: 1px solid #e7ece8; border-radius: 8px; background: #fff; }
-.status-card { border-left: 3px solid #29905a; }
-.status-card.review-required { border-left-color: #d49831; }
-.status-card.blocked { border-left-color: #c75344; }
-.metric-label { font-size: 8px; color: #89968e; font-weight: 700; letter-spacing: .8px; }
-.metric-value { font: 800 23px Manrope, sans-serif; margin: 6px 0 3px; }
-.status-value { display: flex; align-items: center; margin: 6px 0 4px; font: 800 14px Manrope, sans-serif; }
-.status-dot { height: 7px; width: 7px; background: #2da263; border-radius: 50%; margin-right: 7px; }
-.review-required .status-dot { background: #d49831; }
-.blocked .status-dot { background: #c75344; }
-.metric-foot { font-size: 9px; color: #849087; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mapping-card { margin-top: 14px; overflow: hidden; }
-.schema-card { margin-top: 14px; padding: 17px 18px; }
-.schema-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.schema-summary span { padding: 6px 8px; border-radius: 5px; background: #f7faf7; color: #78867c; font-size: 8px; }
-.schema-summary strong { color: #375442; font-size: 10px; }
-.profile-scroll { border: 1px solid #edf0ed; border-radius: 6px; }
-.schema-tag { display: inline-block; padding: 3px 5px; border-radius: 4px; background: #edf4ef; color: #40704f; font-size: 8px; text-transform: uppercase; }
-.schema-tag.destination { background: #eef2f8; color: #5b7192; }
-.relationship-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
-.profile-label { color: #89968e; font-size: 8px; font-weight: 700; letter-spacing: .6px; }
-.relationship-chip { padding: 5px 7px; border-radius: 4px; color: #64736a; background: #f5f8f5; font-size: 8px; }
-.relationship-chip strong { color: #477153; text-transform: uppercase; font-size: 7px; }
-.relationship-chip.destination strong { color: #62779b; }
-.mapping-heading { padding: 17px 18px 15px; }
-.count-pill { display: inline-flex; min-width: 18px; height: 18px; align-items: center; justify-content: center; padding: 0 5px; border-radius: 10px; background: #edf4ef; color: #568064; font: 700 9px &apos;DM Sans&apos;, sans-serif; vertical-align: 1px; }
-.audit-chip { white-space: nowrap; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; font: 9px Consolas, monospace; color: #647d6c; }
-.table-scroll { overflow: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-th { padding: 9px 11px; background: #f8faf8; border-top: 1px solid #edf0ed; border-bottom: 1px solid #edf0ed; font-size: 8px; color: #829087; letter-spacing: .55px; white-space: nowrap; }
-td { padding: 11px; border-bottom: 1px solid #eff2ef; font-size: 10px; color: #536158; vertical-align: middle; }
-tbody tr:last-child td { border-bottom: 0; }
-td strong { color: #2b3d31; font-size: 10px; font-weight: 600; }
-.mapping-arrow { color: #aab6ad; width: 25px; }
-.muted { color: #c4ccc6; }
-.status-badge { display: inline-block; border-radius: 4px; padding: 4px 6px; white-space: nowrap; font-size: 8px; font-weight: 700; background: #edf5ef; color: #39744c; }
-.status-badge.transform { background: #eef3fb; color: #5372a1; }
-.status-badge.default { background: #f3f0fa; color: #7460a0; }
-.status-badge.unmapped { background: #f0f2f1; color: #78827c; }
-.status-badge.review, .status-badge.review-required { background: #fff4e2; color: #a26d17; }
-.status-badge.blocked { background: #fff0ed; color: #ad5144; }
-.transform-label { display: block; color: #718477; font-size: 8px; margin-top: 4px; }
-.confidence { display: flex; align-items: center; gap: 6px; min-width: 74px; }
-.confidence-track { width: 40px; height: 4px; border-radius: 4px; background: #edf0ed; overflow: hidden; }
-.confidence-track span { display: block; height: 100%; background: #40a169; border-radius: inherit; }
-.confidence strong { font-size: 9px; }
-.evidence-text { display: block; min-width: 140px; max-width: 260px; color: #77847b; line-height: 1.45; }
-.detail-card { margin-top: 14px; padding: 17px 18px; }
-.mapping-explanation-list { display: grid; gap: 6px; }
-.mapping-explanation { border: 1px solid #e8ede9; border-radius: 6px; overflow: hidden; }
-.mapping-explanation[open] { border-color: #cfdfd2; }
-.mapping-explanation &gt; summary { display: grid; grid-template-columns: minmax(200px, 1fr) auto 110px; gap: 12px; align-items: center; padding: 9px 10px; cursor: pointer; list-style: none; background: #fbfcfb; }
-.mapping-explanation &gt; summary::-webkit-details-marker { display: none; }
-.mapping-explanation-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; overflow-wrap: anywhere; }
-.mapping-explanation-fields strong { color: #3b5042; font-size: 9px; }
-.mapping-explanation-confidence { color: #7a887f; font-size: 8px; text-align: right; white-space: nowrap; }
-.mapping-explanation-body { padding: 10px; border-top: 1px solid #edf0ed; }
-.mapping-type-line { display: flex; flex-wrap: wrap; gap: 8px 16px; color: #79867d; font-size: 8px; }
-.mapping-type-line strong { color: #455b4b; }
-.required-tag { padding: 2px 5px; border-radius: 4px; background: #fff3dd; color: #8a641c; font-weight: 700; }
-.mapping-evidence-list { display: grid; gap: 3px; margin: 8px 0; padding-left: 15px; color: #68776d; font-size: 8px; }
-.mapping-default-note { margin: 7px 0; color: #66756b; font-size: 8px; }
-.sample-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sample-preview-grid &gt; div { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 5px; background: #f7faf7; }
-.sample-preview-grid strong { color: #718078; font-size: 8px; }
-.sample-preview-grid code { color: #335541; font: 8px/1.5 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
-.preview-disclaimer { display: block; margin-top: 7px; color: #929d95; font-size: 7px; }
-.lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-.lower-grid &gt; .card { padding: 17px 18px; min-width: 0; }
-.compact-title { align-items: start; margin-bottom: 13px; }
-.compact-title h2 { margin-bottom: 0; }
-.transform-list { display: grid; gap: 9px; }
-.transform-item { display: flex; gap: 10px; padding: 9px; border-radius: 6px; background: #f8faf8; }
-.transform-icon { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 auto; border-radius: 6px; background: #edf4ef; color: #42815a; font-size: 10px; font-weight: 700; }
-.transform-item strong { font-size: 9px; text-transform: capitalize; }
-.transform-item p { font-size: 9px; color: #627268; margin: 3px 0; }
-.transform-item p span { padding: 0 4px; color: #a5b0a8; }
-.transform-item small { color: #8a968e; font-size: 8px; line-height: 1.4; }
-.transform-content { min-width: 0; flex: 1; }
-.preview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
-.preview-row &gt; span { display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid #edf0ed; border-radius: 4px; background: #fff; }
-.preview-row b { color: #7a887f; font-size: 7px; }
-.preview-row code { color: #355540; font: 8px/1.4 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
-.transform-content .preview-disclaimer { margin-top: 5px; }
-.validation-overview { display: flex; gap: 26px; border-radius: 6px; background: #f8faf8; padding: 11px; margin-bottom: 9px; }
-.validation-overview div { display: flex; flex-direction: column; gap: 3px; }
-.validation-overview strong { font: 700 13px Manrope, sans-serif; }
-.validation-overview span { font-size: 8px; color: #849087; }
-.issue-list { display: grid; gap: 7px; }
-.issue { display: flex; align-items: start; gap: 8px; padding: 8px; background: #fff8f1; border-radius: 5px; }
-.issue-icon { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 100%; color: #9e6d23; background: #f7e3be; font-size: 9px; font-weight: 700; }
-.issue strong { font-size: 8px; text-transform: capitalize; color: #735a36; }
-.issue-severity { margin-left: 4px; color: #9b7a44; font-size: 7px; text-transform: uppercase; }
-.issue.error { background: #fff1ee; }
-.issue.error .issue-icon { color: #9b473a; background: #f5d6d0; }
-.issue.error strong, .issue.error .issue-severity { color: #93483e; }
-.issue p { font-size: 9px; color: #887a65; margin: 3px 0 0; line-height: 1.45; }
-.small-empty { padding: 12px 5px; color: #8b978e; font-size: 10px; }
-.explanation-card { display: flex; gap: 13px; padding: 18px; margin-top: 14px; background: #f7faf7; }
-.explanation-icon { display: grid; place-items: center; flex: 0 0 auto; width: 31px; height: 31px; border-radius: 8px; background: #e8f3eb; color: #478459; font-size: 18px; }
-.explanation-card h2 { font-size: 13px; margin: 4px 0; }
-.explanation-card p { margin: 0; color: #68776d; font-size: 10px; line-height: 1.6; }
-.rule-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-.rule-list span { border: 1px solid #e2eae3; color: #718078; padding: 4px 6px; border-radius: 4px; font-size: 7px; }
-.agents-card { margin-top: 14px; padding: 17px 18px; }
-.section-help { margin: -5px 0 13px; color: #78867d; font-size: 10px; line-height: 1.5; }
-.agent-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
-.agent-step { padding: 10px; border: 1px solid #edf0ed; border-radius: 6px; min-width: 0; background: #fff; }
-.agent-step[open] { border-color: #cbded0; background: #fbfdfb; }
-.agent-step summary { display: flex; gap: 7px; align-items: flex-start; cursor: pointer; list-style: none; }
-.agent-step summary::-webkit-details-marker { display: none; }
-.agent-title { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 5px; }
-.agent-number { color: #72a181; font: 700 9px Consolas, monospace; }
-.agent-title strong { font-size: 8px; line-height: 1.4; }
-.agent-title small { font-size: 7px; color: #99a39b; }
-.agent-toggle { flex: 0 0 auto; color: #478459; font-size: 7px; }
-.agent-summary { margin: 9px 0 5px; color: #55665a; font-size: 9px; font-weight: 600; line-height: 1.45; }
-.agent-findings { display: grid; gap: 5px; margin: 7px 0 0; padding-left: 15px; color: #68776d; font-size: 8px; line-height: 1.5; }
-.agent-findings li { padding-left: 1px; overflow-wrap: anywhere; }
-.audit-card { margin-top: 14px; padding: 17px 18px; }
-.audit-ref { font-family: Consolas, monospace; color: #537b61; }
-.audit-list { display: grid; gap: 8px; }
-.audit-run { border: 1px solid #e6ece7; border-radius: 7px; overflow: hidden; }
-.audit-run[open] { border-color: #d3e2d6; }
-.audit-run-summary { display: grid; grid-template-columns: minmax(190px, 1.5fr) auto minmax(125px, .8fr) auto; gap: 13px; align-items: center; padding: 11px 12px; cursor: pointer; list-style: none; background: #fbfcfb; }
-.audit-run-summary::-webkit-details-marker { display: none; }
-.audit-run-identity { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.audit-run-identity strong { font-size: 9px; }
-.audit-run-identity small { color: #78867d; font-size: 8px; overflow-wrap: anywhere; }
-.audit-run-count { color: #66756b; font-size: 8px; }
-.audit-expand { color: #39744c; font-size: 8px; white-space: nowrap; }
-.audit-expand span { display: inline-block; margin-left: 4px; transition: transform .15s ease; }
-.audit-run[open] .audit-expand span { transform: rotate(180deg); }
-.audit-run-body { display: grid; gap: 15px; padding: 14px; border-top: 1px solid #edf0ed; }
-.audit-decision { padding: 12px; border: 1px solid #e4ece5; border-radius: 6px; background: #f8fbf8; }
-.audit-decision &gt; strong { display: block; margin-top: 5px; color: #33493a; font-size: 11px; }
-.audit-decision &gt; p { margin: 7px 0 0; color: #68776d; font-size: 9px; line-height: 1.6; }
-.audit-metrics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
-.audit-metrics span { padding: 6px 8px; border-radius: 4px; background: #fff; color: #78867d; font-size: 8px; }
-.audit-metrics strong { color: #365b42; font-size: 9px; margin-right: 3px; }
-.audit-detail-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; }
-.audit-detail-section { min-width: 0; }
-.audit-detail-section h3 { margin: 0 0 9px; color: #42584a; font-size: 10px; }
-.issue small { display: block; margin-top: 5px; color: #8a7961; font-size: 8px; overflow-wrap: anywhere; }
-.audit-mapping-list { display: grid; gap: 6px; max-height: 340px; overflow: auto; }
-.audit-mapping { padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; }
-.audit-mapping-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.audit-mapping-top &gt; span:first-child { overflow-wrap: anywhere; }
-.audit-mapping p { margin: 5px 0 0; color: #78847b; font-size: 8px; line-height: 1.45; }
-.audit-plain-list { display: grid; gap: 6px; margin: 0; padding-left: 16px; color: #68776d; font-size: 9px; line-height: 1.5; }
-.audit-preview { margin-top: 4px; padding: 6px; border-radius: 4px; background: #f7faf7; color: #66756b; font-size: 8px; overflow-wrap: anywhere; }
-.audit-preview &gt; strong { color: #46604d; }
-.audit-preview span { padding: 0 4px; color: #a5b0a8; }
-.audit-agent-list { display: grid; gap: 5px; }
-.audit-agent { border: 1px solid #edf0ed; border-radius: 5px; }
-.audit-agent summary { display: grid; grid-template-columns: 23px minmax(130px, .7fr) 1.5fr; gap: 7px; align-items: start; padding: 8px; cursor: pointer; list-style: none; }
-.audit-agent summary::-webkit-details-marker { display: none; }
-.audit-agent summary strong { color: #35493b; font-size: 8px; }
-.audit-agent summary &gt; span:last-child { color: #79857c; font-size: 8px; line-height: 1.4; }
-.audit-agent .agent-findings { padding: 0 12px 9px 43px; margin-top: 0; }
-.audit-workflow-id { margin: 10px 0 0; color: #89958d; font: 8px Consolas, monospace; overflow-wrap: anywhere; }
-.empty-workspace { margin: 15px 0; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed #dce5dd; border-radius: 9px; background: #fbfcfb; text-align: center; }
-.empty-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; color: #548466; background: #eaf3ec; font-size: 20px; }
-.empty-workspace h2 { font-size: 14px; margin: 12px 0 5px; }
-.empty-workspace p { margin: 0; color: #89948d; font-size: 10px; }
-footer { color: #9aa49c; text-align: center; padding: 22px 0 0; font-size: 9px; }
-footer span { padding: 0 5px; }
-
-@media (max-width: 1100px) {
-  .content-wrap { padding-right: 24px; padding-left: 24px; }
-  .topbar { padding: 0 24px; }
-  .agent-grid { grid-template-columns: repeat(3, 1fr); }
-  .summary-grid { grid-template-columns: 1fr 1fr; }
-  .audit-detail-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-  .sidebar { position: static; width: auto; height: auto; padding: 12px 16px; flex-direction: row; align-items: center; }
-  .side-label, .nav-item, .sidebar-bottom { display: none; }
-  .main-content { margin: 0; }
-  .topbar { height: 46px; }
-  .content-wrap { padding: 24px 14px; }
-  .page-heading { align-items: start; flex-direction: column; }
-  .heading-tag { display: none; }
-  .workbench { padding: 15px; }
-  .section-title { align-items: start; flex-direction: column; }
-  .run-controls { width: 100%; }
-  .run-controls &gt; * { flex: 1; }
-  .summary-grid, .lower-grid { grid-template-columns: 1fr 1fr; }
-  .status-card { grid-column: span 2; }
-  .lower-grid { grid-template-columns: 1fr; }
-  .agent-grid { grid-template-columns: 1fr 1fr; }
-  .audit-run-summary { grid-template-columns: 1fr auto; gap: 8px; }
-  .audit-run-count { grid-column: 1; }
-  .audit-expand { grid-column: 2; grid-row: 2; }
-  .audit-agent summary { grid-template-columns: 20px 1fr; }
-  .audit-agent summary &gt; span:last-child { grid-column: 2; }
-  .mapping-explanation &gt; summary { grid-template-columns: 1fr auto; gap: 7px; }
-  .mapping-explanation-confidence { grid-column: 1 / -1; text-align: left; }
-  .sample-preview-grid, .preview-row { grid-template-columns: 1fr; }
-  .mapping-heading { flex-direction: row; align-items: center; }
-  .audit-chip { font-size: 7px; }
-}
-@media (max-width: 480px) {
-  .summary-grid { gap: 7px; }
-  .summary-card { padding: 12px; }
-  .metric-value { font-size: 20px; }
-  .agent-grid { grid-template-columns: 1fr; }
-}</file><file path="README.md"># CRM Data Migration Mapping Intelligence
+        assert result[&quot;validation&quot;][&quot;required_coverage&quot;] == expected_coverage</file><file path="README.md"># CRM Data Migration Mapping Intelligence
 
 A deterministic, explainable MVP for recommending mappings between source and destination CRM schemas. The implementation follows the ABIP reference project&apos;s layered FastAPI + React structure while keeping the Product Bible as the domain source of truth.
 
 ## What is included
 
 - Five structured, deterministic agent responsibilities: Schema Analyzer, Field Mapping, Transformation, Validation, and Migration Decision.
-- Run-scoped workflow context and explicit input, profile, mapping, validation, result, and audit models.
+- A visible run-scoped shared workflow context with ordered agent responsibilities, run-specific input summaries, context updates, structured outputs, recommendation, explanation, and audit reference.
+- Explicit input, profile, mapping, validation, result, and audit models.
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
 - Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory audit trail.

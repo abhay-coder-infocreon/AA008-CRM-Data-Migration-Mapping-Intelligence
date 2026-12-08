@@ -1,8 +1,10 @@
 export const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
+type MigrationTable = { name: string; columns: unknown[] };
+
 export type MigrationRequest = {
-  source_schema: { name: string; tables: unknown[]; relationships?: unknown[] };
-  destination_schema: { name: string; tables: unknown[]; relationships?: unknown[] };
+  source_schema: { name: string; tables: MigrationTable[]; relationships?: unknown[] };
+  destination_schema: { name: string; tables: MigrationTable[]; relationships?: unknown[] };
   sample_rows?: Record<string, Record<string, unknown>[]>;
   aliases?: Record<string, string[]>;
 };
@@ -22,6 +24,10 @@ export type AgentOutput = {
   summary: string;
   evidence_count: number;
   details: string[];
+  responsibility: string;
+  input_summary: string[];
+  context_updates: string[];
+  output_artifact: string | null;
 };
 
 export type TransformationStep = {
@@ -118,6 +124,7 @@ export type MigrationResult = {
   triggered_rules: string[];
   explanation: string;
   audit_reference: string;
+  errors: string[];
 };
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {

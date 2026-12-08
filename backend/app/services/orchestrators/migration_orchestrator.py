@@ -19,6 +19,11 @@ AUDIT_LOG: list[AuditRecord] = []
 
 def run_migration(request: MigrationRequest) -> MigrationResult:
     workflow_id = str(uuid4())
+    source_field_count = sum(len(table.columns) for table in request.source_schema.tables)
+    destination_field_count = sum(
+        len(table.columns) for table in request.destination_schema.tables
+    )
+    sample_row_count = sum(len(rows) for rows in request.sample_rows.values())
     context = WorkflowContext(
         workflow_id=workflow_id,
         source_schema=request.source_schema,
@@ -53,6 +58,17 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
                     f"source fields."
                 ),
             ],
+            responsibility=(
+                "Profiles source and destination fields, types, constraints, relationships, "
+                "and supplied source sample values."
+            ),
+            input_summary=[
+                f"source_schema: {len(request.source_schema.tables)} tables, {source_field_count} fields.",
+                f"destination_schema: {len(request.destination_schema.tables)} tables, {destination_field_count} fields.",
+                f"sample_rows: {sample_row_count} rows across {len(request.sample_rows)} tables.",
+            ],
+            context_updates=["schema_profile", "agent_outputs"],
+            output_artifact="schema_profile",
         )
     )
     context.mapping_candidates = map_fields(request)
@@ -69,6 +85,16 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
                 )
                 for mapping in context.mapping_candidates
             ],
+            responsibility=(
+                "Matches candidate source and target fields by normalized name and configured "
+                "aliases, then assigns deterministic mapping status and confidence."
+            ),
+            input_summary=[
+                f"source_schema + destination_schema: {source_field_count} source fields and {destination_field_count} target fields.",
+                f"aliases: {len(request.aliases)} configured target field(s).",
+            ],
+            context_updates=["mapping_candidates", "agent_outputs"],
+            output_artifact="mapping_candidates",
         )
     )
     context.transformation_plan = plan_transformations(request, context.mapping_candidates)
@@ -97,6 +123,17 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
                 for step in context.transformation_plan
             ]
             or ["No conversions, defaults, or normalizations were required by the configured rules."],
+            responsibility=(
+                "Plans deterministic conversions, configured defaults, and sample-evidenced "
+                "normalizations, with previews only for supplied sample values."
+            ),
+            input_summary=[
+                f"source_schema + destination_schema: {source_field_count} source fields and {destination_field_count} target fields.",
+                f"mapping_candidates: {len(context.mapping_candidates)} target fields ({sum(mapping.status == 'TRANSFORM' for mapping in context.mapping_candidates)} conversions and {sum(mapping.status == 'DEFAULT' for mapping in context.mapping_candidates)} defaults).",
+                f"sample_rows: {sample_row_count} rows available for transformation previews.",
+            ],
+            context_updates=["transformation_plan", "agent_outputs"],
+            output_artifact="transformation_plan",
         )
     )
     context.validation_results = validate_mappings(
@@ -133,6 +170,17 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
                     "were verified against source metadata."
                 ),
             ],
+            responsibility=(
+                "Checks required target coverage, sample conversion results, and destination "
+                "relationship preservation against source metadata."
+            ),
+            input_summary=[
+                f"mapping_candidates: {len(context.mapping_candidates)} target field mappings.",
+                f"transformation_plan: {len(context.transformation_plan)} planned step(s).",
+                f"destination constraints: {context.validation_results.required_targets} required fields and {context.validation_results.relationship_count} relationships.",
+            ],
+            context_updates=["validation_results", "agent_outputs"],
+            output_artifact="validation_results",
         )
     )
     status, score, summary, rules = decide(
@@ -198,6 +246,16 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
                 ),
                 f"Overall mapping confidence: {score:.0%}.",
             ],
+            responsibility=(
+                "Applies deterministic decision precedence to mapping and validation results, "
+                "then returns a migration recommendation and average mapping confidence."
+            ),
+            input_summary=[
+                f"mapping_candidates: {len(context.mapping_candidates)} target fields.",
+                f"validation_results: {context.validation_results.required_targets_covered}/{context.validation_results.required_targets} required fields covered; {context.validation_results.relationship_conflicts} relationship conflict(s); {len(context.validation_results.issues)} issue(s).",
+            ],
+            context_updates=["final_recommendation", "agent_outputs"],
+            output_artifact="final_recommendation",
         )
     )
 
@@ -256,4 +314,5 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
         triggered_rules=rules,
         explanation=explanation,
         audit_reference=audit.audit_reference,
+        errors=context.errors,
     )

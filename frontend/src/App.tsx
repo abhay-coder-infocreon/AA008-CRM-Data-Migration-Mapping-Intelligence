@@ -1,6 +1,7 @@
 import { ChangeEvent, useEffect, useState } from 'react';
 import {
   analyzeMigration,
+  AgentOutput,
   AuditEntry,
   getAudit,
   Mapping,
@@ -14,6 +15,7 @@ const statusClass = (status: string) => status.toLowerCase().replace(/_/g, '-');
 
 function App() {
   const [request, setRequest] = useState<MigrationRequest | null>(null);
+  const [resultRequest, setResultRequest] = useState<MigrationRequest | null>(null);
   const [requestText, setRequestText] = useState('');
   const [inputValid, setInputValid] = useState(true);
   const [result, setResult] = useState<MigrationResult | null>(null);
@@ -36,6 +38,7 @@ function App() {
         throw new Error('JSON must include source_schema and destination_schema tables.');
       }
       setRequest(parsed);
+      setResultRequest(null);
       setRequestText(JSON.stringify(parsed, null, 2));
       setInputValid(true);
       setResult(null);
@@ -49,11 +52,13 @@ function App() {
 
   const runAnalysis = async () => {
     if (!request || !inputValid) return;
+    const submittedRequest = request;
     setLoading(true);
     setError('');
     try {
-      const analysis = await analyzeMigration(request);
+      const analysis = await analyzeMigration(submittedRequest);
       setResult(analysis);
+      setResultRequest(submittedRequest);
       setAudit(await getAudit());
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Analysis failed.');
@@ -149,6 +154,8 @@ function App() {
                 <MetricCard label="REVIEW ITEMS" value={String(result.validation.review_count)} foot={`${result.validation.relationship_conflicts} relationship conflicts`} />
               </section>
 
+              {resultRequest && <WorkflowOverview request={resultRequest} result={result} />}
+
               <section className="card schema-card">
                 <SectionHeading eyebrow="SCHEMA ANALYZER OUTPUT" title="Schema profile" count={result.schema_profile.fields.length} />
                 <div className="schema-summary">
@@ -239,17 +246,17 @@ function App() {
               </section>
 
               <section className="card agents-card">
-                <SectionHeading eyebrow="RUN-SCOPED WORKFLOW" title="Agent execution trace" count={result.agent_outputs.length} />
-                <p className="section-help">Open a step to see exactly what it checked and what it found. Review the Validation and Decision steps first when a run is flagged.</p>
-                <div className="agent-grid">{result.agent_outputs.map((agent, index) => <details className="agent-step" key={agent.agent} open={agent.agent === 'Validation Agent' && result.validation.issues.length > 0}>
-                  <summary>
-                    <span className="agent-number">0{index + 1}</span>
-                    <span className="agent-title"><strong>{agent.agent}</strong><small>{agent.evidence_count} evidence item{agent.evidence_count === 1 ? '' : 's'}</small></span>
-                    <span className="agent-toggle">Details</span>
-                  </summary>
-                  <p className="agent-summary">{agent.summary}</p>
-                  <ul className="agent-findings">{agent.details.map((detail, detailIndex) => <li key={`${agent.agent}-${detailIndex}`}>{detail}</li>)}</ul>
-                </details>)}</div>
+                <SectionHeading eyebrow="RUN-SCOPED WORKFLOW" title="Agent execution trace" count={result.agent_sequence.length} />
+                <p className="section-help">Agents are shown in the sequence recorded by the orchestrator. Expand a step to inspect its inputs, structured output, and context updates.</p>
+                <div className="agent-grid">{result.agent_sequence.map((agentName, index) => {
+                  const agent = result.agent_outputs.find((output) => output.agent === agentName);
+                  return agent ? <AgentTraceCard
+                    key={agent.agent}
+                    agent={agent}
+                    index={index}
+                    workflow={result}
+                  /> : null;
+                })}</div>
               </section>
             </>
           ) : <section className="empty-workspace"><span className="empty-mark">⇄</span><h2>Your mapping results will appear here</h2><p>Upload a schema JSON file, then run the deterministic analysis.</p></section>}
@@ -325,10 +332,15 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
 
         <section className="audit-detail-section">
           <h3>Agent findings</h3>
-          <div className="audit-agent-list">{entry.agent_outputs.map((agent, index) => <details className="audit-agent" key={`${entry.audit_reference}-${agent.agent}`}>
-            <summary><span className="agent-number">0{index + 1}</span><strong>{agent.agent}</strong><span>{agent.summary}</span></summary>
-            <ul className="agent-findings">{agent.details.map((detail, detailIndex) => <li key={`${agent.agent}-${detailIndex}`}>{detail}</li>)}</ul>
-          </details>)}</div>
+          <div className="agent-grid">{entry.agent_sequence.map((agentName, index) => {
+            const agent = entry.agent_outputs.find((output) => output.agent === agentName);
+            return agent ? <AgentTraceCard
+              key={`${entry.audit_reference}-${agent.agent}`}
+              agent={agent}
+              index={index}
+              workflow={entry}
+            /> : null;
+          })}</div>
         </section>
 
         <section className="audit-detail-section">
@@ -339,6 +351,145 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
       </div>
     </details>
   );
+}
+
+function WorkflowOverview({ request, result }: { request: MigrationRequest; result: MigrationResult }) {
+  const sourceFields = request.source_schema.tables.reduce(
+    (count, table) => count + table.columns.length,
+    0,
+  );
+  const destinationFields = request.destination_schema.tables.reduce(
+    (count, table) => count + table.columns.length,
+    0,
+  );
+  const sampleRowCount = Object.values(request.sample_rows ?? {}).reduce(
+    (count, rows) => count + rows.length,
+    0,
+  );
+  const contextItems: [string, string][] = [
+    ['workflow_id', result.workflow_id],
+    ['source_schema', `${request.source_schema.name} · ${request.source_schema.tables.length} tables · ${sourceFields} fields`],
+    ['destination_schema', `${request.destination_schema.name} · ${request.destination_schema.tables.length} tables · ${destinationFields} fields`],
+    ['schema_profile', `${result.schema_profile.fields.length} fields profiled · ${result.schema_profile.relationships.length} relationships`],
+    ['mapping_candidates', `${result.mappings.length} target fields`],
+    ['transformation_plan', `${result.transformation_plan.length} planned steps`],
+    ['validation_results', `${result.validation.issues.length} issue(s) · ${result.validation.required_targets_covered}/${result.validation.required_targets} required fields covered`],
+    ['agent_outputs', result.agent_sequence.join(' → ')],
+    ['final_recommendation', `${result.status} · ${Math.round(result.score * 100)}% average mapping confidence`],
+    ['explanation', result.explanation],
+    ['audit_reference', result.audit_reference],
+    ['errors', result.errors.length ? result.errors.join(' · ') : 'None recorded'],
+  ];
+
+  return (
+    <section className="card workflow-overview" aria-label="Business input and run-scoped shared workflow context">
+      <div className="workflow-overview-heading">
+        <div>
+          <div className="eyebrow">WORKFLOW CONTEXT</div>
+          <h2>Business input &amp; run-scoped shared workflow context</h2>
+        </div>
+        <span className="workflow-id-chip">Workflow · {result.workflow_id}</span>
+      </div>
+      <div className="workflow-overview-grid">
+        <section className="workflow-input-panel">
+          <h3>Business input used in this run</h3>
+          <p>Validated request submitted to the API before agent execution.</p>
+          <dl>
+            <div><dt>Source</dt><dd>{request.source_schema.name} · {request.source_schema.tables.length} tables · {sourceFields} fields</dd></div>
+            <div><dt>Destination</dt><dd>{request.destination_schema.name} · {request.destination_schema.tables.length} tables · {destinationFields} fields</dd></div>
+            <div><dt>Sample rows</dt><dd>{sampleRowCount} supplied across {Object.keys(request.sample_rows ?? {}).length} tables</dd></div>
+            <div><dt>Alias targets</dt><dd>{Object.keys(request.aliases ?? {}).length} configured</dd></div>
+          </dl>
+          <div className="context-builder-note">
+            <strong>Context initialization · Migration orchestrator</strong>
+            <span>Creates the workflow ID and initializes context with source and destination schemas before the five domain agents run.</span>
+          </div>
+          <details className="business-input-json">
+            <summary>Inspect supplied business input</summary>
+            <pre>{JSON.stringify(request, null, 2)}</pre>
+          </details>
+        </section>
+        <section className="workflow-context-panel">
+          <h3>Current context snapshot</h3>
+          <p>Run-local state after recommendation and audit creation.</p>
+          <dl className="context-item-list">
+            {contextItems.map(([key, value]) => <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>)}
+          </dl>
+        </section>
+      </div>
+    </section>
+  );
+}
+
+function AgentTraceCard({
+  agent,
+  index,
+  workflow,
+}: {
+  agent: AgentOutput;
+  index: number;
+  workflow: MigrationResult | AuditEntry;
+}) {
+  const structuredOutput = getStructuredOutput(agent, workflow);
+
+  return (
+    <article className="agent-step">
+      <div className="agent-card-heading">
+        <span className="agent-number">{String(index + 1).padStart(2, '0')}</span>
+        <div className="agent-title"><strong>{agent.agent}</strong><small>{agent.evidence_count} evidence item{agent.evidence_count === 1 ? '' : 's'}</small></div>
+        <span className="agent-complete">Completed</span>
+      </div>
+      <p className="agent-responsibility">{agent.responsibility}</p>
+      <p className="agent-summary">{agent.summary}</p>
+      <details className="agent-inspection">
+        <summary>Inspect inputs, structured output &amp; context updates</summary>
+        <div className="agent-inspection-grid">
+          <section>
+            <h4>Important input</h4>
+            <ul className="agent-findings">{agent.input_summary.map((item, itemIndex) => <li key={`${agent.agent}-input-${itemIndex}`}>{item}</li>)}</ul>
+          </section>
+          <section>
+            <h4>Context fields updated</h4>
+            <div className="context-update-list">{agent.context_updates.map((field) => <code key={`${agent.agent}-${field}`}>{field}</code>)}</div>
+          </section>
+        </div>
+        <details className="agent-output-json">
+          <summary>Structured output · {agent.output_artifact ?? 'agent result'}</summary>
+          <pre>{JSON.stringify(structuredOutput, null, 2)}</pre>
+        </details>
+        {agent.details.length > 0 && <section className="agent-evidence-section">
+          <h4>Evidence and findings</h4>
+          <ul className="agent-findings">{agent.details.map((detail, detailIndex) => <li key={`${agent.agent}-finding-${detailIndex}`}>{detail}</li>)}</ul>
+        </section>}
+      </details>
+    </article>
+  );
+}
+
+function getStructuredOutput(agent: AgentOutput, workflow: MigrationResult | AuditEntry) {
+  switch (agent.output_artifact) {
+    case 'schema_profile':
+      return workflow.schema_profile;
+    case 'mapping_candidates':
+      return workflow.mappings;
+    case 'transformation_plan':
+      return workflow.transformation_plan;
+    case 'validation_results':
+      return workflow.validation;
+    case 'final_recommendation':
+      return 'final_recommendation' in workflow
+        ? workflow.final_recommendation
+        : {
+          status: workflow.status,
+          score: workflow.score,
+          summary: workflow.summary,
+        };
+    default:
+      return { summary: agent.summary, details: agent.details };
+  }
 }
 
 function MappingExplanation({

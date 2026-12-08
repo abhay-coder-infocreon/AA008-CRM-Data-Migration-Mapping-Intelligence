@@ -160,6 +160,10 @@ class AgentOutput(BaseModel):
     summary: str
     evidence_count: int
     details: list[str] = Field(default_factory=list)
+    responsibility: str = ""
+    input_summary: list[str] = Field(default_factory=list)
+    context_updates: list[str] = Field(default_factory=list)
+    output_artifact: str | None = None
 
 
 class AuditRecord(BaseModel):
@@ -211,6 +215,7 @@ class MigrationResult(BaseModel):
     triggered_rules: list[str]
     explanation: str
     audit_reference: str
+    errors: list[str] = Field(default_factory=list)
 
 
 class DemoScenario(BaseModel):

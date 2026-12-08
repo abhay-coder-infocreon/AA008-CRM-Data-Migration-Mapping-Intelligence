@@ -5,7 +5,8 @@ A deterministic, explainable MVP for recommending mappings between source and de
 ## What is included
 
 - Five structured, deterministic agent responsibilities: Schema Analyzer, Field Mapping, Transformation, Validation, and Migration Decision.
-- Run-scoped workflow context and explicit input, profile, mapping, validation, result, and audit models.
+- A visible run-scoped shared workflow context with ordered agent responsibilities, run-specific input summaries, context updates, structured outputs, recommendation, explanation, and audit reference.
+- Explicit input, profile, mapping, validation, result, and audit models.
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
 - Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory audit trail.

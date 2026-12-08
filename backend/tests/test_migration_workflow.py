@@ -37,6 +37,36 @@ def test_simple_scenario_returns_direct_mappings_and_audit():
     assert len(AUDIT_LOG[0].agent_outputs) == 5
 
 
+def test_agent_trace_records_inputs_context_changes_and_structured_outputs():
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "naming-mismatch"
+    )
+    response = client.post("/api/migrations/analyze", json=scenario["request"])
+    result = response.json()
+
+    assert response.status_code == 200
+    assert result["agent_sequence"] == [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent",
+    ]
+    schema_agent, mapping_agent, transformation_agent, _, decision_agent = result["agent_outputs"]
+    assert schema_agent["responsibility"]
+    assert "source_schema" in schema_agent["input_summary"][0]
+    assert schema_agent["output_artifact"] == "schema_profile"
+    assert schema_agent["context_updates"] == ["schema_profile", "agent_outputs"]
+    assert mapping_agent["output_artifact"] == "mapping_candidates"
+    assert "source_schema + destination_schema" in transformation_agent["input_summary"][0]
+    assert "mapping_candidates" in decision_agent["input_summary"][0]
+    assert decision_agent["output_artifact"] == "final_recommendation"
+    assert result["errors"] == []
+
+    audit = next(item for item in client.get("/api/audit").json() if item["workflow_id"] == result["workflow_id"])
+    assert audit["agent_outputs"] == result["agent_outputs"]
+
+
 def test_alias_scenario_exposes_transforms_and_evidence():
     scenario = next(
         item for item in client.get("/api/scenarios").json() if item["id"] == "naming-mismatch"
