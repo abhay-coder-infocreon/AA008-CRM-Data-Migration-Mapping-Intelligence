@@ -83,7 +83,13 @@ From the project root:
 docker compose up --build
 ```
 
-Frontend: `http://localhost:5173`; backend docs: `http://localhost:8000/docs`.
+The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by default so the user's browser can reach the backend through its published host port. Override it at build time if the backend is published at another browser-accessible URL. `BACKEND_PORT` and `FRONTEND_PORT` can be overridden through the shell or a local `.env` file; the CORS and browser API URL defaults follow those ports. Set `CRM_ALLOWED_ORIGINS` or `VITE_API_BASE_URL` explicitly when using a non-local browser hostname. Defaults are for local development and contain no credentials.
+
+- Frontend: `http://localhost:5173`
+- Backend health: `http://localhost:8000/health`
+- Backend API docs: `http://localhost:8000/docs`
+
+Audit records are held in memory by the existing application and are lost when the backend container is recreated. No database or production persistence is added for this MVP.
 
 ## Validation
 
