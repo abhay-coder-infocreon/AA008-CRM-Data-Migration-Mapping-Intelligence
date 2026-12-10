@@ -4795,7 +4795,7 @@ Audit records remain in the backend process's in-memory store (latest 100 record
 
 ### Backend deployment identity
 
-The authenticated Render Dashboard confirms that the submitted backend URL belongs to a service connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. The last successfully deployed commit shown by Render is `55a581c495156caa98c962dbfbb8fd0d24a4a35b`, matching the repository's current `main` commit. The submitted backend URL is correct.
+The authenticated Render Dashboard confirms that the submitted backend URL belongs to a service connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. The last successfully deployed application commit shown by Render is `55a581c495156caa98c962dbfbb8fd0d24a4a35b`. The later GitHub commit `a2db3399e3236d059e11af6963cc1baa6e41006a` contains only the README and regenerated Repomix; Render has not deployed that documentation-only commit. The submitted backend URL is correct.
 
 ## Validation
 
