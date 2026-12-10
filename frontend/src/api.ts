@@ -108,6 +108,7 @@ export type AuditEntry = {
   validation: ValidationResults;
   explanation: string;
   errors: string[];
+  graph_trace: string[];
 };
 
 export type MigrationResult = {
@@ -125,6 +126,7 @@ export type MigrationResult = {
   explanation: string;
   audit_reference: string;
   errors: string[];
+  graph_trace: string[];
 };
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {

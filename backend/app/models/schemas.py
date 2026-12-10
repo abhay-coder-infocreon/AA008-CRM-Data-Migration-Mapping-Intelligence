@@ -184,6 +184,7 @@ class AuditRecord(BaseModel):
     validation: ValidationResults
     explanation: str
     errors: list[str] = Field(default_factory=list)
+    graph_trace: list[str]
 
 
 class WorkflowContext(BaseModel):
@@ -216,6 +217,7 @@ class MigrationResult(BaseModel):
     explanation: str
     audit_reference: str
     errors: list[str] = Field(default_factory=list)
+    graph_trace: list[str]
 
 
 class DemoScenario(BaseModel):

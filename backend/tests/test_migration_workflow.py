@@ -4,7 +4,11 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.services.orchestrators.migration_orchestrator import AUDIT_LOG
+from app.models.schemas import MigrationRequest
+from app.services.orchestrators.migration_orchestrator import (
+    AUDIT_LOG,
+    migration_graph,
+)
 
 client = TestClient(app)
 
@@ -32,9 +36,54 @@ def test_simple_scenario_returns_direct_mappings_and_audit():
     assert source_id_profile["primary_key"] is True
     assert len(result["agent_sequence"]) == 5
     assert result["triggered_rules"] == ["EXACT_NAME_COMPATIBLE_TYPE"]
+    assert result["graph_trace"] == [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "explanation_audit",
+    ]
     assert result["audit_reference"].startswith("AUD-")
     assert AUDIT_LOG[0].workflow_id == result["workflow_id"]
     assert len(AUDIT_LOG[0].agent_outputs) == 5
+    assert AUDIT_LOG[0].graph_trace == result["graph_trace"]
+
+
+def test_linear_graph_populates_shared_workflow_state():
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
+    )
+    state = migration_graph.invoke(
+        {"request": MigrationRequest.model_validate(scenario["request"])}
+    )
+
+    assert state["graph_trace"] == [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "explanation_audit",
+    ]
+    assert state["workflow_id"]
+    assert state["source_schema"].name == scenario["request"]["source_schema"]["name"]
+    assert state["destination_schema"].name == scenario["request"]["destination_schema"]["name"]
+    assert state["schema_profile"]
+    assert state["mapping_candidates"]
+    assert state["transformation_plan"] == []
+    assert state["validation_results"]
+    assert len(state["agent_outputs"]) == 5
+    assert state["final_recommendation"] == {
+        "status": "READY",
+        "score": 1.0,
+        "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+    }
+    assert state["explanation"]
+    assert state["audit_reference"] == state["audit_record"].audit_reference
+    assert state["errors"] == []
 
 
 def test_agent_trace_records_inputs_context_changes_and_structured_outputs():

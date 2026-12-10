@@ -5,13 +5,29 @@ A deterministic, explainable MVP for recommending mappings between source and de
 ## What is included
 
 - Five structured, deterministic agent responsibilities: Schema Analyzer, Field Mapping, Transformation, Validation, and Migration Decision.
-- A visible run-scoped shared workflow context with ordered agent responsibilities, run-specific input summaries, context updates, structured outputs, recommendation, explanation, and audit reference.
+- A LangGraph linear workflow with a typed run-scoped state, ordered agent nodes, explicit state updates, recommendation, explanation, audit reference, and graph trace.
 - Explicit input, profile, mapping, validation, result, and audit models.
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
 - Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory audit trail.
 - Six upload-ready JSON examples for direct mappings, aliases and transformations, relationship review, and optional/required conversion failures.
 - JSON schema upload/editor. Analysis is advisory only and does not write production data.
+
+## LangGraph workflow mapping
+
+| Existing component | LangGraph component |
+|---|---|
+| `WorkflowContext` and the run's `MigrationRequest` | `MigrationGraphState`, carrying schemas, agent outputs, mapping candidates, transformations, validation, recommendation, explanation, audit reference, and errors |
+| Context initialization in the sequential orchestrator | `context_builder` node |
+| Schema Analyzer Agent (`analyze_schemas`) | `schema_analyzer` node |
+| Field Mapping Agent (`map_fields`) | `field_mapper` node |
+| Transformation Agent (`plan_transformations`) | `transformation_planner` node |
+| Validation Agent (`validate_mappings`) | `validator` node |
+| Migration Decision Agent (`decide`) | `decision_agent` node |
+| Existing explanation and audit assembly | `explanation_audit` node |
+| Sequential `run_migration` orchestration | Compiled `StateGraph`, invoked behind the unchanged `POST /api/migrations/analyze` endpoint |
+
+The graph is linear; node order is returned as `graph_trace` without changing the existing five-agent `agent_sequence`. Deterministic business rules remain in their existing agent services.
 
 ## Run locally
 

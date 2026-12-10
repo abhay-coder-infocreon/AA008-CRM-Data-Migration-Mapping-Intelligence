@@ -346,6 +346,7 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
         <section className="audit-detail-section">
           <h3>Rules triggered</h3>
           {entry.triggered_rules.length ? <div className="rule-list">{entry.triggered_rules.map((rule) => <span key={rule}>{describeRule(rule)}</span>)}</div> : <EmptyState>No decision rules were recorded.</EmptyState>}
+          <p className="audit-workflow-id">Graph nodes: {entry.graph_trace.join(' → ')}</p>
           <p className="audit-workflow-id">Workflow ID: {entry.workflow_id}</p>
         </section>
       </div>
@@ -375,6 +376,7 @@ function WorkflowOverview({ request, result }: { request: MigrationRequest; resu
     ['transformation_plan', `${result.transformation_plan.length} planned steps`],
     ['validation_results', `${result.validation.issues.length} issue(s) · ${result.validation.required_targets_covered}/${result.validation.required_targets} required fields covered`],
     ['agent_outputs', result.agent_sequence.join(' → ')],
+    ['graph_trace', result.graph_trace.join(' → ')],
     ['final_recommendation', `${result.status} · ${Math.round(result.score * 100)}% average mapping confidence`],
     ['explanation', result.explanation],
     ['audit_reference', result.audit_reference],
@@ -401,7 +403,7 @@ function WorkflowOverview({ request, result }: { request: MigrationRequest; resu
             <div><dt>Alias targets</dt><dd>{Object.keys(request.aliases ?? {}).length} configured</dd></div>
           </dl>
           <div className="context-builder-note">
-            <strong>Context initialization · Migration orchestrator</strong>
+            <strong>Context initialization · LangGraph context_builder node</strong>
             <span>Creates the workflow ID and initializes context with source and destination schemas before the five domain agents run.</span>
           </div>
           <details className="business-input-json">
