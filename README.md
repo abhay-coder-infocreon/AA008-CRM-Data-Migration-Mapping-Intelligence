@@ -91,6 +91,46 @@ The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by de
 
 Audit records are held in memory by the existing application and are lost when the backend container is recreated. No database or production persistence is added for this MVP.
 
+## Phase 1.4 Cloud Deployment
+
+The application is publicly deployed with a Vercel frontend and a Render backend. The public frontend, backend health check, cross-origin configuration, and a complete browser workflow have been validated.
+
+- Frontend: <https://aa-008-crm-data-migration-mapping-i.vercel.app/>
+- Backend: <https://aa008-crm-data-migration-mapping.onrender.com/>
+- Backend health: <https://aa008-crm-data-migration-mapping.onrender.com/health>
+
+### Deployment configuration
+
+- Vercel project root: `frontend`
+- Vercel build command: `npm run build`
+- Vercel output directory: `dist`
+- Vercel build-time environment variable:
+  - `VITE_API_BASE_URL=https://aa008-crm-data-migration-mapping.onrender.com`
+- Render backend uses `backend/Dockerfile`; the container listens on port `8000` and exposes `GET /health`.
+- Render runtime environment variable:
+  - `CRM_ALLOWED_ORIGINS=https://aa-008-crm-data-migration-mapping-i.vercel.app`
+
+`VITE_API_BASE_URL` is embedded in the frontend bundle at build time. `CRM_ALLOWED_ORIGINS` must contain the exact deployed frontend origin, without a trailing slash. `BACKEND_PORT` and `FRONTEND_PORT` are local Docker Compose host-port overrides and are not required by these cloud services. No application secrets are required.
+
+### Cloud workflow validation
+
+Validated on 2026-12-10 using `ui_test_samples/02_aliases_and_transforms.json` through the public Vercel application:
+
+- The workflow returned `READY` with 84% average mapping confidence and 100% required-field coverage.
+- Four mappings were shown: one direct map, two transformations, and one configured default. Transformation previews included integer casting, whitespace trimming, and datetime parsing.
+- Validation reported zero issues.
+- All five agents, the run-scoped workflow context, the recommendation, and explanation were visible.
+- Audit reference `AUD-4E4F692DFD2E` was returned and displayed in the audit history.
+- The Vercel origin's CORS preflight to the Render API returned HTTP 200 with the expected `Access-Control-Allow-Origin` value.
+
+### Audit persistence limitation
+
+Audit records remain in the backend process's in-memory store (latest 100 records). They are not persisted to a database and can be lost when Render restarts or replaces the backend instance, including after an idle spin-down. Audit retrieval is therefore demonstrational, not durable.
+
+### Backend deployment identity
+
+The authenticated Render Dashboard confirms that the submitted backend URL belongs to a service connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. The last successfully deployed commit shown by Render is `55a581c495156caa98c962dbfbb8fd0d24a4a35b`, matching the repository's current `main` commit. The submitted backend URL is correct.
+
 ## Validation
 
 ```powershell
