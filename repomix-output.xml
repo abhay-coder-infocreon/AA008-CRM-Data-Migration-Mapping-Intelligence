@@ -32,7 +32,7 @@ The content is organized as follows:
 <notes>
 - Some files may have been excluded based on .gitignore rules and Repomix's configuration
 - Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
-- Files matching these patterns are excluded: md_files/repomix-output.xml
+- Files matching these patterns are excluded: md_files/**
 - Files matching patterns in .gitignore are excluded
 - Files matching default ignore patterns are excluded
 - Files are sorted by Git change count (files with more changes are at the bottom)
@@ -75,14 +75,6 @@ frontend/src/styles.css
 frontend/src/vite-env.d.ts
 frontend/tsconfig.json
 frontend/vite.config.ts
-md_files/01_LangGraph_Evolution_Guide.md
-md_files/02_Controlled_LLM_and_Evaluation_Guide.md
-md_files/02_Deterministic_AgenticAI_Architecture_Guide.md
-md_files/03_AI_Assisted_Build_and_Repomix_Guide.md
-md_files/04_Workflow_Shared_Context_Explainability_Guide.md
-md_files/05_Docker_Cloud_and_Validation_Guide.md
-md_files/AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md
-md_files/README.md
 project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf
 README.md
 ui_test_samples/01_direct_mapping.json
@@ -96,1551 +88,6 @@ ui_test_samples/README.md
 
 <files>
 This section contains the contents of the repository's files.
-
-<file path="md_files/01_LangGraph_Evolution_Guide.md">
-# RealRails Batch 2 — LangGraph Evolution Guide
-## Purpose
-
-Use this guide for Phase 2.1 and 2.2.
-
-The application already works.
-
-LangGraph is introduced to evolve **orchestration**, not to replace the Product Bible or rewrite working domain logic.
-
----
-
-# 1. Migration Principle
-
-Use this mapping:
-
-```text
-Existing Agent / Service
-        ↓
-LangGraph Node
-
-Existing Run-Scoped Shared Workflow Context
-        ↓
-Graph State
-
-Existing Sequential Orchestrator
-        ↓
-StateGraph
-
-Existing Decision Service
-        ↓
-Decision Node
-
-Existing Explanation + Audit
-        ↓
-Final Node(s)
-```
-
-Preserve existing behavior first.
-
----
-
-# 2. Graph State
-
-The graph state should represent the data already required by the working application.
-
-Typical shape:
-
-```text
-workflow_id
-business_input
-validated_input
-shared_context
-agent_outputs
-routing_status
-final_recommendation
-explanation
-audit_reference
-errors
-```
-
-Case-specific fields may be added only when they already belong to the Product Bible/implementation.
-
-Do not invent "memory" fields simply because LangGraph is being used.
-
----
-
-# 3. Node Design
-
-A LangGraph node should:
-
-- perform one meaningful step
-- read only required state
-- call/reuse existing domain logic where practical
-- return explicit state updates
-- preserve traceability
-
-Prefer wrapping existing agents/services rather than rewriting them.
-
----
-
-# 4. Phase 2.1 — Linear Graph
-
-Start with:
-
-```text
-START
-  ↓
-Context / Validation
-  ↓
-Agent A
-  ↓
-Agent B
-  ↓
-Agent C
-  ↓
-Decision
-  ↓
-Explanation / Audit
-  ↓
-END
-```
-
-The goal is to learn:
-
-- graph state
-- nodes
-- state updates
-- graph compilation
-- graph invocation
-- execution trace
-
-Do not add branching yet.
-
----
-
-# 5. Preserve API/UI
-
-Where practical:
-
-```text
-Existing API Endpoint
-        ↓
-LangGraph Invocation
-        ↓
-Same Structured Response
-```
-
-This avoids unnecessary frontend rewrites.
-
----
-
-# 6. Phase 2.2 — Conditional Routing
-
-Only add routes that correspond to real Product Bible conditions.
-
-A router should use deterministic state values, for example:
-
-```python
-if state["missing_fields"]:
-    return "request_more_info"
-
-if state["risk_score"] >= HIGH_RISK_THRESHOLD:
-    return "human_review"
-
-return "continue"
-```
-
-This is illustrative only.
-
-Use case-specific fields and rules.
-
----
-
-# 7. Good Routing Characteristics
-
-A good route is:
-
-- domain-relevant
-- deterministic
-- easy to explain
-- easy to test
-- based on existing state
-- reflected in explanation/audit
-
-Avoid a graph with many branches merely to look advanced.
-
----
-
-# 8. Route Contract
-
-For every route define:
-
-| Field | Meaning |
-|---|---|
-| Route Name | Stable internal route |
-| Condition | Exact deterministic test |
-| Reads | Graph-state fields used |
-| Destination | Next node |
-| Outcome | Business effect |
-| Evidence | What is logged/explained |
-
----
-
-# 9. Traceability
-
-Record enough to show:
-
-```text
-workflow_id
-node entered
-node completed
-important output
-route evaluated
-route selected
-final result
-```
-
-Simple application logging or a workflow trace is sufficient for the internship.
-
-Do not introduce a separate observability platform unless genuinely useful.
-
----
-
-# 10. Validation
-
-## Linear
-
-Validate:
-
-- graph compiles
-- nodes run in expected order
-- state updates correctly
-- final result matches Phase 1 behavior
-
-## Conditional
-
-Validate:
-
-- normal route
-- alternate route
-- route condition
-- destination node
-- final result
-- explanation/audit
-
----
-
-# 11. Do Not Add Yet
-
-During Posts 2.1 and 2.2 do not add:
-
-- LLM calls
-- RAG
-- vector database
-- MCP
-- knowledge graph
-- long-term memory
-
-Post 2.3 will introduce one controlled LLM enhancement.
-</file>
-
-<file path="md_files/02_Controlled_LLM_and_Evaluation_Guide.md">
-# RealRails Batch 2 — Controlled LLM & Evaluation Guide
-## Purpose
-
-Use this guide for Phase 2.3.
-
-The application already has:
-
-- deterministic domain logic
-- explainable recommendations
-- audit evidence
-- LangGraph orchestration
-- conditional routing
-
-The LLM should add a **specific capability**, not become the authority for the entire product.
-
----
-
-# 1. Product Bible Controls the LLM Role
-
-Read:
-
-> **Future Controlled LLM Opportunity**
-
-from the selected Product Bible.
-
-Use that as the approved LLM boundary.
-
-Do not add a different LLM use just because it is easier.
-
----
-
-# 2. Appropriate LLM Roles
-
-Examples:
-
-- explanation generation
-- summarization
-- extraction from unstructured notes
-- reason extraction
-- approved text classification
-- constrained interpretation
-
-Use the smallest useful capability.
-
----
-
-# 3. Preferred Architecture
-
-```text
-Deterministic Workflow
-        ↓
-Deterministic Decision
-        ↓
-LLM Enhancement
-        ↓
-Output Validation
-        ↓
-Fallback if Required
-        ↓
-Presentation / Explanation
-        ↓
-Audit
-```
-
-If the Product Bible defines LLM input interpretation, the LLM may sit earlier, but the structured output must be validated before deterministic processing continues.
-
----
-
-# 4. LLM Adapter Boundary
-
-Prefer one clear service boundary such as:
-
-```text
-LLMService
-  ├─ build_prompt()
-  ├─ invoke()
-  ├─ validate_output()
-  └─ fallback()
-```
-
-Do not spread raw provider calls through many agents.
-
-Provider-specific SDK details should remain isolated.
-
----
-
-# 5. Configuration
-
-Use environment variables for:
-
-```text
-LLM_PROVIDER
-LLM_MODEL
-LLM_API_KEY
-LLM_TIMEOUT
-```
-
-Exact names may differ.
-
-Never commit API keys.
-
-Provide an `.env.example` with placeholders only.
-
----
-
-# 6. Prompt Contract
-
-A controlled prompt should clearly define:
-
-- task
-- allowed input
-- expected output
-- forbidden assumptions
-- output schema/format
-- instruction not to invent missing facts
-
-Example pattern:
-
-```text
-ROLE:
-Generate a concise explanation of the supplied deterministic evidence.
-
-INPUT:
-<structured evidence>
-
-RULES:
-- do not change the decision
-- do not invent facts
-- mention only supplied evidence
-- return the required JSON structure
-```
-
-Adapt to the Product Bible.
-
----
-
-# 7. Structured Output
-
-Prefer structured output such as:
-
-```json
-{
-  "summary": "...",
-  "reasons": ["..."],
-  "confidence_note": "... "
-}
-```
-
-Validate:
-
-- expected fields
-- type
-- length/limits
-- allowed categories if relevant
-
-Reject/fallback on malformed output.
-
----
-
-# 8. Failure Handling
-
-Plan for:
-
-- timeout
-- provider unavailable
-- authentication/configuration error
-- malformed response
-- empty response
-- output outside allowed schema
-
-A practical fallback may be:
-
-```text
-LLM Failure
-   ↓
-Deterministic Template Explanation
-```
-
-The workflow should not become unusable only because the LLM is unavailable when a deterministic fallback is possible.
-
----
-
-# 9. Trace / Audit
-
-Record non-secret metadata such as:
-
-```text
-llm_used
-provider
-model
-status
-fallback_used
-validation_status
-```
-
-Do not record API keys.
-
-Avoid logging sensitive raw content unnecessarily.
-
----
-
-# 10. Evaluation — Keep It Small
-
-Run 3–5 scenarios.
-
-Suggested categories:
-
-1. normal valid input
-2. ambiguous/difficult input
-3. provider failure/timeout
-4. malformed output/fallback
-5. Product Bible edge case
-
-For each scenario capture:
-
-| Field | Example |
-|---|---|
-| Scenario | Normal |
-| Deterministic Outcome | REVIEW |
-| LLM Role | Explanation |
-| LLM Status | Success |
-| Validation | Pass |
-| Fallback | No |
-| Final Result Safe? | Yes |
-
-A GitHub comment/table is sufficient.
-
-No long evaluation document is required.
-
----
-
-# 11. Guardrails
-
-At minimum:
-
-- bounded LLM task
-- prompt constraints
-- structured/validated output
-- timeout
-- error handling
-- fallback
-- secret management
-- traceability
-
-Do not claim that these make an internship MVP production-ready.
-
----
-
-# 12. Do Not Force Extra Technology
-
-Phase 2.3 does not automatically require:
-
-- RAG
-- vector database
-- MCP
-- knowledge graph
-- persistent memory
-- fine-tuning
-- local GPU hosting
-- Kubernetes
-
-Add them only if the Product Bible and current post explicitly require them.
-
----
-
-# 13. Final Phase 2 Quality Check
-
-- [ ] deterministic business authority still works
-- [ ] LangGraph workflow still works
-- [ ] conditional routes still work
-- [ ] LLM has one clear Product Bible-aligned role
-- [ ] output is validated
-- [ ] fallback is demonstrated
-- [ ] LLM use is traceable
-- [ ] 3–5 scenarios evaluated
-- [ ] secrets are not committed
-- [ ] final Repomix generated
-</file>
-
-<file path="md_files/02_Deterministic_AgenticAI_Architecture_Guide.md">
-# RealRails Batch 2 — Deterministic Agentic AI Architecture Guide
-## Purpose
-
-This is the standard Phase 1 engineering contract for all approved case studies.
-
-The domain changes.  
-The architecture remains consistent.
-
----
-
-## Standard Architecture
-
-```text
-Business Input
-    ↓
-Input Validation / Adapter
-    ↓
-Context Builder
-    ↓
-Run-Scoped Shared Workflow Context
-    ↓
-Specialized Domain Agents
-    ↓
-Deterministic Rules / Scoring / Matching
-    ↓
-Decision / Recommendation Agent
-    ↓
-Structured Recommendation
-    ↓
-Explanation + Evidence
-    ↓
-Audit Trail
-    ↓
-Business UI
-```
-
----
-
-## 1. Business Input
-
-Use a structured request model.
-
-Examples:
-
-- appointment request
-- vendor offer set
-- ticket
-- work order
-- invoice
-- project snapshot
-
-Validate required fields before agent execution.
-
----
-
-## 2. Context Builder
-
-The Context Builder prepares the information required for one workflow run.
-
-Responsibilities may include:
-
-- normalize input
-- load seeded/reference data
-- derive safe calculated fields
-- initialize workflow ID
-- initialize agent-output container
-- initialize errors/status
-
-Do not put final business decision logic in the Context Builder.
-
----
-
-## 3. Run-Scoped Shared Workflow Context
-
-Recommended high-level shape:
-
-```text
-workflow_id
-business_input
-validated_input
-shared_context
-agent_outputs
-final_recommendation
-explanation
-audit_reference
-errors
-```
-
-Case-specific fields may live inside `shared_context` and `agent_outputs`.
-
-This context exists for the current workflow run.
-
-Do not call it long-term memory.
-
----
-
-## 4. Specialized Domain Agents
-
-Each agent must have:
-
-- one clear responsibility
-- defined input
-- defined output
-- limited decision boundary
-- traceable execution
-
-Avoid agents that merely rename data.
-
-A useful agent should perform meaningful domain analysis, validation, scoring, matching, or classification.
-
----
-
-## 5. Deterministic Rules
-
-Rules should be:
-
-- explicit
-- repeatable
-- testable
-- explainable
-- represented in code or configuration
-
-Examples:
-
-```text
-IF required information missing
-THEN REQUEST_MORE_INFO
-
-IF risk_score >= configured threshold
-THEN REVIEW
-
-IF candidate violates hard constraint
-THEN remove candidate
-```
-
-The same valid input + same rules should produce the same result.
-
----
-
-## 6. Decision / Recommendation Agent
-
-The Decision Agent:
-
-- reads prior agent outputs
-- applies final precedence/weighting
-- produces one structured recommendation
-- returns reasons/evidence
-
-Recommended output pattern:
-
-```json
-{
-  "status": "RECOMMENDED_ACTION",
-  "score": 82,
-  "reasons": ["..."],
-  "evidence": ["..."],
-  "review_required": false
-}
-```
-
-The exact fields should fit the Product Bible.
-
----
-
-## 7. Explanation
-
-Explanation must be derived from actual execution evidence.
-
-It may use deterministic templates in Phase 1.
-
-It must not invent facts.
-
----
-
-## 8. Audit
-
-Minimum audit information:
-
-```text
-workflow_id
-timestamp
-input reference
-agent execution order
-major agent outputs
-triggered rules
-final recommendation
-error/fallback status
-```
-
-An in-memory audit store is acceptable for Phase 1.
-
----
-
-## 9. Default Technical Stack
-
-Preferred common stack:
-
-### Backend
-- Python 3.11+
-- FastAPI
-- Pydantic
-- pytest
-
-### Frontend
-- React
-- Vite
-- TypeScript
-
-### Data
-- seeded JSON/Python data for simple cases
-- SQLite only when simple persistence materially helps the Product Bible
-
-The objective is consistency and learning, not infrastructure complexity.
-
----
-
-## 10. Required Boundary
-
-Phase 1 does **not** require:
-
-- LangGraph
-- LLMs
-- RAG
-- vector DB
-- MCP
-- knowledge graph
-- long-term memory
-- Kubernetes
-- production enterprise integration
-
-Those are not signs of quality when the Product Bible does not require them.
-</file>
-
-<file path="md_files/03_AI_Assisted_Build_and_Repomix_Guide.md">
-# RealRails Batch 2 — AI-Assisted Build & Repomix Guide
-## Purpose
-
-Use AI as a development mentor while keeping the Product Bible and repository as the source of truth.
-
----
-
-## Standard AI Working Set
-
-For build/review tasks, give the AI:
-
-```text
-Current GitHub Post
-+
-Selected Product Bible
-+
-Relevant Generic Feeder Guides
-+
-Latest Repomix
-```
-
-ABIP may be attached only when architecture comparison is useful.
-
----
-
-## Source Priority
-
-```text
-GitHub Post
-   ↓
-Product Bible
-   ↓
-Generic Feeder Documents
-   ↓
-Repomix
-   ↓
-ABIP Reference
-   ↓
-AI General Knowledge
-```
-
-AI must not override higher-priority sources.
-
----
-
-## Recommended AI Workflow
-
-Ask AI to:
-
-1. read all inputs first
-2. summarize the exact task boundary
-3. inspect current repository before changing it
-4. map Product Bible requirements to existing code
-5. propose the smallest implementation plan
-6. implement incrementally
-7. provide run/test commands
-8. validate actual behavior
-9. identify remaining gaps
-10. end with a completion checklist
-
-Do not ask AI to "build everything" without context.
-
----
-
-## Repomix Purpose
-
-Repomix is the AI-readable snapshot of the current repository.
-
-Use it to:
-
-- understand code structure
-- identify actual agents/services
-- inspect workflow context
-- confirm endpoints
-- review rule logic
-- verify frontend/backend integration
-- guide Docker changes
-- guide later LangGraph evolution
-
-Repomix is read-only reference material.
-
-Make edits in the repository.
-
----
-
-## Generate Repomix
-
-From the repository root, a typical command is:
-
-```bash
-npx repomix . --output repomix-output.xml
-```
-
-If Repomix is installed or configured differently, use the repository's approved command.
-
-Regenerate after meaningful changes.
-
----
-
-## AI Troubleshooting Prompt Pattern
-
-When blocked, provide:
-
-```text
-1. Current GitHub Post
-2. Product Bible
-3. Latest Repomix
-4. Exact command used
-5. Exact error output
-6. What was expected
-```
-
-Ask AI to diagnose the **existing implementation** rather than redesigning the product.
-
----
-
-## AI Safety / Quality Rules
-
-Do not allow AI to:
-
-- invent domain rules
-- silently change acceptance criteria
-- add future-phase technology
-- introduce secrets into source control
-- remove audit/explanation just to simplify code
-- claim tests passed when they were not run
-- treat generated code as validated evidence
-
-The student must run the application and capture evidence.
-
----
-
-## Completion Evidence
-
-A good AI-assisted cycle ends with:
-
-```text
-Implement
-  ↓
-Run
-  ↓
-Observe
-  ↓
-Correct
-  ↓
-Validate
-  ↓
-Generate Repomix
-  ↓
-Submit Evidence
-```
-</file>
-
-<file path="md_files/04_Workflow_Shared_Context_Explainability_Guide.md">
-# RealRails Batch 2 — Workflow, Shared Context & Explainability Guide
-## Purpose
-
-Use this guide in Phase 1.2 to make the working application explain its own Agentic AI flow.
-
----
-
-## What the Reviewer Must Understand
-
-The application should make it possible to answer:
-
-1. What business input started the workflow?
-2. Which agents executed?
-3. What does each agent do?
-4. What did each agent read?
-5. What did each agent produce?
-6. How did the shared context change?
-7. Which deterministic rules influenced the result?
-8. Where was the final recommendation made?
-9. Why was that recommendation produced?
-10. Where is the audit evidence?
-
----
-
-## Required Concept
-
-Use the term:
-
-> **Run-scoped shared workflow context**
-
-It is the structured state used during one workflow execution.
-
-It is not automatically:
-
-- long-term memory
-- semantic memory
-- persistent agent memory
-- an AI brain
-
----
-
-## Recommended Context View
-
-A case may expose:
-
-```text
-workflow_id
-business_input
-validated_input
-
-shared_context
-  ├─ reference/domain data
-  ├─ calculated fields
-  └─ current workflow status
-
-agent_outputs
-  ├─ agent_a
-  ├─ agent_b
-  ├─ agent_c
-  └─ ...
-
-final_recommendation
-explanation
-audit_reference
-errors
-```
-
-Only show fields that actually exist.
-
----
-
-## Recommended UI Patterns
-
-Use one simple pattern or combination:
-
-- agent execution timeline
-- workflow console
-- expandable agent cards
-- shared-context panel
-- decision-evidence panel
-- audit panel
-
-The UI should be functional, not theatrical.
-
-Avoid creating a separate animated HTML learning assignment.
-
----
-
-## Agent Card Minimum
-
-A reviewer should be able to see:
-
-```text
-Agent Name
-Responsibility
-Input Used
-Output Produced
-Status
-Evidence / Rule Result
-```
-
-Do not pretend agents are natural-language chat participants unless that is actually implemented.
-
----
-
-## Explanation Rules
-
-Explanation should be derived from:
-
-- agent outputs
-- triggered rules
-- scores
-- matched evidence
-- missing-data flags
-- decision result
-
-In Phase 1, deterministic explanation templates are sufficient.
-
-Do not invent evidence.
-
----
-
-## Audit Rules
-
-Audit should allow a reviewer to trace:
-
-```text
-Input
-→ Execution
-→ Agent Outputs
-→ Rule Triggers
-→ Final Recommendation
-```
-
-An in-memory audit is acceptable for the MVP if clearly stated.
-
----
-
-## Product Bible Alignment
-
-The Product Bible controls:
-
-- agent names/responsibilities
-- domain fields
-- rule meaning
-- decision output
-- evidence requirements
-
-The generic workflow view must adapt to the selected case.
-
-Do not force every project to display identical domain content.
-
----
-
-## Completion Check
-
-- [ ] actual agents are visible
-- [ ] execution order is accurate
-- [ ] shared context is visible or inspectable
-- [ ] rule/evidence is visible
-- [ ] final recommendation is visible
-- [ ] explanation is evidence-based
-- [ ] audit reference exists
-- [ ] UI does not claim nonexistent functionality
-</file>
-
-<file path="md_files/05_Docker_Cloud_and_Validation_Guide.md">
-# RealRails Batch 2 — Docker, Cloud & Validation Guide
-## Purpose
-
-Use this guide for Phase 1.3 and Phase 1.4.
-
-The objective is to package and deploy the **existing working Product Bible application** without changing its business behavior.
-
----
-
-# Part A — Docker
-
-## Expected Result
-
-```text
-Working Local App
-      ↓
-Dockerfile(s)
-      ↓
-Docker Compose
-      ↓
-Containerized App
-      ↓
-Same End-to-End Workflow
-```
-
----
-
-## Typical Files
-
-```text
-backend/
-  Dockerfile
-  .dockerignore
-
-frontend/
-  Dockerfile
-  .dockerignore
-
-docker-compose.yml
-```
-
-Exact structure may vary based on the repository.
-
----
-
-## Docker Design Rules
-
-- keep frontend/backend configuration externalized
-- use environment variables
-- do not commit secrets
-- preserve health endpoint
-- preserve API connectivity
-- preserve seeded data/persistence behavior
-- keep container setup small
-
-Do not introduce Kubernetes.
-
----
-
-## Local Validation
-
-Validate:
-
-```text
-Build
-→ Start Containers
-→ Health Check
-→ Open Frontend
-→ Run Product Bible Scenario
-→ Verify Agents
-→ Verify Recommendation
-→ Verify Explanation/Audit
-```
-
-If the deterministic result changes after containerization, fix the container configuration rather than changing Product Bible logic.
-
----
-
-# Part B — Cloud
-
-## Preferred Path
-
-Use **Azure Container Apps** when the student's Azure subscription is available and working.
-
-A simple architecture may be:
-
-```text
-Frontend Container
-        ↓
-Backend Container
-        ↓
-Seeded Data / Simple Persistence
-```
-
-Use the smallest practical environment.
-
----
-
-## Fallback Path
-
-If Azure access becomes a genuine blocker, use an approved low-cost/free alternative.
-
-Typical fallback:
-
-```text
-Frontend → Vercel or equivalent
-Backend  → Render or equivalent
-```
-
-The internship goal is cloud deployment and validation, not a specific billing product.
-
-Do not remain blocked for days because a student subscription cannot be activated.
-
----
-
-## Cloud Configuration Rules
-
-Use environment variables for:
-
-- backend URL
-- frontend origin/CORS
-- service configuration
-- non-secret runtime values
-
-Never commit:
-
-- passwords
-- API keys
-- cloud secrets
-- connection secrets
-
-If a platform requires secrets, use its secret/environment configuration.
-
----
-
-## Cloud Validation
-
-Confirm:
-
-- public frontend loads
-- backend health works
-- frontend can call backend
-- one complete Product Bible workflow runs
-- agent outputs remain correct
-- deterministic rules remain correct
-- recommendation remains correct
-- explanation/evidence remains available
-- audit remains available
-- no secret appears in repository
-
----
-
-## Deployment Evidence
-
-Recommended submission evidence:
-
-```text
-Repository
-Cloud Platform
-Application URL
-Backend / Health URL
-2–3 Screenshots
-Latest Repomix
-Validation Checklist
-```
-
-No separate handover report is required.
-
----
-
-# Phase 1 Completion Standard
-
-The Phase 1 application should now be:
-
-- domain-specific
-- deterministic
-- multi-agent
-- explainable
-- auditable
-- containerized
-- cloud deployed
-- ready for later LangGraph evolution
-
-Do not add LangGraph or LLMs during Phase 1.
-</file>
-
-<file path="md_files/AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md">
-# AA008 — CRM Data Migration Mapping Intelligence
-## RealRails Agentic AI Batch 2 — Product Bible
-
-> **Role of this file:** This Product Bible is the domain source of truth for this case study.  
-> **Architecture rule:** Implement this case using the standard RealRails deterministic Agentic AI architecture.  
-> **Phase rule:** Do not introduce LangGraph or LLM features before the relevant later phase.
-
-| Field | Value |
-|---|---|
-| Case ID | `AA008` |
-| Domain | Data & Integration |
-| Complexity | Advanced |
-| Core Pattern | Business Input → Context → Domain Agents → Deterministic Rules → Decision → Explanation → Audit |
-
----
-
-## 1. Product / Case Name
-
-**CRM Data Migration Mapping Intelligence**
-
-## 2. Business Problem
-
-Different source CRM schemas must be mapped into a standard destination schema while handling column mismatches, data types, missing fields, and relationship differences.
-
-## 3. Primary Users / Actors
-
-- Migration analyst
-- Data engineer
-- CRM implementation lead
-
-## 4. MVP Objective
-
-Recommend source-to-target mappings, transformation actions, and review items using deterministic schema rules first.
-
-## 5. Business Input
-
-Source schema, destination schema, sample rows, relationship metadata, and optional known mapping hints.
-
-## 6. Expected Final Output / Recommendation
-
-Per-field mapping recommendation: DIRECT_MAP / TRANSFORM / DEFAULT / UNMAPPED / REVIEW, with confidence and evidence.
-
-## 7. Domain Data Required
-
-- Source schema metadata
-- Destination schema metadata
-- Sample data profiles
-- Transformation rule library
-- Known mapping aliases
-
-Use seeded/sample data for the internship MVP unless the current GitHub post explicitly allows an external integration.
-
-## 8. Agent Definitions
-
-The case should use the following agent responsibilities. Agent names may be adapted slightly in code, but their business responsibility must remain clear.
-
-| Agent | Responsibility | Main Input | Main Output |
-|---|---|---|---|
-| Schema Analyzer Agent | Profiles tables, columns, types, keys, and relationships. | `source_schema + destination_schema` | `schema_profile` |
-| Field Mapping Agent | Matches candidate source and target fields using deterministic aliases/type rules. | `schema_profile + aliases` | `mapping_candidates` |
-| Transformation Agent | Determines required casts, defaults, normalizations, or derived transforms. | `mapping_candidates + samples` | `transformation_plan` |
-| Validation Agent | Checks required target coverage, type compatibility, and relationship integrity. | `mapping_plan + target_constraints` | `validation_results` |
-| Migration Decision Agent | Produces approved mappings and explicit review items. | `all agent outputs` | `final_recommendation` |
-
-## 9. Agent Responsibilities
-
-Each specialized agent must:
-
-- perform one clear business responsibility
-- consume structured input from the current workflow context
-- produce a structured output
-- avoid making decisions outside its boundary
-- expose enough evidence for later explanation and audit
-
-The **Decision Agent** combines prior agent outputs into the final structured recommendation.
-
-## 10. Agent Inputs and Outputs
-
-Use explicit structured models for:
-
-- original business input
-- validated/normalized input
-- each agent output
-- decision result
-- explanation/evidence
-- audit reference
-
-Do not pass unstructured blobs between agents when a small structured contract is practical.
-
-## 11. Run-Scoped Shared Workflow Context
-
-The workflow context should contain at least:
-
-- `workflow_id`
-- `source_schema`
-- `destination_schema`
-- `schema_profile`
-- `mapping_candidates`
-- `transformation_plan`
-- `validation_results`
-- `agent_outputs`
-- `final_recommendation`
-- `explanation`
-- `audit_reference`
-- `errors`
-
-This is **run-scoped shared workflow context**, not long-term AI memory.
-
-## 12. Deterministic Rules / Validation / Scoring
-
-1. Exact normalized-name + compatible type → DIRECT_MAP.
-2. Known alias + compatible type → DIRECT_MAP with evidence.
-3. Type-convertible fields → TRANSFORM.
-4. Required target field without valid source/default → REVIEW.
-5. Never silently drop relationship or required-field conflicts.
-
-The same valid input and the same configured rules should produce the same result.
-
-## 13. Decision / Recommendation Logic
-
-Select highest-confidence deterministic mapping candidate, attach transformation if required, and route ambiguous/low-confidence mappings to human review.
-
-The final response should contain:
-
-- `status` / recommended action
-- score or priority where relevant
-- short reasons
-- triggered rules / evidence
-- agent output references where useful
-- audit reference
-
-## 14. Execution Flow
-
-```text
-Business Input
-    ↓
-Input Validation / Adapter
-    ↓
-Context Builder
-    ↓
-Run-Scoped Shared Workflow Context
-    ↓
-Specialized Domain Agents
-    ↓
-Deterministic Rules / Scoring
-    ↓
-Decision / Recommendation Agent
-    ↓
-Structured Recommendation
-    ↓
-Explanation + Evidence
-    ↓
-Audit Trail
-    ↓
-Business UI
-```
-
-The implementation may run agents sequentially in Phase 1. Later phases will evolve orchestration using LangGraph.
-
-## 15. Explanation and Evidence Requirements
-
-The application must make it possible to understand:
-
-- which agents executed
-- what each agent concluded
-- which rules or thresholds triggered
-- why the final recommendation was selected
-- what important limitations or missing data affected the result
-
-The explanation must not invent evidence that is not present in the workflow state.
-
-## 16. Audit Requirements
-
-Record at minimum:
-
-- `workflow_id`
-- request/input reference
-- execution timestamp
-- agent execution sequence
-- major agent outputs
-- triggered decision rules
-- final recommendation
-- errors or fallback state
-
-An in-memory audit store is acceptable for the internship MVP unless a later phase explicitly requires persistence.
-
-## 17. Sample Scenarios
-
-| Scenario | Input / Condition | Expected Behaviour |
-|---|---|---|
-| Simple schema | Mostly matching names/types | High direct-map coverage |
-| Naming mismatch | Alias-based mappings required | DIRECT_MAP + evidence |
-| Relationship mismatch | Target relationship cannot be safely derived | REVIEW |
-
-These scenarios should be implemented as seeded/demo data or reproducible test inputs.
-
-## 18. Expected MVP UI
-
-The basic Phase 1 UI should make the business workflow usable and explainable.
-
-- Schema upload/selection
-- Mapping table
-- Confidence/evidence
-- Transformation plan
-- Validation summary
-- Audit trail
-
-Keep the UI functional and clear. Heavy product polish belongs to optional Phase 3.
-
-## 19. MVP Boundaries / Non-Goals
-
-- No production database writes in MVP
-- No silent destructive migration
-- No claim of 100% autonomous schema migration
-
-Also:
-
-- no production credentials
-- no hidden external dependencies
-- no unsupported claims of production readiness
-- no future-phase technology added early
-
-## 20. Future Conditional-Routing Opportunity
-
-HIGH_CONFIDENCE → accept mapping; TRANSFORM_REQUIRED → transform branch; LOW_CONFIDENCE → review; REQUIRED_FIELD_MISSING → block/resolve.
-
-This should be used later in **Phase 2.2 — LangGraph Conditional Routing**.
-
-## 21. Future Controlled LLM Opportunity
-
-Optional semantic assistance for ambiguous field-name matching or transformation explanation. Deterministic type/constraint validation remains authoritative.
-
-The LLM is an enhancement layer. It must not replace deterministic authority where deterministic rules already provide the business decision.
-
-## 22. Acceptance Criteria
-
-The case is ready for core internship progression when:
-
-- [ ] The supplied business input can be submitted through the application.
-- [ ] Input is validated and normalized.
-- [ ] 3–5 meaningful agent responsibilities are implemented.
-- [ ] Agents use structured inputs and outputs.
-- [ ] Run-scoped shared workflow context is visible in code and/or UI.
-- [ ] Deterministic rules/scoring are implemented and testable.
-- [ ] A structured recommendation is produced.
-- [ ] Explanation/evidence is available.
-- [ ] Audit information is recorded.
-- [ ] At least the three sample scenarios can be demonstrated.
-- [ ] The case can later map existing agents to LangGraph nodes without redesigning the domain.
-- [ ] The Product Bible remains the domain source of truth through later phases.
-
----
-
-## AI Execution Reminder
-
-When this Product Bible is given to an AI assistant together with a RealRails GitHub post and generic feeder documents:
-
-1. Treat the **current GitHub post** as the immediate task boundary.
-2. Treat this **Product Bible** as the domain/product source of truth.
-3. Use the **generic RealRails feeder documents** as the engineering method.
-4. Use the latest **Repomix** as the implementation truth.
-5. Use **ABIP only as an architecture-learning reference**.
-6. Do not invent unrelated features, agents, data, or future-phase technologies.
-</file>
-
-<file path="md_files/README.md">
-# RealRails Agentic AI Batch 2 — Phase 2 Generic Feeder Documents
-
-Use these generic AI-facing guides with:
-- current Phase 2 GitHub post
-- selected Product Bible
-- latest Repomix
-
-Files:
-1. `01_LangGraph_Evolution_Guide.md`
-2. `02_Controlled_LLM_and_Evaluation_Guide.md`
-
-Keep the evolution small, testable, explainable, and Product Bible-aligned.
-</file>
 
 <file path=".gitignore">
 # Python environments and generated files
@@ -2140,15 +587,6 @@ def analyze_schemas(request: MigrationRequest) -> SchemaProfile:
 
 <file path="backend/app/services/orchestrators/__init__.py">
 
-</file>
-
-<file path="backend/requirements.txt">
-fastapi>=0.111,<0.116
-uvicorn[standard]>=0.30,<0.35
-pydantic>=2.7,<2.10
-pytest>=8.0,<9.0
-httpx>=0.27,<0.29
-langgraph>=1.0,<2.0
 </file>
 
 <file path="frontend/.dockerignore">
@@ -3241,6 +1679,15 @@ EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 </file>
 
+<file path="backend/requirements.txt">
+fastapi>=0.111,<0.116
+uvicorn[standard]>=0.30,<0.35
+pydantic>=2.7,<2.10
+pytest>=8.0,<9.0
+httpx>=0.27,<0.29
+langgraph>=1.0,<2.0
+</file>
+
 <file path="docker-compose.yml">
 services:
   backend:
@@ -3302,6 +1749,315 @@ Use the frontend's **Upload JSON** control to load any of these request files, t
 These are request payloads for `POST /api/migrations/analyze`, not complete migration instructions. The app only analyzes schemas; it does not write or migrate production data.
 
 - `04_review_required_relationship.json` — same relationship mismatch, with a default for the otherwise unresolved required region. Expected: **REVIEW_REQUIRED** because required coverage is complete but the destination relationship is not preserved.
+</file>
+
+<file path="frontend/src/styles.css">
+:root {
+  font-family: 'DM Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #17241f;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; }
+button, select, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.app-shell { min-height: 100vh; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 238px; padding: 27px 17px 18px; background: #122a22; color: #e9f1eb; display: flex; flex-direction: column; z-index: 3; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font: 800 17px Manrope, sans-serif; letter-spacing: -.5px; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; color: #123026; border-radius: 9px; background: #b7efce; font-size: 15px; }
+.brand-light { color: #91c6a9; font-weight: 500; }
+.side-label { margin: 50px 10px 12px; color: #84a294; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+.nav-item { display: flex; gap: 12px; align-items: center; border-radius: 8px; padding: 11px 12px; margin: 2px 0; color: #bdd0c5; font-size: 12px; }
+.nav-item span { font-size: 17px; }
+.nav-item.active { background: #244238; color: #e4f5e9; }
+.sidebar-bottom { margin-top: auto; padding: 15px 10px; color: #c1d5c9; font-size: 11px; border-top: 1px solid #2e493e; }
+.sidebar-bottom small { display: block; color: #819b8d; font-size: 8px; letter-spacing: .8px; margin-top: 10px; }
+.online-dot { display: inline-block; vertical-align: middle; width: 7px; height: 7px; background: #67d99a; border-radius: 100%; margin-right: 7px; }
+.main-content { margin-left: 238px; min-height: 100vh; }
+.topbar { height: 61px; border-bottom: 1px solid #e8ece8; background: #fff; padding: 0 42px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #829089; }
+.breadcrumb span { margin: 0 8px; color: #b8c2bb; }
+.top-status { color: #4a6658; font-weight: 600; }
+.content-wrap { max-width: 1360px; padding: 35px 42px 25px; margin: auto; }
+.page-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 0 0 24px; }
+.eyebrow { color: #7d9084; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
+.eyebrow span { color: #bbc8be; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { font-family: Manrope, 'DM Sans', sans-serif; }
+.page-heading h1 { margin: 7px 0 5px; font-size: 27px; letter-spacing: -.8px; }
+.page-heading p { margin: 0; font-size: 12px; color: #75827b; }
+.heading-tag { color: #4d745c; font-size: 10px; font-weight: 600; padding-bottom: 4px; white-space: nowrap; }
+.card { background: #fff; border: 1px solid #e7ece8; border-radius: 10px; box-shadow: 0 2px 8px #18372808; }
+.workbench { padding: 20px 22px 15px; }
+.section-title { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.section-title h2 { font-size: 15px; margin: 5px 0 4px; letter-spacing: -.2px; }
+.section-title p { font-size: 11px; color: #859189; margin: 0; }
+.run-controls { display: flex; gap: 8px; }
+.upload-button, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: 700; }
+.upload-button { border: 1px solid #dfe7e1; color: #42584a; }
+.upload-button input { display: none; }
+.upload-button span { font-size: 15px; }
+.primary-button { border: 1px solid #167746; color: #fff; background: #167746; }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+.primary-button span { font-size: 15px; line-height: 1; }
+.spinner { width: 11px; height: 11px; border: 2px solid #ffffff70; border-top-color: #fff; border-radius: 100%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.input-editor { margin-top: 12px; }
+.input-editor summary { cursor: pointer; list-style: none; font-size: 10px; color: #4d6657; font-weight: 700; }
+.input-editor summary::-webkit-details-marker { display: none; }
+.input-editor summary::before { content: '＋'; display: inline-block; width: 19px; color: #348358; }
+.input-editor[open] summary::before { content: '−'; }
+.input-editor summary span { color: #9aa59f; font-weight: 400; margin-left: 8px; }
+.input-editor textarea { width: 100%; height: 190px; resize: vertical; margin-top: 10px; padding: 11px; border: 1px solid #e1e8e2; border-radius: 6px; font: 10px/1.5 Consolas, monospace; color: #365241; background: #fafcfb; }
+.error-banner { margin-top: 14px; padding: 12px 14px; border-radius: 7px; color: #8e3c2b; background: #fff0ec; border: 1px solid #f3d4ca; font-size: 11px; }
+.summary-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr .8fr; gap: 12px; margin-top: 15px; }
+.summary-card { min-width: 0; padding: 15px 16px; border: 1px solid #e7ece8; border-radius: 8px; background: #fff; }
+.status-card { border-left: 3px solid #29905a; }
+.status-card.review-required { border-left-color: #d49831; }
+.status-card.blocked { border-left-color: #c75344; }
+.metric-label { font-size: 8px; color: #89968e; font-weight: 700; letter-spacing: .8px; }
+.metric-value { font: 800 23px Manrope, sans-serif; margin: 6px 0 3px; }
+.status-value { display: flex; align-items: center; margin: 6px 0 4px; font: 800 14px Manrope, sans-serif; }
+.status-dot { height: 7px; width: 7px; background: #2da263; border-radius: 50%; margin-right: 7px; }
+.review-required .status-dot { background: #d49831; }
+.blocked .status-dot { background: #c75344; }
+.metric-foot { font-size: 9px; color: #849087; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workflow-overview { margin-top: 14px; padding: 18px; }
+.workflow-overview-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
+.workflow-overview-heading h2 { margin: 5px 0 0; font-size: 15px; }
+.workflow-id-chip { max-width: 45%; overflow-wrap: anywhere; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; color: #647d6c; font: 8px Consolas, monospace; }
+.workflow-overview-grid { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.5fr); gap: 12px; }
+.workflow-input-panel, .workflow-context-panel { min-width: 0; padding: 13px; border: 1px solid #edf0ed; border-radius: 7px; background: #fbfcfb; }
+.workflow-input-panel h3, .workflow-context-panel h3 { margin: 0; color: #40564a; font-size: 10px; }
+.workflow-input-panel > p, .workflow-context-panel > p { margin: 4px 0 10px; color: #87938a; font-size: 8px; line-height: 1.45; }
+.workflow-input-panel dl, .context-item-list { display: grid; gap: 7px; margin: 0; }
+.workflow-input-panel dl > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; }
+.workflow-input-panel dt, .context-item-list dt { color: #839087; font-size: 8px; }
+.workflow-input-panel dd, .context-item-list dd { margin: 0; color: #45594b; font-size: 8px; line-height: 1.45; overflow-wrap: anywhere; }
+.context-builder-note { display: grid; gap: 4px; padding: 9px; margin-top: 12px; border-left: 2px solid #7eaa88; background: #f2f7f3; }
+.context-builder-note strong { color: #45634d; font-size: 8px; }
+.context-builder-note span { color: #77877b; font-size: 8px; line-height: 1.45; }
+.business-input-json { margin-top: 10px; }
+.business-input-json summary { cursor: pointer; color: #477354; font-size: 8px; font-weight: 700; list-style: none; }
+.business-input-json summary::-webkit-details-marker { display: none; }
+.business-input-json summary::before { content: '＋'; display: inline-block; width: 15px; color: #4d8c5e; }
+.business-input-json[open] summary::before { content: '−'; }
+.business-input-json pre { max-height: 240px; overflow: auto; margin: 7px 0 0; padding: 8px; border-radius: 4px; color: #40584a; background: #f3f7f4; font: 8px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.context-item-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.context-item-list > div { min-width: 0; padding: 7px; border: 1px solid #edf0ed; border-radius: 5px; background: #fff; }
+.context-item-list dt { margin-bottom: 3px; font-family: Consolas, monospace; color: #5e8068; }
+.mapping-card { margin-top: 14px; overflow: hidden; }
+.schema-card { margin-top: 14px; padding: 17px 18px; }
+.schema-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.schema-summary span { padding: 6px 8px; border-radius: 5px; background: #f7faf7; color: #78867c; font-size: 8px; }
+.schema-summary strong { color: #375442; font-size: 10px; }
+.profile-scroll { border: 1px solid #edf0ed; border-radius: 6px; }
+.schema-tag { display: inline-block; padding: 3px 5px; border-radius: 4px; background: #edf4ef; color: #40704f; font-size: 8px; text-transform: uppercase; }
+.schema-tag.destination { background: #eef2f8; color: #5b7192; }
+.relationship-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.profile-label { color: #89968e; font-size: 8px; font-weight: 700; letter-spacing: .6px; }
+.relationship-chip { padding: 5px 7px; border-radius: 4px; color: #64736a; background: #f5f8f5; font-size: 8px; }
+.relationship-chip strong { color: #477153; text-transform: uppercase; font-size: 7px; }
+.relationship-chip.destination strong { color: #62779b; }
+.mapping-heading { padding: 17px 18px 15px; }
+.count-pill { display: inline-flex; min-width: 18px; height: 18px; align-items: center; justify-content: center; padding: 0 5px; border-radius: 10px; background: #edf4ef; color: #568064; font: 700 9px 'DM Sans', sans-serif; vertical-align: 1px; }
+.audit-chip { white-space: nowrap; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; font: 9px Consolas, monospace; color: #647d6c; }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 9px 11px; background: #f8faf8; border-top: 1px solid #edf0ed; border-bottom: 1px solid #edf0ed; font-size: 8px; color: #829087; letter-spacing: .55px; white-space: nowrap; }
+td { padding: 11px; border-bottom: 1px solid #eff2ef; font-size: 10px; color: #536158; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: #2b3d31; font-size: 10px; font-weight: 600; }
+.mapping-arrow { color: #aab6ad; width: 25px; }
+.muted { color: #c4ccc6; }
+.status-badge { display: inline-block; border-radius: 4px; padding: 4px 6px; white-space: nowrap; font-size: 8px; font-weight: 700; background: #edf5ef; color: #39744c; }
+.status-badge.transform { background: #eef3fb; color: #5372a1; }
+.status-badge.default { background: #f3f0fa; color: #7460a0; }
+.status-badge.unmapped { background: #f0f2f1; color: #78827c; }
+.status-badge.review, .status-badge.review-required { background: #fff4e2; color: #a26d17; }
+.status-badge.blocked { background: #fff0ed; color: #ad5144; }
+.transform-label { display: block; color: #718477; font-size: 8px; margin-top: 4px; }
+.confidence { display: flex; align-items: center; gap: 6px; min-width: 74px; }
+.confidence-track { width: 40px; height: 4px; border-radius: 4px; background: #edf0ed; overflow: hidden; }
+.confidence-track span { display: block; height: 100%; background: #40a169; border-radius: inherit; }
+.confidence strong { font-size: 9px; }
+.evidence-text { display: block; min-width: 140px; max-width: 260px; color: #77847b; line-height: 1.45; }
+.detail-card { margin-top: 14px; padding: 17px 18px; }
+.mapping-explanation-list { display: grid; gap: 6px; }
+.mapping-explanation { border: 1px solid #e8ede9; border-radius: 6px; overflow: hidden; }
+.mapping-explanation[open] { border-color: #cfdfd2; }
+.mapping-explanation > summary { display: grid; grid-template-columns: minmax(200px, 1fr) auto 110px; gap: 12px; align-items: center; padding: 9px 10px; cursor: pointer; list-style: none; background: #fbfcfb; }
+.mapping-explanation > summary::-webkit-details-marker { display: none; }
+.mapping-explanation-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; overflow-wrap: anywhere; }
+.mapping-explanation-fields strong { color: #3b5042; font-size: 9px; }
+.mapping-explanation-confidence { color: #7a887f; font-size: 8px; text-align: right; white-space: nowrap; }
+.mapping-explanation-body { padding: 10px; border-top: 1px solid #edf0ed; }
+.mapping-type-line { display: flex; flex-wrap: wrap; gap: 8px 16px; color: #79867d; font-size: 8px; }
+.mapping-type-line strong { color: #455b4b; }
+.required-tag { padding: 2px 5px; border-radius: 4px; background: #fff3dd; color: #8a641c; font-weight: 700; }
+.mapping-evidence-list { display: grid; gap: 3px; margin: 8px 0; padding-left: 15px; color: #68776d; font-size: 8px; }
+.mapping-default-note { margin: 7px 0; color: #66756b; font-size: 8px; }
+.sample-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sample-preview-grid > div { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 5px; background: #f7faf7; }
+.sample-preview-grid strong { color: #718078; font-size: 8px; }
+.sample-preview-grid code { color: #335541; font: 8px/1.5 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.preview-disclaimer { display: block; margin-top: 7px; color: #929d95; font-size: 7px; }
+.lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.lower-grid > .card { padding: 17px 18px; min-width: 0; }
+.compact-title { align-items: start; margin-bottom: 13px; }
+.compact-title h2 { margin-bottom: 0; }
+.transform-list { display: grid; gap: 9px; }
+.transform-item { display: flex; gap: 10px; padding: 9px; border-radius: 6px; background: #f8faf8; }
+.transform-icon { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 auto; border-radius: 6px; background: #edf4ef; color: #42815a; font-size: 10px; font-weight: 700; }
+.transform-item strong { font-size: 9px; text-transform: capitalize; }
+.transform-item p { font-size: 9px; color: #627268; margin: 3px 0; }
+.transform-item p span { padding: 0 4px; color: #a5b0a8; }
+.transform-item small { color: #8a968e; font-size: 8px; line-height: 1.4; }
+.transform-content { min-width: 0; flex: 1; }
+.preview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+.preview-row > span { display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid #edf0ed; border-radius: 4px; background: #fff; }
+.preview-row b { color: #7a887f; font-size: 7px; }
+.preview-row code { color: #355540; font: 8px/1.4 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.transform-content .preview-disclaimer { margin-top: 5px; }
+.validation-overview { display: flex; gap: 26px; border-radius: 6px; background: #f8faf8; padding: 11px; margin-bottom: 9px; }
+.validation-overview div { display: flex; flex-direction: column; gap: 3px; }
+.validation-overview strong { font: 700 13px Manrope, sans-serif; }
+.validation-overview span { font-size: 8px; color: #849087; }
+.issue-list { display: grid; gap: 7px; }
+.issue { display: flex; align-items: start; gap: 8px; padding: 8px; background: #fff8f1; border-radius: 5px; }
+.issue-icon { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 100%; color: #9e6d23; background: #f7e3be; font-size: 9px; font-weight: 700; }
+.issue strong { font-size: 8px; text-transform: capitalize; color: #735a36; }
+.issue-severity { margin-left: 4px; color: #9b7a44; font-size: 7px; text-transform: uppercase; }
+.issue.error { background: #fff1ee; }
+.issue.error .issue-icon { color: #9b473a; background: #f5d6d0; }
+.issue.error strong, .issue.error .issue-severity { color: #93483e; }
+.issue p { font-size: 9px; color: #887a65; margin: 3px 0 0; line-height: 1.45; }
+.small-empty { padding: 12px 5px; color: #8b978e; font-size: 10px; }
+.explanation-card { display: flex; gap: 13px; padding: 18px; margin-top: 14px; background: #f7faf7; }
+.explanation-icon { display: grid; place-items: center; flex: 0 0 auto; width: 31px; height: 31px; border-radius: 8px; background: #e8f3eb; color: #478459; font-size: 18px; }
+.explanation-card h2 { font-size: 13px; margin: 4px 0; }
+.explanation-card p { margin: 0; color: #68776d; font-size: 10px; line-height: 1.6; }
+.rule-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.rule-list span { border: 1px solid #e2eae3; color: #718078; padding: 4px 6px; border-radius: 4px; font-size: 7px; }
+.agents-card { margin-top: 14px; padding: 17px 18px; }
+.section-help { margin: -5px 0 13px; color: #78867d; font-size: 10px; line-height: 1.5; }
+.agent-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.agent-step { padding: 10px; border: 1px solid #edf0ed; border-radius: 6px; min-width: 0; background: #fff; }
+.agent-card-heading { display: flex; gap: 8px; align-items: center; }
+.agent-title { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 5px; }
+.agent-number { color: #568166; font: 700 9px Consolas, monospace; }
+.agent-title strong { font-size: 9px; line-height: 1.4; }
+.agent-title small { font-size: 8px; color: #87938a; }
+.agent-complete { padding: 4px 6px; border-radius: 4px; background: #edf5ef; color: #39744c; font-size: 7px; font-weight: 700; text-transform: uppercase; }
+.agent-responsibility { margin: 8px 0 4px; color: #65756a; font-size: 8px; line-height: 1.5; }
+.agent-summary { margin: 0; color: #45594b; font-size: 9px; font-weight: 600; line-height: 1.45; }
+.agent-inspection { margin-top: 8px; border-top: 1px solid #eff2ef; padding-top: 7px; }
+.agent-inspection > summary, .agent-output-json > summary { cursor: pointer; color: #477354; font-size: 8px; font-weight: 700; list-style: none; }
+.agent-inspection > summary::-webkit-details-marker, .agent-output-json > summary::-webkit-details-marker { display: none; }
+.agent-inspection > summary::before, .agent-output-json > summary::before { content: '＋'; display: inline-block; width: 15px; color: #4d8c5e; }
+.agent-inspection[open] > summary::before, .agent-output-json[open] > summary::before { content: '−'; }
+.agent-inspection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
+.agent-inspection h4 { margin: 0 0 5px; color: #76847a; font-size: 8px; }
+.context-update-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.context-update-list code { padding: 4px 5px; border-radius: 4px; background: #f0f5f1; color: #4e7257; font: 7px Consolas, monospace; overflow-wrap: anywhere; }
+.agent-output-json { margin-top: 9px; padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; background: #fbfcfb; }
+.agent-output-json pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 4px; color: #40584a; background: #f3f7f4; font: 8px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-evidence-section { margin-top: 9px; }
+.agent-findings { display: grid; gap: 5px; margin: 7px 0 0; padding-left: 15px; color: #68776d; font-size: 8px; line-height: 1.5; }
+.agent-findings li { padding-left: 1px; overflow-wrap: anywhere; }
+.audit-card { margin-top: 14px; padding: 17px 18px; }
+.audit-ref { font-family: Consolas, monospace; color: #537b61; }
+.audit-list { display: grid; gap: 8px; }
+.audit-run { border: 1px solid #e6ece7; border-radius: 7px; overflow: hidden; }
+.audit-run[open] { border-color: #d3e2d6; }
+.audit-run-summary { display: grid; grid-template-columns: minmax(190px, 1.5fr) auto minmax(125px, .8fr) auto; gap: 13px; align-items: center; padding: 11px 12px; cursor: pointer; list-style: none; background: #fbfcfb; }
+.audit-run-summary::-webkit-details-marker { display: none; }
+.audit-run-identity { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.audit-run-identity strong { font-size: 9px; }
+.audit-run-identity small { color: #78867d; font-size: 8px; overflow-wrap: anywhere; }
+.audit-run-count { color: #66756b; font-size: 8px; }
+.audit-expand { color: #39744c; font-size: 8px; white-space: nowrap; }
+.audit-expand span { display: inline-block; margin-left: 4px; transition: transform .15s ease; }
+.audit-run[open] .audit-expand span { transform: rotate(180deg); }
+.audit-run-body { display: grid; gap: 15px; padding: 14px; border-top: 1px solid #edf0ed; }
+.audit-decision { padding: 12px; border: 1px solid #e4ece5; border-radius: 6px; background: #f8fbf8; }
+.audit-decision > strong { display: block; margin-top: 5px; color: #33493a; font-size: 11px; }
+.audit-decision > p { margin: 7px 0 0; color: #68776d; font-size: 9px; line-height: 1.6; }
+.audit-metrics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.audit-metrics span { padding: 6px 8px; border-radius: 4px; background: #fff; color: #78867d; font-size: 8px; }
+.audit-metrics strong { color: #365b42; font-size: 9px; margin-right: 3px; }
+.audit-detail-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; }
+.audit-detail-section { min-width: 0; }
+.audit-detail-section h3 { margin: 0 0 9px; color: #42584a; font-size: 10px; }
+.issue small { display: block; margin-top: 5px; color: #8a7961; font-size: 8px; overflow-wrap: anywhere; }
+.audit-mapping-list { display: grid; gap: 6px; max-height: 340px; overflow: auto; }
+.audit-mapping { padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; }
+.audit-mapping-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.audit-mapping-top > span:first-child { overflow-wrap: anywhere; }
+.audit-mapping p { margin: 5px 0 0; color: #78847b; font-size: 8px; line-height: 1.45; }
+.audit-plain-list { display: grid; gap: 6px; margin: 0; padding-left: 16px; color: #68776d; font-size: 9px; line-height: 1.5; }
+.audit-preview { margin-top: 4px; padding: 6px; border-radius: 4px; background: #f7faf7; color: #66756b; font-size: 8px; overflow-wrap: anywhere; }
+.audit-preview > strong { color: #46604d; }
+.audit-preview span { padding: 0 4px; color: #a5b0a8; }
+.audit-agent-list { display: grid; gap: 5px; }
+.audit-agent { border: 1px solid #edf0ed; border-radius: 5px; }
+.audit-agent summary { display: grid; grid-template-columns: 23px minmax(130px, .7fr) 1.5fr; gap: 7px; align-items: start; padding: 8px; cursor: pointer; list-style: none; }
+.audit-agent summary::-webkit-details-marker { display: none; }
+.audit-agent summary strong { color: #35493b; font-size: 8px; }
+.audit-agent summary > span:last-child { color: #79857c; font-size: 8px; line-height: 1.4; }
+.audit-agent .agent-findings { padding: 0 12px 9px 43px; margin-top: 0; }
+.audit-workflow-id { margin: 10px 0 0; color: #89958d; font: 8px Consolas, monospace; overflow-wrap: anywhere; }
+.empty-workspace { margin: 15px 0; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed #dce5dd; border-radius: 9px; background: #fbfcfb; text-align: center; }
+.empty-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; color: #548466; background: #eaf3ec; font-size: 20px; }
+.empty-workspace h2 { font-size: 14px; margin: 12px 0 5px; }
+.empty-workspace p { margin: 0; color: #89948d; font-size: 10px; }
+footer { color: #9aa49c; text-align: center; padding: 22px 0 0; font-size: 9px; }
+footer span { padding: 0 5px; }
+
+@media (max-width: 1100px) {
+  .content-wrap { padding-right: 24px; padding-left: 24px; }
+  .topbar { padding: 0 24px; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .workflow-overview-grid { grid-template-columns: 1fr; }
+  .audit-detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sidebar { position: static; width: auto; height: auto; padding: 12px 16px; flex-direction: row; align-items: center; }
+  .side-label, .nav-item, .sidebar-bottom { display: none; }
+  .main-content { margin: 0; }
+  .topbar { height: 46px; }
+  .content-wrap { padding: 24px 14px; }
+  .page-heading { align-items: start; flex-direction: column; }
+  .heading-tag { display: none; }
+  .workbench { padding: 15px; }
+  .section-title { align-items: start; flex-direction: column; }
+  .run-controls { width: 100%; }
+  .run-controls > * { flex: 1; }
+  .summary-grid, .lower-grid { grid-template-columns: 1fr 1fr; }
+  .status-card { grid-column: span 2; }
+  .lower-grid { grid-template-columns: 1fr; }
+  .workflow-overview-heading { flex-direction: column; }
+  .workflow-id-chip { max-width: 100%; }
+  .context-item-list { grid-template-columns: 1fr; }
+  .agent-inspection-grid { grid-template-columns: 1fr; }
+  .audit-run-summary { grid-template-columns: 1fr auto; gap: 8px; }
+  .audit-run-count { grid-column: 1; }
+  .audit-expand { grid-column: 2; grid-row: 2; }
+  .audit-agent summary { grid-template-columns: 20px 1fr; }
+  .audit-agent summary > span:last-child { grid-column: 2; }
+  .mapping-explanation > summary { grid-template-columns: 1fr auto; gap: 7px; }
+  .mapping-explanation-confidence { grid-column: 1 / -1; text-align: left; }
+  .sample-preview-grid, .preview-row { grid-template-columns: 1fr; }
+  .mapping-heading { flex-direction: row; align-items: center; }
+  .audit-chip { font-size: 7px; }
+}
+@media (max-width: 480px) {
+  .summary-grid { gap: 7px; }
+  .summary-card { padding: 12px; }
+  .metric-value { font-size: 20px; }
+}
 </file>
 
 <file path="backend/app/models/schemas.py">
@@ -3473,6 +2229,20 @@ class AgentOutput(BaseModel):
     output_artifact: str | None = None
 
 
+class RoutingDecision(BaseModel):
+    route_name: Literal["READY_CONTINUE", "HUMAN_REVIEW", "REQUIRED_FIELD_RESOLUTION"]
+    condition_name: Literal[
+        "READY",
+        "REVIEW_REQUIRED",
+        "BLOCKED",
+    ]
+    state_fields: list[str]
+    deterministic_test: str
+    destination_node: str
+    outcome: str
+    evidence: list[str]
+
+
 class AuditRecord(BaseModel):
     audit_reference: str
     workflow_id: str
@@ -3492,6 +2262,7 @@ class AuditRecord(BaseModel):
     explanation: str
     errors: list[str] = Field(default_factory=list)
     graph_trace: list[str]
+    route: RoutingDecision
 
 
 class WorkflowContext(BaseModel):
@@ -3525,6 +2296,7 @@ class MigrationResult(BaseModel):
     audit_reference: str
     errors: list[str] = Field(default_factory=list)
     graph_trace: list[str]
+    route: RoutingDecision
 
 
 class DemoScenario(BaseModel):
@@ -3547,6 +2319,7 @@ from app.models.schemas import (
     MappingRecommendation,
     MigrationRequest,
     MigrationResult,
+    RoutingDecision,
     SchemaDefinition,
     SchemaProfile,
     TransformationStep,
@@ -3581,6 +2354,7 @@ class MigrationGraphState(TypedDict, total=False):
     summary: str
     graph_trace: list[str]
     audit_record: AuditRecord
+    route: RoutingDecision
 
 
 def _trace_node(state: MigrationGraphState, node_name: str) -> list[str]:
@@ -3885,6 +2659,83 @@ def _decide_migration(state: MigrationGraphState) -> dict[str, Any]:
     }
 
 
+def _select_migration_route(
+    state: MigrationGraphState,
+) -> Literal["ready_continue", "human_review", "blocked_resolution"]:
+    status = state["status"]
+    if status == "READY":
+        return "ready_continue"
+    if status == "REVIEW_REQUIRED":
+        return "human_review"
+    if status == "BLOCKED":
+        return "blocked_resolution"
+    raise ValueError(f"Unsupported migration status for routing: {status}")
+
+
+def _record_route(
+    state: MigrationGraphState,
+    route_name: Literal[
+        "READY_CONTINUE",
+        "HUMAN_REVIEW",
+        "REQUIRED_FIELD_RESOLUTION",
+    ],
+    condition_name: Literal["READY", "REVIEW_REQUIRED", "BLOCKED"],
+    destination_node: str,
+    outcome: str,
+) -> dict[str, Any]:
+    validation = state["validation_results"]
+    route = RoutingDecision(
+        route_name=route_name,
+        condition_name=condition_name,
+        state_fields=["status"],
+        deterministic_test=f'status == "{condition_name}"',
+        destination_node=destination_node,
+        outcome=outcome,
+        evidence=[
+            f"Decision status: {state['status']}.",
+            (
+                f"Required-field coverage: "
+                f"{validation.required_targets_covered}/{validation.required_targets}."
+            ),
+            f"Validation issues: {len(validation.issues)}.",
+        ],
+    )
+    return {
+        "route": route,
+        "graph_trace": _trace_node(state, destination_node),
+    }
+
+
+def _ready_continue(state: MigrationGraphState) -> dict[str, Any]:
+    return _record_route(
+        state,
+        route_name="READY_CONTINUE",
+        condition_name="READY",
+        destination_node="ready_continue",
+        outcome="Proceed with the deterministic mapping recommendation after transformation review.",
+    )
+
+
+def _human_review(state: MigrationGraphState) -> dict[str, Any]:
+    return _record_route(
+        state,
+        route_name="HUMAN_REVIEW",
+        condition_name="REVIEW_REQUIRED",
+        destination_node="human_review",
+        outcome="Keep the mappings advisory and require human review before migration.",
+    )
+
+
+def _blocked_resolution(state: MigrationGraphState) -> dict[str, Any]:
+    return _record_route(
+        state,
+        route_name="REQUIRED_FIELD_RESOLUTION",
+        condition_name="BLOCKED",
+        destination_node="blocked_resolution",
+        outcome="Do not proceed; resolve required-field or required-conversion failures first.",
+    )
+
+
 def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
     mappings = state["mapping_candidates"]
     validation = state["validation_results"]
@@ -3892,6 +2743,7 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
     score = state["score"]
     summary = state["summary"]
     request = state["request"]
+    route = state["route"]
     graph_trace = _trace_node(state, "explanation_audit")
     explanation = (
         f"{summary} The deterministic workflow evaluated {len(mappings)} "
@@ -3914,6 +2766,12 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
         explanation += " Sample conversion findings: " + " ".join(
             issue.message for issue in conversion_failures
         )
+    explanation += (
+        f" Selected route: {route.route_name}. "
+        f"Condition {route.condition_name} matched because "
+        f"{route.deterministic_test}. "
+        f"Destination: {route.destination_node}. {route.outcome}"
+    )
     executed_at = datetime.now(timezone.utc).isoformat()
     audit = AuditRecord(
         audit_reference=f"AUD-{uuid4().hex[:12].upper()}",
@@ -3934,6 +2792,7 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
         explanation=explanation,
         errors=state["errors"],
         graph_trace=graph_trace,
+        route=route,
     )
     return {
         "explanation": explanation,
@@ -3951,6 +2810,9 @@ def build_migration_graph():
     graph.add_node("transformation_planner", _plan_transformations)
     graph.add_node("validator", _validate_mappings)
     graph.add_node("decision_agent", _decide_migration)
+    graph.add_node("ready_continue", _ready_continue)
+    graph.add_node("human_review", _human_review)
+    graph.add_node("blocked_resolution", _blocked_resolution)
     graph.add_node("explanation_audit", _explain_and_audit)
 
     graph.add_edge(START, "context_builder")
@@ -3959,7 +2821,18 @@ def build_migration_graph():
     graph.add_edge("field_mapper", "transformation_planner")
     graph.add_edge("transformation_planner", "validator")
     graph.add_edge("validator", "decision_agent")
-    graph.add_edge("decision_agent", "explanation_audit")
+    graph.add_conditional_edges(
+        "decision_agent",
+        _select_migration_route,
+        {
+            "ready_continue": "ready_continue",
+            "human_review": "human_review",
+            "blocked_resolution": "blocked_resolution",
+        },
+    )
+    graph.add_edge("ready_continue", "explanation_audit")
+    graph.add_edge("human_review", "explanation_audit")
+    graph.add_edge("blocked_resolution", "explanation_audit")
     graph.add_edge("explanation_audit", END)
     return graph.compile()
 
@@ -3989,6 +2862,7 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
         audit_reference=state["audit_reference"],
         errors=state["errors"],
         graph_trace=state["graph_trace"],
+        route=state["route"],
     )
 </file>
 
@@ -4104,6 +2978,17 @@ export type AuditEntry = {
   explanation: string;
   errors: string[];
   graph_trace: string[];
+  route: RoutingDecision;
+};
+
+export type RoutingDecision = {
+  route_name: 'READY_CONTINUE' | 'HUMAN_REVIEW' | 'REQUIRED_FIELD_RESOLUTION';
+  condition_name: 'READY' | 'REVIEW_REQUIRED' | 'BLOCKED';
+  state_fields: string[];
+  deterministic_test: string;
+  destination_node: string;
+  outcome: string;
+  evidence: string[];
 };
 
 export type MigrationResult = {
@@ -4122,6 +3007,7 @@ export type MigrationResult = {
   audit_reference: string;
   errors: string[];
   graph_trace: string[];
+  route: RoutingDecision;
 };
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
@@ -4499,6 +3385,8 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
           <h3>Rules triggered</h3>
           {entry.triggered_rules.length ? <div className="rule-list">{entry.triggered_rules.map((rule) => <span key={rule}>{describeRule(rule)}</span>)}</div> : <EmptyState>No decision rules were recorded.</EmptyState>}
           <p className="audit-workflow-id">Graph nodes: {entry.graph_trace.join(' → ')}</p>
+          <p className="audit-workflow-id">Selected route: {entry.route.route_name} ({entry.route.deterministic_test}) → {entry.route.destination_node}</p>
+          <p className="audit-workflow-id">Route outcome: {entry.route.outcome}</p>
           <p className="audit-workflow-id">Workflow ID: {entry.workflow_id}</p>
         </section>
       </div>
@@ -4529,6 +3417,7 @@ function WorkflowOverview({ request, result }: { request: MigrationRequest; resu
     ['validation_results', `${result.validation.issues.length} issue(s) · ${result.validation.required_targets_covered}/${result.validation.required_targets} required fields covered`],
     ['agent_outputs', result.agent_sequence.join(' → ')],
     ['graph_trace', result.graph_trace.join(' → ')],
+    ['selected_route', `${result.route.route_name} · ${result.route.deterministic_test} → ${result.route.destination_node}`],
     ['final_recommendation', `${result.status} · ${Math.round(result.score * 100)}% average mapping confidence`],
     ['explanation', result.explanation],
     ['audit_reference', result.audit_reference],
@@ -4762,315 +3651,6 @@ function describeRule(rule: string) {
 export default App;
 </file>
 
-<file path="frontend/src/styles.css">
-:root {
-  font-family: 'DM Sans', Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #17241f;
-  background: #f5f7f5;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 360px; }
-button, select, textarea { font: inherit; }
-a { color: inherit; text-decoration: none; }
-.app-shell { min-height: 100vh; }
-.sidebar { position: fixed; inset: 0 auto 0 0; width: 238px; padding: 27px 17px 18px; background: #122a22; color: #e9f1eb; display: flex; flex-direction: column; z-index: 3; }
-.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font: 800 17px Manrope, sans-serif; letter-spacing: -.5px; }
-.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; color: #123026; border-radius: 9px; background: #b7efce; font-size: 15px; }
-.brand-light { color: #91c6a9; font-weight: 500; }
-.side-label { margin: 50px 10px 12px; color: #84a294; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
-.nav-item { display: flex; gap: 12px; align-items: center; border-radius: 8px; padding: 11px 12px; margin: 2px 0; color: #bdd0c5; font-size: 12px; }
-.nav-item span { font-size: 17px; }
-.nav-item.active { background: #244238; color: #e4f5e9; }
-.sidebar-bottom { margin-top: auto; padding: 15px 10px; color: #c1d5c9; font-size: 11px; border-top: 1px solid #2e493e; }
-.sidebar-bottom small { display: block; color: #819b8d; font-size: 8px; letter-spacing: .8px; margin-top: 10px; }
-.online-dot { display: inline-block; vertical-align: middle; width: 7px; height: 7px; background: #67d99a; border-radius: 100%; margin-right: 7px; }
-.main-content { margin-left: 238px; min-height: 100vh; }
-.topbar { height: 61px; border-bottom: 1px solid #e8ece8; background: #fff; padding: 0 42px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #829089; }
-.breadcrumb span { margin: 0 8px; color: #b8c2bb; }
-.top-status { color: #4a6658; font-weight: 600; }
-.content-wrap { max-width: 1360px; padding: 35px 42px 25px; margin: auto; }
-.page-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin: 0 0 24px; }
-.eyebrow { color: #7d9084; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
-.eyebrow span { color: #bbc8be; }
-h1, h2, p { margin-top: 0; }
-h1, h2 { font-family: Manrope, 'DM Sans', sans-serif; }
-.page-heading h1 { margin: 7px 0 5px; font-size: 27px; letter-spacing: -.8px; }
-.page-heading p { margin: 0; font-size: 12px; color: #75827b; }
-.heading-tag { color: #4d745c; font-size: 10px; font-weight: 600; padding-bottom: 4px; white-space: nowrap; }
-.card { background: #fff; border: 1px solid #e7ece8; border-radius: 10px; box-shadow: 0 2px 8px #18372808; }
-.workbench { padding: 20px 22px 15px; }
-.section-title { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-.section-title h2 { font-size: 15px; margin: 5px 0 4px; letter-spacing: -.2px; }
-.section-title p { font-size: 11px; color: #859189; margin: 0; }
-.run-controls { display: flex; gap: 8px; }
-.upload-button, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 6px; cursor: pointer; font-size: 10px; font-weight: 700; }
-.upload-button { border: 1px solid #dfe7e1; color: #42584a; }
-.upload-button input { display: none; }
-.upload-button span { font-size: 15px; }
-.primary-button { border: 1px solid #167746; color: #fff; background: #167746; }
-.primary-button:disabled { opacity: .6; cursor: wait; }
-.primary-button span { font-size: 15px; line-height: 1; }
-.spinner { width: 11px; height: 11px; border: 2px solid #ffffff70; border-top-color: #fff; border-radius: 100%; animation: spin .7s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.input-editor { margin-top: 12px; }
-.input-editor summary { cursor: pointer; list-style: none; font-size: 10px; color: #4d6657; font-weight: 700; }
-.input-editor summary::-webkit-details-marker { display: none; }
-.input-editor summary::before { content: '＋'; display: inline-block; width: 19px; color: #348358; }
-.input-editor[open] summary::before { content: '−'; }
-.input-editor summary span { color: #9aa59f; font-weight: 400; margin-left: 8px; }
-.input-editor textarea { width: 100%; height: 190px; resize: vertical; margin-top: 10px; padding: 11px; border: 1px solid #e1e8e2; border-radius: 6px; font: 10px/1.5 Consolas, monospace; color: #365241; background: #fafcfb; }
-.error-banner { margin-top: 14px; padding: 12px 14px; border-radius: 7px; color: #8e3c2b; background: #fff0ec; border: 1px solid #f3d4ca; font-size: 11px; }
-.summary-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr .8fr; gap: 12px; margin-top: 15px; }
-.summary-card { min-width: 0; padding: 15px 16px; border: 1px solid #e7ece8; border-radius: 8px; background: #fff; }
-.status-card { border-left: 3px solid #29905a; }
-.status-card.review-required { border-left-color: #d49831; }
-.status-card.blocked { border-left-color: #c75344; }
-.metric-label { font-size: 8px; color: #89968e; font-weight: 700; letter-spacing: .8px; }
-.metric-value { font: 800 23px Manrope, sans-serif; margin: 6px 0 3px; }
-.status-value { display: flex; align-items: center; margin: 6px 0 4px; font: 800 14px Manrope, sans-serif; }
-.status-dot { height: 7px; width: 7px; background: #2da263; border-radius: 50%; margin-right: 7px; }
-.review-required .status-dot { background: #d49831; }
-.blocked .status-dot { background: #c75344; }
-.metric-foot { font-size: 9px; color: #849087; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.workflow-overview { margin-top: 14px; padding: 18px; }
-.workflow-overview-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
-.workflow-overview-heading h2 { margin: 5px 0 0; font-size: 15px; }
-.workflow-id-chip { max-width: 45%; overflow-wrap: anywhere; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; color: #647d6c; font: 8px Consolas, monospace; }
-.workflow-overview-grid { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.5fr); gap: 12px; }
-.workflow-input-panel, .workflow-context-panel { min-width: 0; padding: 13px; border: 1px solid #edf0ed; border-radius: 7px; background: #fbfcfb; }
-.workflow-input-panel h3, .workflow-context-panel h3 { margin: 0; color: #40564a; font-size: 10px; }
-.workflow-input-panel > p, .workflow-context-panel > p { margin: 4px 0 10px; color: #87938a; font-size: 8px; line-height: 1.45; }
-.workflow-input-panel dl, .context-item-list { display: grid; gap: 7px; margin: 0; }
-.workflow-input-panel dl > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; }
-.workflow-input-panel dt, .context-item-list dt { color: #839087; font-size: 8px; }
-.workflow-input-panel dd, .context-item-list dd { margin: 0; color: #45594b; font-size: 8px; line-height: 1.45; overflow-wrap: anywhere; }
-.context-builder-note { display: grid; gap: 4px; padding: 9px; margin-top: 12px; border-left: 2px solid #7eaa88; background: #f2f7f3; }
-.context-builder-note strong { color: #45634d; font-size: 8px; }
-.context-builder-note span { color: #77877b; font-size: 8px; line-height: 1.45; }
-.business-input-json { margin-top: 10px; }
-.business-input-json summary { cursor: pointer; color: #477354; font-size: 8px; font-weight: 700; list-style: none; }
-.business-input-json summary::-webkit-details-marker { display: none; }
-.business-input-json summary::before { content: '＋'; display: inline-block; width: 15px; color: #4d8c5e; }
-.business-input-json[open] summary::before { content: '−'; }
-.business-input-json pre { max-height: 240px; overflow: auto; margin: 7px 0 0; padding: 8px; border-radius: 4px; color: #40584a; background: #f3f7f4; font: 8px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.context-item-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.context-item-list > div { min-width: 0; padding: 7px; border: 1px solid #edf0ed; border-radius: 5px; background: #fff; }
-.context-item-list dt { margin-bottom: 3px; font-family: Consolas, monospace; color: #5e8068; }
-.mapping-card { margin-top: 14px; overflow: hidden; }
-.schema-card { margin-top: 14px; padding: 17px 18px; }
-.schema-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.schema-summary span { padding: 6px 8px; border-radius: 5px; background: #f7faf7; color: #78867c; font-size: 8px; }
-.schema-summary strong { color: #375442; font-size: 10px; }
-.profile-scroll { border: 1px solid #edf0ed; border-radius: 6px; }
-.schema-tag { display: inline-block; padding: 3px 5px; border-radius: 4px; background: #edf4ef; color: #40704f; font-size: 8px; text-transform: uppercase; }
-.schema-tag.destination { background: #eef2f8; color: #5b7192; }
-.relationship-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
-.profile-label { color: #89968e; font-size: 8px; font-weight: 700; letter-spacing: .6px; }
-.relationship-chip { padding: 5px 7px; border-radius: 4px; color: #64736a; background: #f5f8f5; font-size: 8px; }
-.relationship-chip strong { color: #477153; text-transform: uppercase; font-size: 7px; }
-.relationship-chip.destination strong { color: #62779b; }
-.mapping-heading { padding: 17px 18px 15px; }
-.count-pill { display: inline-flex; min-width: 18px; height: 18px; align-items: center; justify-content: center; padding: 0 5px; border-radius: 10px; background: #edf4ef; color: #568064; font: 700 9px 'DM Sans', sans-serif; vertical-align: 1px; }
-.audit-chip { white-space: nowrap; border: 1px solid #e4ebe5; border-radius: 20px; padding: 6px 9px; font: 9px Consolas, monospace; color: #647d6c; }
-.table-scroll { overflow: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-th { padding: 9px 11px; background: #f8faf8; border-top: 1px solid #edf0ed; border-bottom: 1px solid #edf0ed; font-size: 8px; color: #829087; letter-spacing: .55px; white-space: nowrap; }
-td { padding: 11px; border-bottom: 1px solid #eff2ef; font-size: 10px; color: #536158; vertical-align: middle; }
-tbody tr:last-child td { border-bottom: 0; }
-td strong { color: #2b3d31; font-size: 10px; font-weight: 600; }
-.mapping-arrow { color: #aab6ad; width: 25px; }
-.muted { color: #c4ccc6; }
-.status-badge { display: inline-block; border-radius: 4px; padding: 4px 6px; white-space: nowrap; font-size: 8px; font-weight: 700; background: #edf5ef; color: #39744c; }
-.status-badge.transform { background: #eef3fb; color: #5372a1; }
-.status-badge.default { background: #f3f0fa; color: #7460a0; }
-.status-badge.unmapped { background: #f0f2f1; color: #78827c; }
-.status-badge.review, .status-badge.review-required { background: #fff4e2; color: #a26d17; }
-.status-badge.blocked { background: #fff0ed; color: #ad5144; }
-.transform-label { display: block; color: #718477; font-size: 8px; margin-top: 4px; }
-.confidence { display: flex; align-items: center; gap: 6px; min-width: 74px; }
-.confidence-track { width: 40px; height: 4px; border-radius: 4px; background: #edf0ed; overflow: hidden; }
-.confidence-track span { display: block; height: 100%; background: #40a169; border-radius: inherit; }
-.confidence strong { font-size: 9px; }
-.evidence-text { display: block; min-width: 140px; max-width: 260px; color: #77847b; line-height: 1.45; }
-.detail-card { margin-top: 14px; padding: 17px 18px; }
-.mapping-explanation-list { display: grid; gap: 6px; }
-.mapping-explanation { border: 1px solid #e8ede9; border-radius: 6px; overflow: hidden; }
-.mapping-explanation[open] { border-color: #cfdfd2; }
-.mapping-explanation > summary { display: grid; grid-template-columns: minmax(200px, 1fr) auto 110px; gap: 12px; align-items: center; padding: 9px 10px; cursor: pointer; list-style: none; background: #fbfcfb; }
-.mapping-explanation > summary::-webkit-details-marker { display: none; }
-.mapping-explanation-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; overflow-wrap: anywhere; }
-.mapping-explanation-fields strong { color: #3b5042; font-size: 9px; }
-.mapping-explanation-confidence { color: #7a887f; font-size: 8px; text-align: right; white-space: nowrap; }
-.mapping-explanation-body { padding: 10px; border-top: 1px solid #edf0ed; }
-.mapping-type-line { display: flex; flex-wrap: wrap; gap: 8px 16px; color: #79867d; font-size: 8px; }
-.mapping-type-line strong { color: #455b4b; }
-.required-tag { padding: 2px 5px; border-radius: 4px; background: #fff3dd; color: #8a641c; font-weight: 700; }
-.mapping-evidence-list { display: grid; gap: 3px; margin: 8px 0; padding-left: 15px; color: #68776d; font-size: 8px; }
-.mapping-default-note { margin: 7px 0; color: #66756b; font-size: 8px; }
-.sample-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sample-preview-grid > div { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 5px; background: #f7faf7; }
-.sample-preview-grid strong { color: #718078; font-size: 8px; }
-.sample-preview-grid code { color: #335541; font: 8px/1.5 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
-.preview-disclaimer { display: block; margin-top: 7px; color: #929d95; font-size: 7px; }
-.lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-.lower-grid > .card { padding: 17px 18px; min-width: 0; }
-.compact-title { align-items: start; margin-bottom: 13px; }
-.compact-title h2 { margin-bottom: 0; }
-.transform-list { display: grid; gap: 9px; }
-.transform-item { display: flex; gap: 10px; padding: 9px; border-radius: 6px; background: #f8faf8; }
-.transform-icon { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 auto; border-radius: 6px; background: #edf4ef; color: #42815a; font-size: 10px; font-weight: 700; }
-.transform-item strong { font-size: 9px; text-transform: capitalize; }
-.transform-item p { font-size: 9px; color: #627268; margin: 3px 0; }
-.transform-item p span { padding: 0 4px; color: #a5b0a8; }
-.transform-item small { color: #8a968e; font-size: 8px; line-height: 1.4; }
-.transform-content { min-width: 0; flex: 1; }
-.preview-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
-.preview-row > span { display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid #edf0ed; border-radius: 4px; background: #fff; }
-.preview-row b { color: #7a887f; font-size: 7px; }
-.preview-row code { color: #355540; font: 8px/1.4 Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
-.transform-content .preview-disclaimer { margin-top: 5px; }
-.validation-overview { display: flex; gap: 26px; border-radius: 6px; background: #f8faf8; padding: 11px; margin-bottom: 9px; }
-.validation-overview div { display: flex; flex-direction: column; gap: 3px; }
-.validation-overview strong { font: 700 13px Manrope, sans-serif; }
-.validation-overview span { font-size: 8px; color: #849087; }
-.issue-list { display: grid; gap: 7px; }
-.issue { display: flex; align-items: start; gap: 8px; padding: 8px; background: #fff8f1; border-radius: 5px; }
-.issue-icon { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 100%; color: #9e6d23; background: #f7e3be; font-size: 9px; font-weight: 700; }
-.issue strong { font-size: 8px; text-transform: capitalize; color: #735a36; }
-.issue-severity { margin-left: 4px; color: #9b7a44; font-size: 7px; text-transform: uppercase; }
-.issue.error { background: #fff1ee; }
-.issue.error .issue-icon { color: #9b473a; background: #f5d6d0; }
-.issue.error strong, .issue.error .issue-severity { color: #93483e; }
-.issue p { font-size: 9px; color: #887a65; margin: 3px 0 0; line-height: 1.45; }
-.small-empty { padding: 12px 5px; color: #8b978e; font-size: 10px; }
-.explanation-card { display: flex; gap: 13px; padding: 18px; margin-top: 14px; background: #f7faf7; }
-.explanation-icon { display: grid; place-items: center; flex: 0 0 auto; width: 31px; height: 31px; border-radius: 8px; background: #e8f3eb; color: #478459; font-size: 18px; }
-.explanation-card h2 { font-size: 13px; margin: 4px 0; }
-.explanation-card p { margin: 0; color: #68776d; font-size: 10px; line-height: 1.6; }
-.rule-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-.rule-list span { border: 1px solid #e2eae3; color: #718078; padding: 4px 6px; border-radius: 4px; font-size: 7px; }
-.agents-card { margin-top: 14px; padding: 17px 18px; }
-.section-help { margin: -5px 0 13px; color: #78867d; font-size: 10px; line-height: 1.5; }
-.agent-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.agent-step { padding: 10px; border: 1px solid #edf0ed; border-radius: 6px; min-width: 0; background: #fff; }
-.agent-card-heading { display: flex; gap: 8px; align-items: center; }
-.agent-title { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 5px; }
-.agent-number { color: #568166; font: 700 9px Consolas, monospace; }
-.agent-title strong { font-size: 9px; line-height: 1.4; }
-.agent-title small { font-size: 8px; color: #87938a; }
-.agent-complete { padding: 4px 6px; border-radius: 4px; background: #edf5ef; color: #39744c; font-size: 7px; font-weight: 700; text-transform: uppercase; }
-.agent-responsibility { margin: 8px 0 4px; color: #65756a; font-size: 8px; line-height: 1.5; }
-.agent-summary { margin: 0; color: #45594b; font-size: 9px; font-weight: 600; line-height: 1.45; }
-.agent-inspection { margin-top: 8px; border-top: 1px solid #eff2ef; padding-top: 7px; }
-.agent-inspection > summary, .agent-output-json > summary { cursor: pointer; color: #477354; font-size: 8px; font-weight: 700; list-style: none; }
-.agent-inspection > summary::-webkit-details-marker, .agent-output-json > summary::-webkit-details-marker { display: none; }
-.agent-inspection > summary::before, .agent-output-json > summary::before { content: '＋'; display: inline-block; width: 15px; color: #4d8c5e; }
-.agent-inspection[open] > summary::before, .agent-output-json[open] > summary::before { content: '−'; }
-.agent-inspection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 8px; }
-.agent-inspection h4 { margin: 0 0 5px; color: #76847a; font-size: 8px; }
-.context-update-list { display: flex; flex-wrap: wrap; gap: 4px; }
-.context-update-list code { padding: 4px 5px; border-radius: 4px; background: #f0f5f1; color: #4e7257; font: 7px Consolas, monospace; overflow-wrap: anywhere; }
-.agent-output-json { margin-top: 9px; padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; background: #fbfcfb; }
-.agent-output-json pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 8px; border-radius: 4px; color: #40584a; background: #f3f7f4; font: 8px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.agent-evidence-section { margin-top: 9px; }
-.agent-findings { display: grid; gap: 5px; margin: 7px 0 0; padding-left: 15px; color: #68776d; font-size: 8px; line-height: 1.5; }
-.agent-findings li { padding-left: 1px; overflow-wrap: anywhere; }
-.audit-card { margin-top: 14px; padding: 17px 18px; }
-.audit-ref { font-family: Consolas, monospace; color: #537b61; }
-.audit-list { display: grid; gap: 8px; }
-.audit-run { border: 1px solid #e6ece7; border-radius: 7px; overflow: hidden; }
-.audit-run[open] { border-color: #d3e2d6; }
-.audit-run-summary { display: grid; grid-template-columns: minmax(190px, 1.5fr) auto minmax(125px, .8fr) auto; gap: 13px; align-items: center; padding: 11px 12px; cursor: pointer; list-style: none; background: #fbfcfb; }
-.audit-run-summary::-webkit-details-marker { display: none; }
-.audit-run-identity { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.audit-run-identity strong { font-size: 9px; }
-.audit-run-identity small { color: #78867d; font-size: 8px; overflow-wrap: anywhere; }
-.audit-run-count { color: #66756b; font-size: 8px; }
-.audit-expand { color: #39744c; font-size: 8px; white-space: nowrap; }
-.audit-expand span { display: inline-block; margin-left: 4px; transition: transform .15s ease; }
-.audit-run[open] .audit-expand span { transform: rotate(180deg); }
-.audit-run-body { display: grid; gap: 15px; padding: 14px; border-top: 1px solid #edf0ed; }
-.audit-decision { padding: 12px; border: 1px solid #e4ece5; border-radius: 6px; background: #f8fbf8; }
-.audit-decision > strong { display: block; margin-top: 5px; color: #33493a; font-size: 11px; }
-.audit-decision > p { margin: 7px 0 0; color: #68776d; font-size: 9px; line-height: 1.6; }
-.audit-metrics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
-.audit-metrics span { padding: 6px 8px; border-radius: 4px; background: #fff; color: #78867d; font-size: 8px; }
-.audit-metrics strong { color: #365b42; font-size: 9px; margin-right: 3px; }
-.audit-detail-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; }
-.audit-detail-section { min-width: 0; }
-.audit-detail-section h3 { margin: 0 0 9px; color: #42584a; font-size: 10px; }
-.issue small { display: block; margin-top: 5px; color: #8a7961; font-size: 8px; overflow-wrap: anywhere; }
-.audit-mapping-list { display: grid; gap: 6px; max-height: 340px; overflow: auto; }
-.audit-mapping { padding: 8px; border: 1px solid #edf0ed; border-radius: 5px; }
-.audit-mapping-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.audit-mapping-top > span:first-child { overflow-wrap: anywhere; }
-.audit-mapping p { margin: 5px 0 0; color: #78847b; font-size: 8px; line-height: 1.45; }
-.audit-plain-list { display: grid; gap: 6px; margin: 0; padding-left: 16px; color: #68776d; font-size: 9px; line-height: 1.5; }
-.audit-preview { margin-top: 4px; padding: 6px; border-radius: 4px; background: #f7faf7; color: #66756b; font-size: 8px; overflow-wrap: anywhere; }
-.audit-preview > strong { color: #46604d; }
-.audit-preview span { padding: 0 4px; color: #a5b0a8; }
-.audit-agent-list { display: grid; gap: 5px; }
-.audit-agent { border: 1px solid #edf0ed; border-radius: 5px; }
-.audit-agent summary { display: grid; grid-template-columns: 23px minmax(130px, .7fr) 1.5fr; gap: 7px; align-items: start; padding: 8px; cursor: pointer; list-style: none; }
-.audit-agent summary::-webkit-details-marker { display: none; }
-.audit-agent summary strong { color: #35493b; font-size: 8px; }
-.audit-agent summary > span:last-child { color: #79857c; font-size: 8px; line-height: 1.4; }
-.audit-agent .agent-findings { padding: 0 12px 9px 43px; margin-top: 0; }
-.audit-workflow-id { margin: 10px 0 0; color: #89958d; font: 8px Consolas, monospace; overflow-wrap: anywhere; }
-.empty-workspace { margin: 15px 0; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed #dce5dd; border-radius: 9px; background: #fbfcfb; text-align: center; }
-.empty-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; color: #548466; background: #eaf3ec; font-size: 20px; }
-.empty-workspace h2 { font-size: 14px; margin: 12px 0 5px; }
-.empty-workspace p { margin: 0; color: #89948d; font-size: 10px; }
-footer { color: #9aa49c; text-align: center; padding: 22px 0 0; font-size: 9px; }
-footer span { padding: 0 5px; }
-
-@media (max-width: 1100px) {
-  .content-wrap { padding-right: 24px; padding-left: 24px; }
-  .topbar { padding: 0 24px; }
-  .summary-grid { grid-template-columns: 1fr 1fr; }
-  .workflow-overview-grid { grid-template-columns: 1fr; }
-  .audit-detail-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-  .sidebar { position: static; width: auto; height: auto; padding: 12px 16px; flex-direction: row; align-items: center; }
-  .side-label, .nav-item, .sidebar-bottom { display: none; }
-  .main-content { margin: 0; }
-  .topbar { height: 46px; }
-  .content-wrap { padding: 24px 14px; }
-  .page-heading { align-items: start; flex-direction: column; }
-  .heading-tag { display: none; }
-  .workbench { padding: 15px; }
-  .section-title { align-items: start; flex-direction: column; }
-  .run-controls { width: 100%; }
-  .run-controls > * { flex: 1; }
-  .summary-grid, .lower-grid { grid-template-columns: 1fr 1fr; }
-  .status-card { grid-column: span 2; }
-  .lower-grid { grid-template-columns: 1fr; }
-  .workflow-overview-heading { flex-direction: column; }
-  .workflow-id-chip { max-width: 100%; }
-  .context-item-list { grid-template-columns: 1fr; }
-  .agent-inspection-grid { grid-template-columns: 1fr; }
-  .audit-run-summary { grid-template-columns: 1fr auto; gap: 8px; }
-  .audit-run-count { grid-column: 1; }
-  .audit-expand { grid-column: 2; grid-row: 2; }
-  .audit-agent summary { grid-template-columns: 20px 1fr; }
-  .audit-agent summary > span:last-child { grid-column: 2; }
-  .mapping-explanation > summary { grid-template-columns: 1fr auto; gap: 7px; }
-  .mapping-explanation-confidence { grid-column: 1 / -1; text-align: left; }
-  .sample-preview-grid, .preview-row { grid-template-columns: 1fr; }
-  .mapping-heading { flex-direction: row; align-items: center; }
-  .audit-chip { font-size: 7px; }
-}
-@media (max-width: 480px) {
-  .summary-grid { gap: 7px; }
-  .summary-card { padding: 12px; }
-  .metric-value { font-size: 20px; }
-}
-</file>
-
 <file path="backend/tests/test_migration_workflow.py">
 import json
 from pathlib import Path
@@ -5117,15 +3697,31 @@ def test_simple_scenario_returns_direct_mappings_and_audit():
         "transformation_planner",
         "validator",
         "decision_agent",
+        "ready_continue",
         "explanation_audit",
     ]
+    assert result["route"] == {
+        "route_name": "READY_CONTINUE",
+        "condition_name": "READY",
+        "state_fields": ["status"],
+        "deterministic_test": 'status == "READY"',
+        "destination_node": "ready_continue",
+        "outcome": "Proceed with the deterministic mapping recommendation after transformation review.",
+        "evidence": [
+            "Decision status: READY.",
+            "Required-field coverage: 2/2.",
+            "Validation issues: 0.",
+        ],
+    }
+    assert "Selected route: READY_CONTINUE" in result["explanation"]
     assert result["audit_reference"].startswith("AUD-")
     assert AUDIT_LOG[0].workflow_id == result["workflow_id"]
     assert len(AUDIT_LOG[0].agent_outputs) == 5
     assert AUDIT_LOG[0].graph_trace == result["graph_trace"]
+    assert AUDIT_LOG[0].route.route_name == "READY_CONTINUE"
 
 
-def test_linear_graph_populates_shared_workflow_state():
+def test_conditional_graph_populates_shared_workflow_state():
     scenario = next(
         item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
     )
@@ -5140,6 +3736,7 @@ def test_linear_graph_populates_shared_workflow_state():
         "transformation_planner",
         "validator",
         "decision_agent",
+        "ready_continue",
         "explanation_audit",
     ]
     assert state["workflow_id"]
@@ -5158,6 +3755,8 @@ def test_linear_graph_populates_shared_workflow_state():
     assert state["explanation"]
     assert state["audit_reference"] == state["audit_record"].audit_reference
     assert state["errors"] == []
+    assert state["route"].route_name == "READY_CONTINUE"
+    assert state["route"].deterministic_test == 'status == "READY"'
 
 
 def test_agent_trace_records_inputs_context_changes_and_structured_outputs():
@@ -5218,6 +3817,11 @@ def test_relationship_mismatch_requires_review_and_is_not_silently_dropped():
     )
 
     assert result["status"] == "REVIEW_REQUIRED"
+    assert result["route"]["route_name"] == "HUMAN_REVIEW"
+    assert result["route"]["deterministic_test"] == 'status == "REVIEW_REQUIRED"'
+    assert result["graph_trace"][-2:] == ["human_review", "explanation_audit"]
+    assert result["route"]["evidence"][0] == "Decision status: REVIEW_REQUIRED."
+    assert "Selected route: HUMAN_REVIEW" in result["explanation"]
     assert account_mapping["status"] == "TRANSFORM"
     assert result["validation"]["relationship_conflicts"] == 1
     relationship_issue = next(
@@ -5233,6 +3837,7 @@ def test_relationship_mismatch_requires_review_and_is_not_silently_dropped():
     assert audit.validation.relationship_conflicts == 1
     assert audit.mappings
     assert audit.explanation == result["explanation"]
+    assert audit.route.route_name == "HUMAN_REVIEW"
     audit_response = client.get("/api/audit")
     assert audit_response.status_code == 200
     audit_json = next(
@@ -5293,6 +3898,13 @@ def test_defaults_optional_unmapped_and_required_review_are_explicit():
     assert mappings["contacts.region"]["status"] == "UNMAPPED"
     assert mappings["contacts.external_id"]["status"] == "REVIEW"
     assert result["status"] == "BLOCKED"
+    assert result["route"]["route_name"] == "REQUIRED_FIELD_RESOLUTION"
+    assert result["route"]["deterministic_test"] == 'status == "BLOCKED"'
+    assert result["graph_trace"][-2:] == ["blocked_resolution", "explanation_audit"]
+    assert result["route"]["evidence"][0] == "Decision status: BLOCKED."
+    assert "Selected route: REQUIRED_FIELD_RESOLUTION" in result["explanation"]
+    audit = next(item for item in AUDIT_LOG if item.workflow_id == result["workflow_id"])
+    assert audit.route.route_name == "REQUIRED_FIELD_RESOLUTION"
     assert result["validation"]["required_coverage"] == 0
 
 
@@ -5404,7 +4016,7 @@ A deterministic, explainable MVP for recommending mappings between source and de
 ## What is included
 
 - Five structured, deterministic agent responsibilities: Schema Analyzer, Field Mapping, Transformation, Validation, and Migration Decision.
-- A LangGraph linear workflow with a typed run-scoped state, ordered agent nodes, explicit state updates, recommendation, explanation, audit reference, and graph trace.
+- A LangGraph workflow with a typed run-scoped state, ordered agent nodes, deterministic conditional routing, explicit state updates, recommendation, explanation, audit reference, and graph trace.
 - Explicit input, profile, mapping, validation, result, and audit models.
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
@@ -5425,8 +4037,9 @@ A deterministic, explainable MVP for recommending mappings between source and de
 | Migration Decision Agent (`decide`) | `decision_agent` node |
 | Existing explanation and audit assembly | `explanation_audit` node |
 | Sequential `run_migration` orchestration | Compiled `StateGraph`, invoked behind the unchanged `POST /api/migrations/analyze` endpoint |
+| Deterministic decision status | Conditional edge after `decision_agent`: `READY` → `ready_continue`, `REVIEW_REQUIRED` → `human_review`, `BLOCKED` → `blocked_resolution` |
 
-The graph is linear; node order is returned as `graph_trace` without changing the existing five-agent `agent_sequence`. Deterministic business rules remain in their existing agent services.
+The graph branches only after the Decision Agent has produced its existing deterministic status. Route selection, destination, evidence, outcome, and graph trace are returned by the API and included in audit records without changing the existing five-agent `agent_sequence`. Deterministic business rules remain in their existing agent services.
 
 ## Run locally
 
@@ -5495,8 +4108,34 @@ Aliases are keyed by destination field (`table.column`, or just `column`) and li
 From the project root:
 
 ```powershell
-docker compose up --build
+docker compose build
 ```
+
+Builds the frontend and backend images.
+
+```powershell
+docker compose up -d
+```
+
+Starts both containers in the background.
+
+```powershell
+docker compose ps
+```
+
+Checks that the containers are running and the backend is healthy.
+
+```powershell
+docker compose logs -f backend frontend
+```
+
+Shows container logs while you test the application.
+
+```powershell
+docker compose down
+```
+
+Stops and removes the containers when finished.
 
 The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by default so the user's browser can reach the backend through its published host port. Override it at build time if the backend is published at another browser-accessible URL. `BACKEND_PORT` and `FRONTEND_PORT` can be overridden through the shell or a local `.env` file; the CORS and browser API URL defaults follow those ports. Set `CRM_ALLOWED_ORIGINS` or `VITE_API_BASE_URL` explicitly when using a non-local browser hostname. Defaults are for local development and contain no credentials.
 

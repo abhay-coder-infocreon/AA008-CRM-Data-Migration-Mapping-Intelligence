@@ -166,6 +166,20 @@ class AgentOutput(BaseModel):
     output_artifact: str | None = None
 
 
+class RoutingDecision(BaseModel):
+    route_name: Literal["READY_CONTINUE", "HUMAN_REVIEW", "REQUIRED_FIELD_RESOLUTION"]
+    condition_name: Literal[
+        "READY",
+        "REVIEW_REQUIRED",
+        "BLOCKED",
+    ]
+    state_fields: list[str]
+    deterministic_test: str
+    destination_node: str
+    outcome: str
+    evidence: list[str]
+
+
 class AuditRecord(BaseModel):
     audit_reference: str
     workflow_id: str
@@ -185,6 +199,7 @@ class AuditRecord(BaseModel):
     explanation: str
     errors: list[str] = Field(default_factory=list)
     graph_trace: list[str]
+    route: RoutingDecision
 
 
 class WorkflowContext(BaseModel):
@@ -218,6 +233,7 @@ class MigrationResult(BaseModel):
     audit_reference: str
     errors: list[str] = Field(default_factory=list)
     graph_trace: list[str]
+    route: RoutingDecision
 
 
 class DemoScenario(BaseModel):

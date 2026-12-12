@@ -43,15 +43,31 @@ def test_simple_scenario_returns_direct_mappings_and_audit():
         "transformation_planner",
         "validator",
         "decision_agent",
+        "ready_continue",
         "explanation_audit",
     ]
+    assert result["route"] == {
+        "route_name": "READY_CONTINUE",
+        "condition_name": "READY",
+        "state_fields": ["status"],
+        "deterministic_test": 'status == "READY"',
+        "destination_node": "ready_continue",
+        "outcome": "Proceed with the deterministic mapping recommendation after transformation review.",
+        "evidence": [
+            "Decision status: READY.",
+            "Required-field coverage: 2/2.",
+            "Validation issues: 0.",
+        ],
+    }
+    assert "Selected route: READY_CONTINUE" in result["explanation"]
     assert result["audit_reference"].startswith("AUD-")
     assert AUDIT_LOG[0].workflow_id == result["workflow_id"]
     assert len(AUDIT_LOG[0].agent_outputs) == 5
     assert AUDIT_LOG[0].graph_trace == result["graph_trace"]
+    assert AUDIT_LOG[0].route.route_name == "READY_CONTINUE"
 
 
-def test_linear_graph_populates_shared_workflow_state():
+def test_conditional_graph_populates_shared_workflow_state():
     scenario = next(
         item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
     )
@@ -66,6 +82,7 @@ def test_linear_graph_populates_shared_workflow_state():
         "transformation_planner",
         "validator",
         "decision_agent",
+        "ready_continue",
         "explanation_audit",
     ]
     assert state["workflow_id"]
@@ -84,6 +101,8 @@ def test_linear_graph_populates_shared_workflow_state():
     assert state["explanation"]
     assert state["audit_reference"] == state["audit_record"].audit_reference
     assert state["errors"] == []
+    assert state["route"].route_name == "READY_CONTINUE"
+    assert state["route"].deterministic_test == 'status == "READY"'
 
 
 def test_agent_trace_records_inputs_context_changes_and_structured_outputs():
@@ -144,6 +163,11 @@ def test_relationship_mismatch_requires_review_and_is_not_silently_dropped():
     )
 
     assert result["status"] == "REVIEW_REQUIRED"
+    assert result["route"]["route_name"] == "HUMAN_REVIEW"
+    assert result["route"]["deterministic_test"] == 'status == "REVIEW_REQUIRED"'
+    assert result["graph_trace"][-2:] == ["human_review", "explanation_audit"]
+    assert result["route"]["evidence"][0] == "Decision status: REVIEW_REQUIRED."
+    assert "Selected route: HUMAN_REVIEW" in result["explanation"]
     assert account_mapping["status"] == "TRANSFORM"
     assert result["validation"]["relationship_conflicts"] == 1
     relationship_issue = next(
@@ -159,6 +183,7 @@ def test_relationship_mismatch_requires_review_and_is_not_silently_dropped():
     assert audit.validation.relationship_conflicts == 1
     assert audit.mappings
     assert audit.explanation == result["explanation"]
+    assert audit.route.route_name == "HUMAN_REVIEW"
     audit_response = client.get("/api/audit")
     assert audit_response.status_code == 200
     audit_json = next(
@@ -219,6 +244,13 @@ def test_defaults_optional_unmapped_and_required_review_are_explicit():
     assert mappings["contacts.region"]["status"] == "UNMAPPED"
     assert mappings["contacts.external_id"]["status"] == "REVIEW"
     assert result["status"] == "BLOCKED"
+    assert result["route"]["route_name"] == "REQUIRED_FIELD_RESOLUTION"
+    assert result["route"]["deterministic_test"] == 'status == "BLOCKED"'
+    assert result["graph_trace"][-2:] == ["blocked_resolution", "explanation_audit"]
+    assert result["route"]["evidence"][0] == "Decision status: BLOCKED."
+    assert "Selected route: REQUIRED_FIELD_RESOLUTION" in result["explanation"]
+    audit = next(item for item in AUDIT_LOG if item.workflow_id == result["workflow_id"])
+    assert audit.route.route_name == "REQUIRED_FIELD_RESOLUTION"
     assert result["validation"]["required_coverage"] == 0
 
 

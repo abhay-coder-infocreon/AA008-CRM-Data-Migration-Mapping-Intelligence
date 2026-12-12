@@ -10,6 +10,7 @@ from app.models.schemas import (
     MappingRecommendation,
     MigrationRequest,
     MigrationResult,
+    RoutingDecision,
     SchemaDefinition,
     SchemaProfile,
     TransformationStep,
@@ -44,6 +45,7 @@ class MigrationGraphState(TypedDict, total=False):
     summary: str
     graph_trace: list[str]
     audit_record: AuditRecord
+    route: RoutingDecision
 
 
 def _trace_node(state: MigrationGraphState, node_name: str) -> list[str]:
@@ -348,6 +350,83 @@ def _decide_migration(state: MigrationGraphState) -> dict[str, Any]:
     }
 
 
+def _select_migration_route(
+    state: MigrationGraphState,
+) -> Literal["ready_continue", "human_review", "blocked_resolution"]:
+    status = state["status"]
+    if status == "READY":
+        return "ready_continue"
+    if status == "REVIEW_REQUIRED":
+        return "human_review"
+    if status == "BLOCKED":
+        return "blocked_resolution"
+    raise ValueError(f"Unsupported migration status for routing: {status}")
+
+
+def _record_route(
+    state: MigrationGraphState,
+    route_name: Literal[
+        "READY_CONTINUE",
+        "HUMAN_REVIEW",
+        "REQUIRED_FIELD_RESOLUTION",
+    ],
+    condition_name: Literal["READY", "REVIEW_REQUIRED", "BLOCKED"],
+    destination_node: str,
+    outcome: str,
+) -> dict[str, Any]:
+    validation = state["validation_results"]
+    route = RoutingDecision(
+        route_name=route_name,
+        condition_name=condition_name,
+        state_fields=["status"],
+        deterministic_test=f'status == "{condition_name}"',
+        destination_node=destination_node,
+        outcome=outcome,
+        evidence=[
+            f"Decision status: {state['status']}.",
+            (
+                f"Required-field coverage: "
+                f"{validation.required_targets_covered}/{validation.required_targets}."
+            ),
+            f"Validation issues: {len(validation.issues)}.",
+        ],
+    )
+    return {
+        "route": route,
+        "graph_trace": _trace_node(state, destination_node),
+    }
+
+
+def _ready_continue(state: MigrationGraphState) -> dict[str, Any]:
+    return _record_route(
+        state,
+        route_name="READY_CONTINUE",
+        condition_name="READY",
+        destination_node="ready_continue",
+        outcome="Proceed with the deterministic mapping recommendation after transformation review.",
+    )
+
+
+def _human_review(state: MigrationGraphState) -> dict[str, Any]:
+    return _record_route(
+        state,
+        route_name="HUMAN_REVIEW",
+        condition_name="REVIEW_REQUIRED",
+        destination_node="human_review",
+        outcome="Keep the mappings advisory and require human review before migration.",
+    )
+
+
+def _blocked_resolution(state: MigrationGraphState) -> dict[str, Any]:
+    return _record_route(
+        state,
+        route_name="REQUIRED_FIELD_RESOLUTION",
+        condition_name="BLOCKED",
+        destination_node="blocked_resolution",
+        outcome="Do not proceed; resolve required-field or required-conversion failures first.",
+    )
+
+
 def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
     mappings = state["mapping_candidates"]
     validation = state["validation_results"]
@@ -355,6 +434,7 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
     score = state["score"]
     summary = state["summary"]
     request = state["request"]
+    route = state["route"]
     graph_trace = _trace_node(state, "explanation_audit")
     explanation = (
         f"{summary} The deterministic workflow evaluated {len(mappings)} "
@@ -377,6 +457,12 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
         explanation += " Sample conversion findings: " + " ".join(
             issue.message for issue in conversion_failures
         )
+    explanation += (
+        f" Selected route: {route.route_name}. "
+        f"Condition {route.condition_name} matched because "
+        f"{route.deterministic_test}. "
+        f"Destination: {route.destination_node}. {route.outcome}"
+    )
     executed_at = datetime.now(timezone.utc).isoformat()
     audit = AuditRecord(
         audit_reference=f"AUD-{uuid4().hex[:12].upper()}",
@@ -397,6 +483,7 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
         explanation=explanation,
         errors=state["errors"],
         graph_trace=graph_trace,
+        route=route,
     )
     return {
         "explanation": explanation,
@@ -414,6 +501,9 @@ def build_migration_graph():
     graph.add_node("transformation_planner", _plan_transformations)
     graph.add_node("validator", _validate_mappings)
     graph.add_node("decision_agent", _decide_migration)
+    graph.add_node("ready_continue", _ready_continue)
+    graph.add_node("human_review", _human_review)
+    graph.add_node("blocked_resolution", _blocked_resolution)
     graph.add_node("explanation_audit", _explain_and_audit)
 
     graph.add_edge(START, "context_builder")
@@ -422,7 +512,18 @@ def build_migration_graph():
     graph.add_edge("field_mapper", "transformation_planner")
     graph.add_edge("transformation_planner", "validator")
     graph.add_edge("validator", "decision_agent")
-    graph.add_edge("decision_agent", "explanation_audit")
+    graph.add_conditional_edges(
+        "decision_agent",
+        _select_migration_route,
+        {
+            "ready_continue": "ready_continue",
+            "human_review": "human_review",
+            "blocked_resolution": "blocked_resolution",
+        },
+    )
+    graph.add_edge("ready_continue", "explanation_audit")
+    graph.add_edge("human_review", "explanation_audit")
+    graph.add_edge("blocked_resolution", "explanation_audit")
     graph.add_edge("explanation_audit", END)
     return graph.compile()
 
@@ -452,4 +553,5 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
         audit_reference=state["audit_reference"],
         errors=state["errors"],
         graph_trace=state["graph_trace"],
+        route=state["route"],
     )

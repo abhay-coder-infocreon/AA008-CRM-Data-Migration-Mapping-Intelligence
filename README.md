@@ -5,7 +5,7 @@ A deterministic, explainable MVP for recommending mappings between source and de
 ## What is included
 
 - Five structured, deterministic agent responsibilities: Schema Analyzer, Field Mapping, Transformation, Validation, and Migration Decision.
-- A LangGraph linear workflow with a typed run-scoped state, ordered agent nodes, explicit state updates, recommendation, explanation, audit reference, and graph trace.
+- A LangGraph workflow with a typed run-scoped state, ordered agent nodes, deterministic conditional routing, explicit state updates, recommendation, explanation, audit reference, and graph trace.
 - Explicit input, profile, mapping, validation, result, and audit models.
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
@@ -26,8 +26,9 @@ A deterministic, explainable MVP for recommending mappings between source and de
 | Migration Decision Agent (`decide`) | `decision_agent` node |
 | Existing explanation and audit assembly | `explanation_audit` node |
 | Sequential `run_migration` orchestration | Compiled `StateGraph`, invoked behind the unchanged `POST /api/migrations/analyze` endpoint |
+| Deterministic decision status | Conditional edge after `decision_agent`: `READY` → `ready_continue`, `REVIEW_REQUIRED` → `human_review`, `BLOCKED` → `blocked_resolution` |
 
-The graph is linear; node order is returned as `graph_trace` without changing the existing five-agent `agent_sequence`. Deterministic business rules remain in their existing agent services.
+The graph branches only after the Decision Agent has produced its existing deterministic status. Route selection, destination, evidence, outcome, and graph trace are returned by the API and included in audit records without changing the existing five-agent `agent_sequence`. Deterministic business rules remain in their existing agent services.
 
 ## Run locally
 
@@ -96,8 +97,34 @@ Aliases are keyed by destination field (`table.column`, or just `column`) and li
 From the project root:
 
 ```powershell
-docker compose up --build
+docker compose build
 ```
+
+Builds the frontend and backend images.
+
+```powershell
+docker compose up -d
+```
+
+Starts both containers in the background.
+
+```powershell
+docker compose ps
+```
+
+Checks that the containers are running and the backend is healthy.
+
+```powershell
+docker compose logs -f backend frontend
+```
+
+Shows container logs while you test the application.
+
+```powershell
+docker compose down
+```
+
+Stops and removes the containers when finished.
 
 The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by default so the user's browser can reach the backend through its published host port. Override it at build time if the backend is published at another browser-accessible URL. `BACKEND_PORT` and `FRONTEND_PORT` can be overridden through the shell or a local `.env` file; the CORS and browser API URL defaults follow those ports. Set `CRM_ALLOWED_ORIGINS` or `VITE_API_BASE_URL` explicitly when using a non-local browser hostname. Defaults are for local development and contain no credentials.
 

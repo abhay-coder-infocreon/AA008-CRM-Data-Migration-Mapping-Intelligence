@@ -347,6 +347,8 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
           <h3>Rules triggered</h3>
           {entry.triggered_rules.length ? <div className="rule-list">{entry.triggered_rules.map((rule) => <span key={rule}>{describeRule(rule)}</span>)}</div> : <EmptyState>No decision rules were recorded.</EmptyState>}
           <p className="audit-workflow-id">Graph nodes: {entry.graph_trace.join(' → ')}</p>
+          <p className="audit-workflow-id">Selected route: {entry.route.route_name} ({entry.route.deterministic_test}) → {entry.route.destination_node}</p>
+          <p className="audit-workflow-id">Route outcome: {entry.route.outcome}</p>
           <p className="audit-workflow-id">Workflow ID: {entry.workflow_id}</p>
         </section>
       </div>
@@ -377,6 +379,7 @@ function WorkflowOverview({ request, result }: { request: MigrationRequest; resu
     ['validation_results', `${result.validation.issues.length} issue(s) · ${result.validation.required_targets_covered}/${result.validation.required_targets} required fields covered`],
     ['agent_outputs', result.agent_sequence.join(' → ')],
     ['graph_trace', result.graph_trace.join(' → ')],
+    ['selected_route', `${result.route.route_name} · ${result.route.deterministic_test} → ${result.route.destination_node}`],
     ['final_recommendation', `${result.status} · ${Math.round(result.score * 100)}% average mapping confidence`],
     ['explanation', result.explanation],
     ['audit_reference', result.audit_reference],

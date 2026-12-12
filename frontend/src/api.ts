@@ -109,6 +109,17 @@ export type AuditEntry = {
   explanation: string;
   errors: string[];
   graph_trace: string[];
+  route: RoutingDecision;
+};
+
+export type RoutingDecision = {
+  route_name: 'READY_CONTINUE' | 'HUMAN_REVIEW' | 'REQUIRED_FIELD_RESOLUTION';
+  condition_name: 'READY' | 'REVIEW_REQUIRED' | 'BLOCKED';
+  state_fields: string[];
+  deterministic_test: string;
+  destination_node: string;
+  outcome: string;
+  evidence: string[];
 };
 
 export type MigrationResult = {
@@ -127,6 +138,7 @@ export type MigrationResult = {
   audit_reference: string;
   errors: string[];
   graph_trace: string[];
+  route: RoutingDecision;
 };
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
