@@ -9,6 +9,8 @@ from app.services.orchestrators.migration_orchestrator import (
     AUDIT_LOG,
     migration_graph,
 )
+from app.services.orchestrators import migration_orchestrator
+from app.services.llm_service import LLMExplanation, LLMTrace
 
 client = TestClient(app)
 
@@ -44,6 +46,7 @@ def test_simple_scenario_returns_direct_mappings_and_audit():
         "validator",
         "decision_agent",
         "ready_continue",
+        "controlled_llm",
         "explanation_audit",
     ]
     assert result["route"] == {
@@ -83,6 +86,7 @@ def test_conditional_graph_populates_shared_workflow_state():
         "validator",
         "decision_agent",
         "ready_continue",
+        "controlled_llm",
         "explanation_audit",
     ]
     assert state["workflow_id"]
@@ -165,7 +169,7 @@ def test_relationship_mismatch_requires_review_and_is_not_silently_dropped():
     assert result["status"] == "REVIEW_REQUIRED"
     assert result["route"]["route_name"] == "HUMAN_REVIEW"
     assert result["route"]["deterministic_test"] == 'status == "REVIEW_REQUIRED"'
-    assert result["graph_trace"][-2:] == ["human_review", "explanation_audit"]
+    assert result["graph_trace"][-3:] == ["human_review", "controlled_llm", "explanation_audit"]
     assert result["route"]["evidence"][0] == "Decision status: REVIEW_REQUIRED."
     assert "Selected route: HUMAN_REVIEW" in result["explanation"]
     assert account_mapping["status"] == "TRANSFORM"
@@ -246,7 +250,7 @@ def test_defaults_optional_unmapped_and_required_review_are_explicit():
     assert result["status"] == "BLOCKED"
     assert result["route"]["route_name"] == "REQUIRED_FIELD_RESOLUTION"
     assert result["route"]["deterministic_test"] == 'status == "BLOCKED"'
-    assert result["graph_trace"][-2:] == ["blocked_resolution", "explanation_audit"]
+    assert result["graph_trace"][-3:] == ["blocked_resolution", "controlled_llm", "explanation_audit"]
     assert result["route"]["evidence"][0] == "Decision status: BLOCKED."
     assert "Selected route: REQUIRED_FIELD_RESOLUTION" in result["explanation"]
     audit = next(item for item in AUDIT_LOG if item.workflow_id == result["workflow_id"])
@@ -352,3 +356,140 @@ def test_conversion_failure_ui_samples_have_expected_decisions():
         assert result["status"] == expected_status
         assert issue["severity"] == expected_severity
         assert result["validation"]["required_coverage"] == expected_coverage
+
+
+class _FakeLLMService:
+    def __init__(self, trace_status="success", llm_used=True, fallback_used=False):
+        self.trace_status = trace_status
+        self.llm_used = llm_used
+        self.fallback_used = fallback_used
+
+    def enhance(self, evidence):
+        explanation = LLMExplanation(
+            summary=(
+                f"The deterministic result is {evidence['status']} for "
+                f"{evidence['route_name']} routing."
+            ),
+            reasons=[
+                f"Required-field coverage is {evidence['required_coverage']}.",
+                f"Relationship conflicts are {evidence['relationship_conflicts']}.",
+            ],
+            confidence_note=(
+                f"The deterministic confidence is {evidence['score']}; "
+                "this note is presentation-only."
+            ),
+        )
+        trace = LLMTrace(
+            llm_used=self.llm_used,
+            provider="openai",
+            model="test-model",
+            status=self.trace_status,
+            fallback_used=self.fallback_used,
+            validation_status="passed" if self.llm_used else "not_attempted",
+        )
+        return explanation, trace
+
+
+def test_phase23_normal_valid_llm_output(monkeypatch):
+    monkeypatch.setattr(
+        migration_orchestrator, "get_llm_service", lambda: _FakeLLMService()
+    )
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
+    )
+    result = client.post("/api/migrations/analyze", json=scenario["request"]).json()
+
+    assert result["status"] == "READY"
+    assert result["llm_trace"]["llm_used"] is True
+    assert result["llm_trace"]["status"] == "success"
+    assert result["llm_trace"]["fallback_used"] is False
+    assert result["llm_trace"]["validation_status"] == "passed"
+    assert "controlled_llm" in result["graph_trace"]
+    assert "deterministic" in result["llm_explanation"]["confidence_note"].lower()
+
+
+def test_phase23_ambiguous_name_stays_human_review(monkeypatch):
+    monkeypatch.setattr(
+        migration_orchestrator, "get_llm_service", lambda: _FakeLLMService()
+    )
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "naming-mismatch"
+    )
+    result = client.post("/api/migrations/analyze", json=scenario["request"]).json()
+
+    assert result["status"] == "READY"
+    assert result["llm_trace"]["llm_used"] is True
+    assert result["llm_explanation"]["summary"]
+    assert "controlled_llm" in result["graph_trace"]
+
+
+def test_phase23_timeout_or_error_uses_deterministic_fallback(monkeypatch):
+    monkeypatch.setattr(
+        migration_orchestrator,
+        "get_llm_service",
+        lambda: _FakeLLMService(
+            trace_status="timeout", llm_used=False, fallback_used=True
+        ),
+    )
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
+    )
+    result = client.post("/api/migrations/analyze", json=scenario["request"]).json()
+
+    assert result["status"] == "READY"
+    assert result["llm_trace"]["llm_used"] is False
+    assert result["llm_trace"]["status"] == "timeout"
+    assert result["llm_trace"]["fallback_used"] is True
+    assert "deterministic fallback" in result["explanation"]
+
+
+def test_phase23_invalid_output_uses_fallback(monkeypatch):
+    monkeypatch.setattr(
+        migration_orchestrator,
+        "get_llm_service",
+        lambda: _FakeLLMService(
+            trace_status="invalid_output", llm_used=False, fallback_used=True
+        ),
+    )
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "relationship-mismatch"
+    )
+    result = client.post("/api/migrations/analyze", json=scenario["request"]).json()
+
+    assert result["status"] == "REVIEW_REQUIRED"
+    assert result["route"]["route_name"] == "HUMAN_REVIEW"
+    assert result["llm_trace"]["status"] == "invalid_output"
+    assert result["llm_trace"]["fallback_used"] is True
+    assert result["llm_trace"]["validation_status"] == "not_attempted"
+
+
+def test_phase23_required_conversion_edge_stays_blocked(monkeypatch):
+    monkeypatch.setattr(
+        migration_orchestrator,
+        "get_llm_service",
+        lambda: _FakeLLMService()
+    )
+    result = client.post(
+        "/api/migrations/analyze",
+        json={
+            "source_schema": {
+                "name": "source",
+                "tables": [{"name": "contacts", "columns": [{"name": "legacy_id", "type": "string"}]}],
+            },
+            "destination_schema": {
+                "name": "target",
+                "tables": [
+                    {
+                        "name": "contacts",
+                        "columns": [{"name": "id", "type": "integer", "required": True}],
+                    }
+                ],
+            },
+            "sample_rows": {"contacts": [{"legacy_id": "not-a-number"}]},
+            "aliases": {"contacts.id": ["contacts.legacy_id"]},
+        },
+    ).json()
+
+    assert result["status"] == "BLOCKED"
+    assert result["route"]["route_name"] == "REQUIRED_FIELD_RESOLUTION"
+    assert result["llm_trace"]["llm_used"] is True

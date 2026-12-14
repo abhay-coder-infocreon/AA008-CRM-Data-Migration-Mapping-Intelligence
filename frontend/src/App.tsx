@@ -242,7 +242,7 @@ function App() {
 
               <section className="card explanation-card">
                 <div className="explanation-icon">✳</div>
-                <div><div className="eyebrow">EXPLANATION &amp; RULE CITATIONS</div><h2>Why this recommendation?</h2><p>{result.explanation}</p><div className="rule-list">{result.triggered_rules.map((rule) => <span key={rule}>{describeRule(rule)}</span>)}</div></div>
+                <div><div className="eyebrow">EXPLANATION &amp; RULE CITATIONS</div><h2>Why this recommendation?</h2><p>{result.explanation}</p><div className="rule-list">{result.triggered_rules.map((rule) => <span key={rule}>{describeRule(rule)}</span>)}</div><p className="audit-workflow-id">Controlled LLM: {result.llm_trace.llm_used ? 'used' : 'not used'} · {result.llm_trace.status} · provider {result.llm_trace.provider} · model {result.llm_trace.model} · validation {result.llm_trace.validation_status} · fallback {result.llm_trace.fallback_used ? 'yes' : 'no'}</p></div>
               </section>
 
               <section className="card agents-card">
@@ -349,6 +349,7 @@ function AuditRun({ entry }: { entry: AuditEntry }) {
           <p className="audit-workflow-id">Graph nodes: {entry.graph_trace.join(' → ')}</p>
           <p className="audit-workflow-id">Selected route: {entry.route.route_name} ({entry.route.deterministic_test}) → {entry.route.destination_node}</p>
           <p className="audit-workflow-id">Route outcome: {entry.route.outcome}</p>
+          <p className="audit-workflow-id">Controlled LLM: {entry.llm_trace.llm_used ? 'used' : 'not used'} · {entry.llm_trace.status} · provider {entry.llm_trace.provider} · model {entry.llm_trace.model} · validation {entry.llm_trace.validation_status} · fallback {entry.llm_trace.fallback_used ? 'yes' : 'no'}</p>
           <p className="audit-workflow-id">Workflow ID: {entry.workflow_id}</p>
         </section>
       </div>

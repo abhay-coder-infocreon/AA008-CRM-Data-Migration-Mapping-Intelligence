@@ -110,6 +110,8 @@ export type AuditEntry = {
   errors: string[];
   graph_trace: string[];
   route: RoutingDecision;
+  llm_trace: ControlledLLMTrace;
+  llm_explanation: ControlledLLMExplanation;
 };
 
 export type RoutingDecision = {
@@ -120,6 +122,21 @@ export type RoutingDecision = {
   destination_node: string;
   outcome: string;
   evidence: string[];
+};
+
+export type ControlledLLMExplanation = {
+  summary: string;
+  reasons: string[];
+  confidence_note: string;
+};
+
+export type ControlledLLMTrace = {
+  llm_used: boolean;
+  provider: string;
+  model: string;
+  status: 'success' | 'not_configured' | 'timeout' | 'provider_error' | 'invalid_output';
+  fallback_used: boolean;
+  validation_status: 'passed' | 'failed' | 'not_attempted';
 };
 
 export type MigrationResult = {
@@ -139,6 +156,8 @@ export type MigrationResult = {
   errors: string[];
   graph_trace: string[];
   route: RoutingDecision;
+  llm_trace: ControlledLLMTrace;
+  llm_explanation: ControlledLLMExplanation;
 };
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {

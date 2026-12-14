@@ -7,6 +7,8 @@ from langgraph.graph import END, START, StateGraph
 from app.models.schemas import (
     AgentOutput,
     AuditRecord,
+    ControlledLLMExplanation,
+    ControlledLLMTrace,
     MappingRecommendation,
     MigrationRequest,
     MigrationResult,
@@ -16,6 +18,7 @@ from app.models.schemas import (
     TransformationStep,
     ValidationResults,
 )
+from app.services.llm_service import ControlledLLMService
 from app.services.agents.decision_agent import decide
 from app.services.agents.field_mapper import map_fields
 from app.services.agents.schema_analyzer import analyze_schemas
@@ -46,6 +49,8 @@ class MigrationGraphState(TypedDict, total=False):
     graph_trace: list[str]
     audit_record: AuditRecord
     route: RoutingDecision
+    llm_trace: ControlledLLMTrace
+    llm_explanation: ControlledLLMExplanation
 
 
 def _trace_node(state: MigrationGraphState, node_name: str) -> list[str]:
@@ -427,6 +432,49 @@ def _blocked_resolution(state: MigrationGraphState) -> dict[str, Any]:
     )
 
 
+def get_llm_service() -> ControlledLLMService:
+    return ControlledLLMService()
+
+
+def _controlled_llm(state: MigrationGraphState) -> dict[str, Any]:
+    mappings = state["mapping_candidates"]
+    validation = state["validation_results"]
+    evidence = {
+        "status": state["status"],
+        "score": f"{state['score']:.0%}",
+        "required_coverage": f"{validation.required_coverage:.0%}",
+        "relationship_conflicts": validation.relationship_conflicts,
+        "route_name": state["route"].route_name,
+        "mapping_counts": {
+            "direct": sum(item.status == "DIRECT_MAP" for item in mappings),
+            "transform": sum(item.status == "TRANSFORM" for item in mappings),
+            "default": sum(item.status == "DEFAULT" for item in mappings),
+            "review": sum(item.status == "REVIEW" for item in mappings),
+            "unmapped": sum(item.status == "UNMAPPED" for item in mappings),
+        },
+        "validation_issue_codes": [issue.code for issue in validation.issues],
+    }
+    llm_output, llm_trace = get_llm_service().enhance(evidence)
+    explanation = ControlledLLMExplanation(
+        summary=llm_output.summary,
+        reasons=llm_output.reasons,
+        confidence_note=llm_output.confidence_note,
+    )
+    trace = ControlledLLMTrace(
+        llm_used=llm_trace.llm_used,
+        provider=llm_trace.provider,
+        model=llm_trace.model,
+        status=llm_trace.status,
+        fallback_used=llm_trace.fallback_used,
+        validation_status=llm_trace.validation_status,
+    )
+    return {
+        "llm_explanation": explanation,
+        "llm_trace": trace,
+        "graph_trace": _trace_node(state, "controlled_llm"),
+    }
+
+
 def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
     mappings = state["mapping_candidates"]
     validation = state["validation_results"]
@@ -463,6 +511,18 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
         f"{route.deterministic_test}. "
         f"Destination: {route.destination_node}. {route.outcome}"
     )
+    llm_explanation = state["llm_explanation"]
+    llm_trace = state["llm_trace"]
+    explanation += (
+        f" Controlled LLM enhancement: {llm_explanation.summary} "
+        + " ".join(llm_explanation.reasons)
+        + f" {llm_explanation.confidence_note} "
+        + (
+            "This is a validated LLM presentation of the deterministic evidence."
+            if llm_trace.llm_used
+            else "This presentation used the deterministic fallback; no LLM facts were added."
+        )
+    )
     executed_at = datetime.now(timezone.utc).isoformat()
     audit = AuditRecord(
         audit_reference=f"AUD-{uuid4().hex[:12].upper()}",
@@ -484,6 +544,8 @@ def _explain_and_audit(state: MigrationGraphState) -> dict[str, Any]:
         errors=state["errors"],
         graph_trace=graph_trace,
         route=route,
+        llm_trace=state["llm_trace"],
+        llm_explanation=state["llm_explanation"],
     )
     return {
         "explanation": explanation,
@@ -504,6 +566,7 @@ def build_migration_graph():
     graph.add_node("ready_continue", _ready_continue)
     graph.add_node("human_review", _human_review)
     graph.add_node("blocked_resolution", _blocked_resolution)
+    graph.add_node("controlled_llm", _controlled_llm)
     graph.add_node("explanation_audit", _explain_and_audit)
 
     graph.add_edge(START, "context_builder")
@@ -521,9 +584,10 @@ def build_migration_graph():
             "blocked_resolution": "blocked_resolution",
         },
     )
-    graph.add_edge("ready_continue", "explanation_audit")
-    graph.add_edge("human_review", "explanation_audit")
-    graph.add_edge("blocked_resolution", "explanation_audit")
+    graph.add_edge("ready_continue", "controlled_llm")
+    graph.add_edge("human_review", "controlled_llm")
+    graph.add_edge("blocked_resolution", "controlled_llm")
+    graph.add_edge("controlled_llm", "explanation_audit")
     graph.add_edge("explanation_audit", END)
     return graph.compile()
 
@@ -554,4 +618,6 @@ def run_migration(request: MigrationRequest) -> MigrationResult:
         errors=state["errors"],
         graph_trace=state["graph_trace"],
         route=state["route"],
+        llm_trace=state["llm_trace"],
+        llm_explanation=state["llm_explanation"],
     )

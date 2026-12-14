@@ -180,6 +180,27 @@ class RoutingDecision(BaseModel):
     evidence: list[str]
 
 
+class ControlledLLMExplanation(BaseModel):
+    summary: str
+    reasons: list[str]
+    confidence_note: str
+
+
+class ControlledLLMTrace(BaseModel):
+    llm_used: bool
+    provider: str
+    model: str
+    status: Literal[
+        "success",
+        "not_configured",
+        "timeout",
+        "provider_error",
+        "invalid_output",
+    ]
+    fallback_used: bool
+    validation_status: Literal["passed", "failed", "not_attempted"]
+
+
 class AuditRecord(BaseModel):
     audit_reference: str
     workflow_id: str
@@ -200,6 +221,8 @@ class AuditRecord(BaseModel):
     errors: list[str] = Field(default_factory=list)
     graph_trace: list[str]
     route: RoutingDecision
+    llm_trace: ControlledLLMTrace
+    llm_explanation: ControlledLLMExplanation
 
 
 class WorkflowContext(BaseModel):
@@ -234,6 +257,8 @@ class MigrationResult(BaseModel):
     errors: list[str] = Field(default_factory=list)
     graph_trace: list[str]
     route: RoutingDecision
+    llm_trace: ControlledLLMTrace
+    llm_explanation: ControlledLLMExplanation
 
 
 class DemoScenario(BaseModel):

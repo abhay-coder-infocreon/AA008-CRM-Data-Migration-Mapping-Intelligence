@@ -186,4 +186,16 @@ cd frontend
 npm run build
 ```
 
-Deterministic rules are authoritative. This MVP does not use an LLM, perform production writes, or claim autonomous/production-ready migration.
+## Phase 2.3 Controlled LLM
+
+The one approved LLM role is presentation: after the deterministic decision and conditional route, it summarizes supplied deterministic evidence and produces a concise, bounded explanation. It cannot change mapping status, route, validation, or transformation results.
+
+- Required input: deterministic status, mapping confidence, required coverage, relationship conflicts, route name, mapping counts, and validation issue codes.
+- Structured output: `summary`, `reasons`, and `confidence_note`, validated by Pydantic.
+- Graph position: `decision_agent` -> selected route -> `controlled_llm` -> `explanation_audit`.
+- Fallback: deterministic template explanation with `llm_used=false` whenever configuration is missing, the provider times out/errors, or output is malformed or invalid.
+- Trace/audit: provider, model, llm status, llm used, fallback used, validation status, graph position, explanation, and audit reference. API keys are never logged.
+
+Configure locally by copying `.env.example` to `.env` and setting `LLM_API_KEY`. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_BASE`, and `LLM_TIMEOUT` are optional overrides. If no key is configured, the workflow remains fully functional in deterministic fallback mode.
+
+Deterministic rules remain authoritative. This MVP does not perform production writes or claim autonomous/production-ready migration.
