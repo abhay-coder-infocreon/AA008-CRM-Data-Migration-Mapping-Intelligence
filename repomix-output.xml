@@ -100,236 +100,6 @@ ui_test_samples/README.md
 <files>
 This section contains the contents of the repository's files.
 
-<file path="backend/tests/test_llm_service.py">
-import json
-import socket
-import urllib.error
-
-import pytest
-
-from app.services.llm_service import ControlledLLMService
-
-
-EVIDENCE = {
-    "status": "READY",
-    "score": "86%",
-    "required_coverage": "100%",
-    "relationship_conflicts": 0,
-    "route_name": "READY_CONTINUE",
-    "mapping_counts": {
-        "direct": 1,
-        "transform": 1,
-        "default": 0,
-        "review": 0,
-        "unmapped": 0,
-    },
-    "validation_issue_codes": [],
-}
-
-
-class _MockResponse:
-    def __init__(self, body):
-        self.body = json.dumps(body).encode("utf-8")
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, exc_type, exc_value, traceback):
-        return False
-
-    def read(self):
-        return self.body
-
-
-def _configure_service(monkeypatch):
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
-    monkeypatch.setenv("LLM_API_KEY", "unit-test-key")
-    monkeypatch.setenv(
-        "LLM_API_BASE",
-        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-    )
-    return ControlledLLMService()
-
-
-def _provider_response(content):
-    return {
-        "choices": [
-            {
-                "message": {
-                    "content": json.dumps(content),
-                }
-            }
-        ]
-    }
-
-
-def test_controlled_llm_accepts_valid_structured_provider_response(monkeypatch):
-    service = _configure_service(monkeypatch)
-    monkeypatch.setattr(
-        "app.services.llm_service.urllib.request.urlopen",
-        lambda request, timeout: _MockResponse(
-            _provider_response(
-                {
-                    "summary": "The deterministic migration is ready for review.",
-                    "reasons": ["All required fields are covered."],
-                    "confidence_note": "Confidence remains deterministic at 86%.",
-                }
-            )
-        ),
-    )
-
-    explanation, trace = service.enhance(EVIDENCE)
-
-    assert explanation.summary == "The deterministic migration is ready for review."
-    assert explanation.reasons == ["All required fields are covered."]
-    assert trace.llm_used is True
-    assert trace.status == "success"
-    assert trace.validation_status == "passed"
-    assert trace.fallback_used is False
-
-
-@pytest.mark.parametrize(
-    ("failure", "expected_status"),
-    [
-        (socket.timeout("provider timeout"), "timeout"),
-        (
-            urllib.error.HTTPError(
-                "https://example.test", 403, "forbidden", None, None
-            ),
-            "provider_error",
-        ),
-    ],
-)
-def test_controlled_llm_provider_failure_uses_deterministic_fallback(
-    monkeypatch, failure, expected_status
-):
-    service = _configure_service(monkeypatch)
-
-    def fail_request(request, timeout):
-        raise failure
-
-    monkeypatch.setattr(
-        "app.services.llm_service.urllib.request.urlopen", fail_request
-    )
-
-    explanation, trace = service.enhance(EVIDENCE)
-
-    assert "READY" in explanation.summary
-    assert "READY_CONTINUE" in explanation.reasons[1]
-    assert trace.llm_used is False
-    assert trace.status == expected_status
-    assert trace.fallback_used is True
-
-
-def test_controlled_llm_rejects_malformed_json_content(monkeypatch):
-    service = _configure_service(monkeypatch)
-    monkeypatch.setattr(
-        "app.services.llm_service.urllib.request.urlopen",
-        lambda request, timeout: _MockResponse(
-            {"choices": [{"message": {"content": "{not-json"}}]}
-        ),
-    )
-
-    explanation, trace = service.enhance(EVIDENCE)
-
-    assert "READY" in explanation.summary
-    assert trace.status == "invalid_output"
-    assert trace.validation_status == "failed"
-    assert trace.fallback_used is True
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
-        None,
-        {"choices": None},
-        {"choices": []},
-        {"choices": [None]},
-        {"choices": [{"message": None}]},
-        {"choices": [{"message": []}]},
-        {"choices": [{"message": {"content": None}}]},
-        {"choices": [{"message": {"content": {"unexpected": "object"}}}]},
-    ],
-)
-def test_controlled_llm_unexpected_provider_structure_falls_back(monkeypatch, body):
-    service = _configure_service(monkeypatch)
-
-    def make_response(request, timeout):
-        response_body = json.loads("null") if body is None else body
-        return _MockResponse(response_body)
-
-    monkeypatch.setattr(
-        "app.services.llm_service.urllib.request.urlopen", make_response
-    )
-
-    explanation, trace = service.enhance(EVIDENCE)
-
-    assert "READY" in explanation.summary
-    assert trace.status == "invalid_output"
-    assert trace.fallback_used is True
-
-
-def test_controlled_llm_missing_api_key_uses_fallback_without_request(monkeypatch):
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
-    monkeypatch.delenv("LLM_API_KEY", raising=False)
-
-    def unexpected_request(request, timeout):
-        pytest.fail("Provider should not be called without an API key")
-
-    monkeypatch.setattr(
-        "app.services.llm_service.urllib.request.urlopen", unexpected_request
-    )
-    service = ControlledLLMService()
-
-    explanation, trace = service.enhance(EVIDENCE)
-
-    assert "READY" in explanation.summary
-    assert trace.status == "not_configured"
-    assert trace.llm_used is False
-    assert trace.fallback_used is True
-
-
-@pytest.mark.parametrize(
-    "content",
-    [
-        {
-            "summary": "S" * 701,
-            "reasons": ["A valid evidence-backed reason."],
-            "confidence_note": "A valid deterministic confidence note.",
-        },
-        {
-            "summary": "A valid structured summary for the deterministic result.",
-            "reasons": ["R" * 501],
-            "confidence_note": "A valid deterministic confidence note.",
-        },
-        {
-            "summary": "A valid structured summary for the deterministic result.",
-            "reasons": ["A valid evidence-backed reason."],
-            "confidence_note": "C" * 301,
-        },
-    ],
-)
-def test_controlled_llm_rejects_output_over_documented_length_limits(
-    monkeypatch, content
-):
-    service = _configure_service(monkeypatch)
-    monkeypatch.setattr(
-        "app.services.llm_service.urllib.request.urlopen",
-        lambda request, timeout: _MockResponse(_provider_response(content)),
-    )
-
-    explanation, trace = service.enhance(EVIDENCE)
-
-    assert len(explanation.summary) <= 700
-    assert all(0 < len(reason) <= 500 for reason in explanation.reasons)
-    assert len(explanation.confidence_note) <= 300
-    assert trace.status == "invalid_output"
-    assert trace.validation_status == "failed"
-    assert trace.fallback_used is True
-</file>
-
 <file path="md_files/01_LangGraph_Evolution_Guide.md">
 # RealRails Batch 2 — LangGraph Evolution Guide
 ## Purpose
@@ -1883,34 +1653,6 @@ LLM_API_BASE=https://api.openai.com/v1/chat/completions
 LLM_TIMEOUT=10
 </file>
 
-<file path=".gitignore">
-# Python environments and generated files
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Historical generated snapshot; the repository-root Repomix is authoritative.
-md_files/repomix-output.xml
-
-# Node dependencies and build output
-node_modules/
-dist/
-npm-debug.log*
-
-# Local environment and editor files
-.env
-.env.*
-!.env.example
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-</file>
-
 <file path="backend/.dockerignore">
 __pycache__/
 *.py[cod]
@@ -2382,192 +2124,238 @@ def analyze_schemas(request: MigrationRequest) -> SchemaProfile:
     )
 </file>
 
-<file path="backend/app/services/llm_service.py">
-import json
-import os
-import socket
-import urllib.error
-import urllib.request
-from typing import Annotated, Literal
-
-from pydantic import BaseModel, Field, ValidationError
-
-
-class LLMExplanation(BaseModel):
-    summary: str = Field(min_length=20, max_length=700)
-    reasons: list[Annotated[str, Field(min_length=1, max_length=500)]] = Field(
-        min_length=1, max_length=5
-    )
-    confidence_note: str = Field(min_length=10, max_length=300)
-
-    @property
-    def bounded_text(self) -> str:
-        return " ".join(
-            [self.summary, *[f"Reason: {reason}" for reason in self.reasons], self.confidence_note]
-        )
-
-
-class LLMTrace(BaseModel):
-    llm_used: bool
-    provider: str
-    model: str
-    status: Literal[
-        "success",
-        "not_configured",
-        "timeout",
-        "provider_error",
-        "invalid_output",
-    ]
-    fallback_used: bool
-    validation_status: Literal["passed", "failed", "not_attempted"]
-
-
-class ControlledLLMService:
-    def __init__(self) -> None:
-        self.provider = os.getenv("LLM_PROVIDER", "openai").strip() or "openai"
-        self.model = os.getenv("LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
-        self.api_key = os.getenv("LLM_API_KEY", "").strip()
-        self.api_base = os.getenv(
-            "LLM_API_BASE", "https://api.openai.com/v1/chat/completions"
-        ).strip()
-        try:
-            self.timeout = max(1, float(os.getenv("LLM_TIMEOUT", "10")))
-        except ValueError:
-            self.timeout = 10.0
-
-    def fallback(
-        self,
-        evidence: dict,
-        status: str,
-        provider_status: str,
-        validation_status: Literal["passed", "failed", "not_attempted"],
-    ) -> tuple[LLMExplanation, LLMTrace]:
-        mapping_counts = evidence["mapping_counts"]
-        summary = (
-            f"Deterministic mapping status is {status}. "
-            f"{mapping_counts['direct']} direct, {mapping_counts['transform']} transform, "
-            f"{mapping_counts['default']} default, {mapping_counts['review']} review, "
-            f"and {mapping_counts['unmapped']} optional unmapped mappings were identified."
-        )
-        reasons = [
-            f"Required-field coverage is {evidence['required_coverage']}.",
-            f"The deterministic route is {evidence['route_name']}.",
-        ]
-        if evidence["relationship_conflicts"]:
-            reasons.append(
-                f"{evidence['relationship_conflicts']} destination relationship conflict(s) remain."
-            )
-        explanation = LLMExplanation(
-            summary=summary,
-            reasons=reasons[:5],
-            confidence_note=(
-                f"The deterministic mapping confidence is {evidence['score']}. "
-                "This note does not change the migration decision."
-            ),
-        )
-        trace = LLMTrace(
-            llm_used=False,
-            provider=self.provider,
-            model=self.model,
-            status=provider_status,
-            fallback_used=True,
-            validation_status=validation_status,
-        )
-        return explanation, trace
-
-    def enhance(self, evidence: dict) -> tuple[LLMExplanation, LLMTrace]:
-        if not self.api_key:
-            return self.fallback(
-                evidence,
-                evidence["status"],
-                "not_configured",
-                "not_attempted",
-            )
-
-        prompt = self._build_prompt(evidence)
-        payload = {
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content": "Return only valid JSON. Never change the decision or invent facts."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0,
-            "response_format": {"type": "json_object"},
-        }
-        request = urllib.request.Request(
-            self.api_base,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except (TimeoutError, socket.timeout, urllib.error.URLError) as error:
-            reason = "provider_error"
-            if isinstance(error, (TimeoutError, socket.timeout)):
-                reason = "timeout"
-            elif isinstance(getattr(error, "reason", None), (TimeoutError, socket.timeout)):
-                reason = "timeout"
-            return self.fallback(evidence, evidence["status"], reason, "not_attempted")
-        except (urllib.error.HTTPError, json.JSONDecodeError, UnicodeDecodeError):
-            return self.fallback(
-                evidence, evidence["status"], "provider_error", "not_attempted"
-            )
-
-        try:
-            content = body["choices"][0]["message"]["content"]
-            if not isinstance(content, str) or not content.strip():
-                raise ValueError("empty LLM content")
-            if content.strip().startswith("```"):
-                content = content.strip().strip("`")
-                if content.lower().startswith("json"):
-                    content = content[4:].strip()
-            output = LLMExplanation.model_validate(json.loads(content))
-            if any(reason.strip() == "" for reason in output.reasons):
-                raise ValueError("empty reason")
-            return output, LLMTrace(
-                llm_used=True,
-                provider=self.provider,
-                model=self.model,
-                status="success",
-                fallback_used=False,
-                validation_status="passed",
-            )
-        except (
-            AttributeError,
-            IndexError,
-            KeyError,
-            TypeError,
-            json.JSONDecodeError,
-            ValidationError,
-            ValueError,
-        ):
-            return self.fallback(
-                evidence, evidence["status"], "invalid_output", "failed"
-            )
-
-    @staticmethod
-    def _build_prompt(evidence: dict) -> str:
-        evidence_json = json.dumps(evidence, ensure_ascii=True, sort_keys=True)
-        return (
-            "ROLE: Summarize only the supplied deterministic CRM migration evidence. "
-            "Do not change the status, route, mappings, counts, or validation findings. "
-            "Do not invent facts, source values, or migration outcomes.\n\n"
-            f"INPUT:\n{evidence_json}\n\n"
-            "OUTPUT: Return exactly this JSON object:\n"
-            '{"summary":"concise evidence summary","reasons":["evidence-backed reason"],'
-            '"confidence_note":"bounded note about deterministic confidence"}\n'
-            "Limits: summary 20-700 characters; 1-5 reasons; each reason 1-500 characters; "
-            "confidence_note 10-300 characters."
-        )
-</file>
-
 <file path="backend/app/services/orchestrators/__init__.py">
 
+</file>
+
+<file path="backend/tests/test_llm_service.py">
+import json
+import socket
+import urllib.error
+
+import pytest
+
+from app.services.llm_service import ControlledLLMService
+
+
+EVIDENCE = {
+    "status": "READY",
+    "score": "86%",
+    "required_coverage": "100%",
+    "relationship_conflicts": 0,
+    "route_name": "READY_CONTINUE",
+    "mapping_counts": {
+        "direct": 1,
+        "transform": 1,
+        "default": 0,
+        "review": 0,
+        "unmapped": 0,
+    },
+    "validation_issue_codes": [],
+}
+
+
+class _MockResponse:
+    def __init__(self, body):
+        self.body = json.dumps(body).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def _configure_service(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("LLM_API_KEY", "unit-test-key")
+    monkeypatch.setenv(
+        "LLM_API_BASE",
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    )
+    return ControlledLLMService()
+
+
+def _provider_response(content):
+    return {
+        "choices": [
+            {
+                "message": {
+                    "content": json.dumps(content),
+                }
+            }
+        ]
+    }
+
+
+def test_controlled_llm_accepts_valid_structured_provider_response(monkeypatch):
+    service = _configure_service(monkeypatch)
+    monkeypatch.setattr(
+        "app.services.llm_service.urllib.request.urlopen",
+        lambda request, timeout: _MockResponse(
+            _provider_response(
+                {
+                    "summary": "The deterministic migration is ready for review.",
+                    "reasons": ["All required fields are covered."],
+                    "confidence_note": "Confidence remains deterministic at 86%.",
+                }
+            )
+        ),
+    )
+
+    explanation, trace = service.enhance(EVIDENCE)
+
+    assert explanation.summary == "The deterministic migration is ready for review."
+    assert explanation.reasons == ["All required fields are covered."]
+    assert trace.llm_used is True
+    assert trace.status == "success"
+    assert trace.validation_status == "passed"
+    assert trace.fallback_used is False
+
+
+@pytest.mark.parametrize(
+    ("failure", "expected_status"),
+    [
+        (socket.timeout("provider timeout"), "timeout"),
+        (
+            urllib.error.HTTPError(
+                "https://example.test", 403, "forbidden", None, None
+            ),
+            "provider_error",
+        ),
+    ],
+)
+def test_controlled_llm_provider_failure_uses_deterministic_fallback(
+    monkeypatch, failure, expected_status
+):
+    service = _configure_service(monkeypatch)
+
+    def fail_request(request, timeout):
+        raise failure
+
+    monkeypatch.setattr(
+        "app.services.llm_service.urllib.request.urlopen", fail_request
+    )
+
+    explanation, trace = service.enhance(EVIDENCE)
+
+    assert "READY" in explanation.summary
+    assert "READY_CONTINUE" in explanation.reasons[1]
+    assert trace.llm_used is False
+    assert trace.status == expected_status
+    assert trace.fallback_used is True
+
+
+def test_controlled_llm_rejects_malformed_json_content(monkeypatch):
+    service = _configure_service(monkeypatch)
+    monkeypatch.setattr(
+        "app.services.llm_service.urllib.request.urlopen",
+        lambda request, timeout: _MockResponse(
+            {"choices": [{"message": {"content": "{not-json"}}]}
+        ),
+    )
+
+    explanation, trace = service.enhance(EVIDENCE)
+
+    assert "READY" in explanation.summary
+    assert trace.status == "invalid_output"
+    assert trace.validation_status == "failed"
+    assert trace.fallback_used is True
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        None,
+        {"choices": None},
+        {"choices": []},
+        {"choices": [None]},
+        {"choices": [{"message": None}]},
+        {"choices": [{"message": []}]},
+        {"choices": [{"message": {"content": None}}]},
+        {"choices": [{"message": {"content": {"unexpected": "object"}}}]},
+    ],
+)
+def test_controlled_llm_unexpected_provider_structure_falls_back(monkeypatch, body):
+    service = _configure_service(monkeypatch)
+
+    def make_response(request, timeout):
+        response_body = json.loads("null") if body is None else body
+        return _MockResponse(response_body)
+
+    monkeypatch.setattr(
+        "app.services.llm_service.urllib.request.urlopen", make_response
+    )
+
+    explanation, trace = service.enhance(EVIDENCE)
+
+    assert "READY" in explanation.summary
+    assert trace.status == "invalid_output"
+    assert trace.fallback_used is True
+
+
+def test_controlled_llm_missing_api_key_uses_fallback_without_request(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+
+    def unexpected_request(request, timeout):
+        pytest.fail("Provider should not be called without an API key")
+
+    monkeypatch.setattr(
+        "app.services.llm_service.urllib.request.urlopen", unexpected_request
+    )
+    service = ControlledLLMService()
+
+    explanation, trace = service.enhance(EVIDENCE)
+
+    assert "READY" in explanation.summary
+    assert trace.status == "not_configured"
+    assert trace.llm_used is False
+    assert trace.fallback_used is True
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        {
+            "summary": "S" * 701,
+            "reasons": ["A valid evidence-backed reason."],
+            "confidence_note": "A valid deterministic confidence note.",
+        },
+        {
+            "summary": "A valid structured summary for the deterministic result.",
+            "reasons": ["R" * 501],
+            "confidence_note": "A valid deterministic confidence note.",
+        },
+        {
+            "summary": "A valid structured summary for the deterministic result.",
+            "reasons": ["A valid evidence-backed reason."],
+            "confidence_note": "C" * 301,
+        },
+    ],
+)
+def test_controlled_llm_rejects_output_over_documented_length_limits(
+    monkeypatch, content
+):
+    service = _configure_service(monkeypatch)
+    monkeypatch.setattr(
+        "app.services.llm_service.urllib.request.urlopen",
+        lambda request, timeout: _MockResponse(_provider_response(content)),
+    )
+
+    explanation, trace = service.enhance(EVIDENCE)
+
+    assert len(explanation.summary) <= 700
+    assert all(0 < len(reason) <= 500 for reason in explanation.reasons)
+    assert len(explanation.confidence_note) <= 300
+    assert trace.status == "invalid_output"
+    assert trace.validation_status == "failed"
+    assert trace.fallback_used is True
 </file>
 
 <file path="frontend/.dockerignore">
@@ -3294,6 +3082,34 @@ export default defineConfig({ plugins: [react()] });
 }
 </file>
 
+<file path=".gitignore">
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Historical generated snapshot; the repository-root Repomix is authoritative.
+md_files/repomix-output.xml
+
+# Node dependencies and build output
+node_modules/
+dist/
+npm-debug.log*
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+</file>
+
 <file path="backend/app/services/agents/decision_agent.py">
 from app.models.schemas import MappingRecommendation, ValidationResults
 
@@ -3643,6 +3459,190 @@ def validate_mappings(
         relationship_conflicts=relationship_conflicts,
         issues=issues,
     )
+</file>
+
+<file path="backend/app/services/llm_service.py">
+import json
+import os
+import socket
+import urllib.error
+import urllib.request
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, Field, ValidationError
+
+
+class LLMExplanation(BaseModel):
+    summary: str = Field(min_length=20, max_length=700)
+    reasons: list[Annotated[str, Field(min_length=1, max_length=500)]] = Field(
+        min_length=1, max_length=5
+    )
+    confidence_note: str = Field(min_length=10, max_length=300)
+
+    @property
+    def bounded_text(self) -> str:
+        return " ".join(
+            [self.summary, *[f"Reason: {reason}" for reason in self.reasons], self.confidence_note]
+        )
+
+
+class LLMTrace(BaseModel):
+    llm_used: bool
+    provider: str
+    model: str
+    status: Literal[
+        "success",
+        "not_configured",
+        "timeout",
+        "provider_error",
+        "invalid_output",
+    ]
+    fallback_used: bool
+    validation_status: Literal["passed", "failed", "not_attempted"]
+
+
+class ControlledLLMService:
+    def __init__(self) -> None:
+        self.provider = os.getenv("LLM_PROVIDER", "openai").strip() or "openai"
+        self.model = os.getenv("LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        self.api_key = os.getenv("LLM_API_KEY", "").strip()
+        self.api_base = os.getenv(
+            "LLM_API_BASE", "https://api.openai.com/v1/chat/completions"
+        ).strip()
+        try:
+            self.timeout = max(1, float(os.getenv("LLM_TIMEOUT", "10")))
+        except ValueError:
+            self.timeout = 10.0
+
+    def fallback(
+        self,
+        evidence: dict,
+        status: str,
+        provider_status: str,
+        validation_status: Literal["passed", "failed", "not_attempted"],
+    ) -> tuple[LLMExplanation, LLMTrace]:
+        mapping_counts = evidence["mapping_counts"]
+        summary = (
+            f"Deterministic mapping status is {status}. "
+            f"{mapping_counts['direct']} direct, {mapping_counts['transform']} transform, "
+            f"{mapping_counts['default']} default, {mapping_counts['review']} review, "
+            f"and {mapping_counts['unmapped']} optional unmapped mappings were identified."
+        )
+        reasons = [
+            f"Required-field coverage is {evidence['required_coverage']}.",
+            f"The deterministic route is {evidence['route_name']}.",
+        ]
+        if evidence["relationship_conflicts"]:
+            reasons.append(
+                f"{evidence['relationship_conflicts']} destination relationship conflict(s) remain."
+            )
+        explanation = LLMExplanation(
+            summary=summary,
+            reasons=reasons[:5],
+            confidence_note=(
+                f"The deterministic mapping confidence is {evidence['score']}. "
+                "This note does not change the migration decision."
+            ),
+        )
+        trace = LLMTrace(
+            llm_used=False,
+            provider=self.provider,
+            model=self.model,
+            status=provider_status,
+            fallback_used=True,
+            validation_status=validation_status,
+        )
+        return explanation, trace
+
+    def enhance(self, evidence: dict) -> tuple[LLMExplanation, LLMTrace]:
+        if not self.api_key:
+            return self.fallback(
+                evidence,
+                evidence["status"],
+                "not_configured",
+                "not_attempted",
+            )
+
+        prompt = self._build_prompt(evidence)
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": "Return only valid JSON. Never change the decision or invent facts."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+        }
+        request = urllib.request.Request(
+            self.api_base,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                body = json.loads(response.read().decode("utf-8"))
+        except (TimeoutError, socket.timeout, urllib.error.URLError) as error:
+            reason = "provider_error"
+            if isinstance(error, (TimeoutError, socket.timeout)):
+                reason = "timeout"
+            elif isinstance(getattr(error, "reason", None), (TimeoutError, socket.timeout)):
+                reason = "timeout"
+            return self.fallback(evidence, evidence["status"], reason, "not_attempted")
+        except (urllib.error.HTTPError, json.JSONDecodeError, UnicodeDecodeError):
+            return self.fallback(
+                evidence, evidence["status"], "provider_error", "not_attempted"
+            )
+
+        try:
+            content = body["choices"][0]["message"]["content"]
+            if not isinstance(content, str) or not content.strip():
+                raise ValueError("empty LLM content")
+            if content.strip().startswith("```"):
+                content = content.strip().strip("`")
+                if content.lower().startswith("json"):
+                    content = content[4:].strip()
+            output = LLMExplanation.model_validate(json.loads(content))
+            if any(reason.strip() == "" for reason in output.reasons):
+                raise ValueError("empty reason")
+            return output, LLMTrace(
+                llm_used=True,
+                provider=self.provider,
+                model=self.model,
+                status="success",
+                fallback_used=False,
+                validation_status="passed",
+            )
+        except (
+            AttributeError,
+            IndexError,
+            KeyError,
+            TypeError,
+            json.JSONDecodeError,
+            ValidationError,
+            ValueError,
+        ):
+            return self.fallback(
+                evidence, evidence["status"], "invalid_output", "failed"
+            )
+
+    @staticmethod
+    def _build_prompt(evidence: dict) -> str:
+        evidence_json = json.dumps(evidence, ensure_ascii=True, sort_keys=True)
+        return (
+            "ROLE: Summarize only the supplied deterministic CRM migration evidence. "
+            "Do not change the status, route, mappings, counts, or validation findings. "
+            "Do not invent facts, source values, or migration outcomes.\n\n"
+            f"INPUT:\n{evidence_json}\n\n"
+            "OUTPUT: Return exactly this JSON object:\n"
+            '{"summary":"concise evidence summary","reasons":["evidence-backed reason"],'
+            '"confidence_note":"bounded note about deterministic confidence"}\n'
+            "Limits: summary 20-700 characters; 1-5 reasons; each reason 1-500 characters; "
+            "confidence_note 10-300 characters."
+        )
 </file>
 
 <file path="backend/Dockerfile">
@@ -6451,10 +6451,10 @@ The application is deployed with a Vercel frontend and Render backend. The backe
 
 ### Successful live LLM workflow
 
-Verified on 2026-12-14 against the deployed Render API using the aliases-and-transformations workflow:
+Verified on 2026-12-14 against the deployed Render API after the Phase 2.3 hardening deployment, using the aliases-and-transformations workflow:
 
-- Workflow: `51a06fd0-72d3-44c1-942d-6c0adcad33ee`
-- Audit reference: `AUD-E48D0CD2F87E`
+- Workflow: `8e89bbd1-d321-4dd3-9fd1-eceefae805c2`
+- Audit reference: `AUD-17294C5698BE`
 - Provider/model: `gemini` / `gemini-3.5-flash-lite`
 - Trace: `llm_used=true`, `status=success`, `validation_status=passed`, `fallback_used=false`
 - Deterministic result remained `READY`; conditional route remained `READY_CONTINUE`.

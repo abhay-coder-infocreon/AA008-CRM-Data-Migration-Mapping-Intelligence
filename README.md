@@ -156,10 +156,10 @@ The application is deployed with a Vercel frontend and Render backend. The backe
 
 ### Successful live LLM workflow
 
-Verified on 2026-12-14 against the deployed Render API using the aliases-and-transformations workflow:
+Verified on 2026-12-14 against the deployed Render API after the Phase 2.3 hardening deployment, using the aliases-and-transformations workflow:
 
-- Workflow: `51a06fd0-72d3-44c1-942d-6c0adcad33ee`
-- Audit reference: `AUD-E48D0CD2F87E`
+- Workflow: `8e89bbd1-d321-4dd3-9fd1-eceefae805c2`
+- Audit reference: `AUD-17294C5698BE`
 - Provider/model: `gemini` / `gemini-3.5-flash-lite`
 - Trace: `llm_used=true`, `status=success`, `validation_status=passed`, `fallback_used=false`
 - Deterministic result remained `READY`; conditional route remained `READY_CONTINUE`.
