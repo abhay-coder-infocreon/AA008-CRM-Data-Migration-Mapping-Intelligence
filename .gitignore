@@ -7,6 +7,9 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Historical generated snapshot; the repository-root Repomix is authoritative.
+md_files/repomix-output.xml
+
 # Node dependencies and build output
 node_modules/
 dist/

@@ -134,9 +134,9 @@ The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by de
 
 Audit records are held in memory by the existing application and are lost when the backend container is recreated. No database or production persistence is added for this MVP.
 
-## Phase 1.4 Cloud Deployment
+## Phase 2.3 Cloud Deployment
 
-The application is publicly deployed with a Vercel frontend and a Render backend. The public frontend, backend health check, cross-origin configuration, and a complete browser workflow have been validated.
+The application is deployed with a Vercel frontend and Render backend. The backend preserves deterministic migration decisions and uses Gemini only to summarize the resulting structured evidence.
 
 - Frontend: <https://aa-008-crm-data-migration-mapping-i.vercel.app/>
 - Backend: <https://aa008-crm-data-migration-mapping.onrender.com/>
@@ -144,27 +144,29 @@ The application is publicly deployed with a Vercel frontend and a Render backend
 
 ### Deployment configuration
 
-- Vercel project root: `frontend`
-- Vercel build command: `npm run build`
-- Vercel output directory: `dist`
-- Vercel build-time environment variable:
-  - `VITE_API_BASE_URL=https://aa008-crm-data-migration-mapping.onrender.com`
-- Render backend uses `backend/Dockerfile`; the container listens on port `8000` and exposes `GET /health`.
-- Render runtime environment variable:
-  - `CRM_ALLOWED_ORIGINS=https://aa-008-crm-data-migration-mapping-i.vercel.app`
+- Vercel project root: `frontend`; build command: `npm run build`; output: `dist`.
+- Vercel build-time variable: `VITE_API_BASE_URL=https://aa008-crm-data-migration-mapping.onrender.com`.
+- Render backend is connected to this repository's `main` branch, builds `backend/Dockerfile`, and serves port `8000`.
+- Render CORS variable: `CRM_ALLOWED_ORIGINS=https://aa-008-crm-data-migration-mapping-i.vercel.app`.
+- Render backend LLM variables: `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, and `LLM_API_BASE=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`.
+- `LLM_API_KEY` is configured only as a secret in the Render backend environment. Never place it in source control, frontend variables, or logs.
+- `LLM_TIMEOUT` controls the provider request timeout; the service defaults to 10 seconds when it is not set.
 
-`VITE_API_BASE_URL` is embedded in the frontend bundle at build time. `CRM_ALLOWED_ORIGINS` must contain the exact deployed frontend origin, without a trailing slash. `BACKEND_PORT` and `FRONTEND_PORT` are local Docker Compose host-port overrides and are not required by these cloud services. No application secrets are required.
+`VITE_API_BASE_URL` is embedded in the frontend bundle at build time. `CRM_ALLOWED_ORIGINS` must exactly match the deployed frontend origin, without a trailing slash. Cloud audit records are held in memory and may be lost when the backend restarts.
 
-### Cloud workflow validation
+### Successful live LLM workflow
 
-Validated on 2026-12-10 using `ui_test_samples/02_aliases_and_transforms.json` through the public Vercel application:
+Verified on 2026-12-14 against the deployed Render API using the aliases-and-transformations workflow:
 
-- The workflow returned `READY` with 84% average mapping confidence and 100% required-field coverage.
-- Four mappings were shown: one direct map, two transformations, and one configured default. Transformation previews included integer casting, whitespace trimming, and datetime parsing.
-- Validation reported zero issues.
-- All five agents, the run-scoped workflow context, the recommendation, and explanation were visible.
-- Audit reference `AUD-4E4F692DFD2E` was returned and displayed in the audit history.
-- The Vercel origin's CORS preflight to the Render API returned HTTP 200 with the expected `Access-Control-Allow-Origin` value.
+- Workflow: `51a06fd0-72d3-44c1-942d-6c0adcad33ee`
+- Audit reference: `AUD-E48D0CD2F87E`
+- Provider/model: `gemini` / `gemini-3.5-flash-lite`
+- Trace: `llm_used=true`, `status=success`, `validation_status=passed`, `fallback_used=false`
+- Deterministic result remained `READY`; conditional route remained `READY_CONTINUE`.
+- Deterministic evidence: 86% mapping confidence, 100% required-field coverage, 0 validation issues; 1 direct and 1 transformation mapping.
+- The live audit record included the same LLM trace, graph path, recommendation, route, and explanation.
+
+This is a successful live request reference, not a guarantee of Gemini availability. If the provider is unavailable, the deterministic fallback remains in effect.
 
 ### Audit persistence limitation
 
@@ -172,7 +174,7 @@ Audit records remain in the backend process's in-memory store (latest 100 record
 
 ### Backend deployment identity
 
-The authenticated Render Dashboard confirms that the submitted backend URL belongs to a service connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. The last successfully deployed application commit shown by Render is `55a581c495156caa98c962dbfbb8fd0d24a4a35b`. The later GitHub commit `a2db3399e3236d059e11af6963cc1baa6e41006a` contains only the README and regenerated Repomix; Render has not deployed that documentation-only commit. The submitted backend URL is correct.
+The Render backend is connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. Frontend and backend are independently built by Vercel and Render respectively.
 
 ## Validation
 
@@ -180,6 +182,8 @@ The authenticated Render Dashboard confirms that the submitted backend URL belon
 cd backend
 python -m pytest
 ```
+
+Latest Phase 2.3 regression run: **33 passed**, including provider-response tests against the actual `ControlledLLMService` with mocked HTTP responses, end-to-end fallback/audit preservation, and existing deterministic workflow cases.
 
 ```powershell
 cd frontend

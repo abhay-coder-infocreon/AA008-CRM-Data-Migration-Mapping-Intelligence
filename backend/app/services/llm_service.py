@@ -3,14 +3,16 @@ import os
 import socket
 import urllib.error
 import urllib.request
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
 
 class LLMExplanation(BaseModel):
     summary: str = Field(min_length=20, max_length=700)
-    reasons: list[str] = Field(min_length=1, max_length=5)
+    reasons: list[Annotated[str, Field(min_length=1, max_length=500)]] = Field(
+        min_length=1, max_length=5
+    )
     confidence_note: str = Field(min_length=10, max_length=300)
 
     @property
@@ -150,7 +152,15 @@ class ControlledLLMService:
                 fallback_used=False,
                 validation_status="passed",
             )
-        except (KeyError, IndexError, json.JSONDecodeError, ValidationError, ValueError):
+        except (
+            AttributeError,
+            IndexError,
+            KeyError,
+            TypeError,
+            json.JSONDecodeError,
+            ValidationError,
+            ValueError,
+        ):
             return self.fallback(
                 evidence, evidence["status"], "invalid_output", "failed"
             )

@@ -1,4 +1,5 @@
 import json
+import urllib.error
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -11,6 +12,7 @@ from app.services.orchestrators.migration_orchestrator import (
 )
 from app.services.orchestrators import migration_orchestrator
 from app.services.llm_service import LLMExplanation, LLMTrace
+from app.services import llm_service
 
 client = TestClient(app)
 
@@ -493,3 +495,47 @@ def test_phase23_required_conversion_edge_stays_blocked(monkeypatch):
     assert result["status"] == "BLOCKED"
     assert result["route"]["route_name"] == "REQUIRED_FIELD_RESOLUTION"
     assert result["llm_trace"]["llm_used"] is True
+
+
+def test_actual_llm_http_failure_preserves_decision_route_and_audit(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    monkeypatch.setenv("LLM_API_KEY", "unit-test-key")
+
+    def provider_error(request, timeout):
+        raise urllib.error.HTTPError(
+            "https://example.test", 429, "rate limited", None, None
+        )
+
+    monkeypatch.setattr(
+        llm_service.urllib.request,
+        "urlopen",
+        provider_error,
+    )
+    scenario = next(
+        item for item in client.get("/api/scenarios").json() if item["id"] == "simple-schema"
+    )
+
+    response = client.post("/api/migrations/analyze", json=scenario["request"])
+    result = response.json()
+
+    assert response.status_code == 200
+    assert result["status"] == "READY"
+    assert result["summary"] == (
+        "Mappings passed deterministic checks; review transformation steps before use."
+    )
+    assert result["route"]["route_name"] == "READY_CONTINUE"
+    assert result["llm_trace"]["llm_used"] is False
+    assert result["llm_trace"]["fallback_used"] is True
+    assert result["llm_trace"]["status"] == "provider_error"
+    assert "deterministic fallback" in result["explanation"]
+
+    audit = next(
+        item for item in client.get("/api/audit").json()
+        if item["workflow_id"] == result["workflow_id"]
+    )
+    assert audit["audit_reference"] == result["audit_reference"]
+    assert audit["final_status"] == "READY"
+    assert audit["final_recommendation"]["status"] == "READY"
+    assert audit["route"]["route_name"] == "READY_CONTINUE"
+    assert audit["llm_trace"]["fallback_used"] is True
