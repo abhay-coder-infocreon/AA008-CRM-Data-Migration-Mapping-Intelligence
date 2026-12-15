@@ -1,6 +1,18 @@
 # CRM Data Migration Mapping Intelligence
 
-A deterministic, explainable MVP for recommending mappings between source and destination CRM schemas. The implementation follows the ABIP reference project's layered FastAPI + React structure while keeping the Product Bible as the domain source of truth.
+A deterministic, explainable CRM mapping workspace for migration analysts. The productized Phase 3 application keeps Agentic AI and LangGraph orchestration in the backend while presenting a clear business workflow: provide schema context, review a recommendation, act on the result, and inspect evidence.
+
+## Phase 3 product experience
+
+- Dashboard with recent mapping cases and readiness counts.
+- Guided **New mapping case** flow with seeded scenarios, JSON upload, and editable request content.
+- Business-facing recommendation with status, confidence, required-field coverage, next action, and review/acceptance controls.
+- Field-level mapping evidence, transformations, sample previews, validation findings, and explicit next steps.
+- Browser-local recent cases and review decisions.
+- Dedicated **Advanced & Audit** view for agent contributions, deterministic rules, graph routing, controlled LLM trace, and audit records.
+- Responsive layouts for normal desktop and narrower screens.
+
+The application is advisory. It does not write CRM records, execute a migration, or authorize a production migration. Recommendation acceptance records a user decision only.
 
 ## What is included
 
@@ -9,9 +21,15 @@ A deterministic, explainable MVP for recommending mappings between source and de
 - Explicit input, profile, mapping, validation, result, and audit models.
 - Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
 - Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
-- Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory audit trail.
+- Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory backend audit trail.
 - Six upload-ready JSON examples for direct mappings, aliases and transformations, relationship review, and optional/required conversion failures.
 - JSON schema upload/editor. Analysis is advisory only and does not write production data.
+
+## Persistence boundaries
+
+- **Recent cases and review decisions:** stored only in the current browser's `localStorage`. They are not shared across browsers or devices and can be removed by clearing browser site data.
+- **Backend audit records:** held in the backend process's in-memory store, limited to the latest 100 runs. They are not durable and may disappear when the backend restarts or is replaced.
+- **No production migration persistence:** the application does not persist CRM records or execute migration writes.
 
 ## LangGraph workflow mapping
 
@@ -134,13 +152,15 @@ The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by de
 
 Audit records are held in memory by the existing application and are lost when the backend container is recreated. No database or production persistence is added for this MVP.
 
-## Phase 2.3 Cloud Deployment
+## Phase 3 deployment
 
 The application is deployed with a Vercel frontend and Render backend. The backend preserves deterministic migration decisions and uses Gemini only to summarize the resulting structured evidence.
 
 - Frontend: <https://aa-008-crm-data-migration-mapping-i.vercel.app/>
 - Backend: <https://aa008-crm-data-migration-mapping.onrender.com/>
 - Backend health: <https://aa008-crm-data-migration-mapping.onrender.com/health>
+
+The latest frontend deployment was confirmed live on 2026-12-15 with the Phase 3 title and product bundle. The Render backend returned HTTP 503 during final validation after repeated wake attempts, so a fresh live Gemini execution could not be confirmed at that time. The previously verified live Gemini execution remains documented below, and deterministic fallback behavior is covered by the full regression suite.
 
 ### Deployment configuration
 
@@ -154,7 +174,7 @@ The application is deployed with a Vercel frontend and Render backend. The backe
 
 `VITE_API_BASE_URL` is embedded in the frontend bundle at build time. `CRM_ALLOWED_ORIGINS` must exactly match the deployed frontend origin, without a trailing slash. Cloud audit records are held in memory and may be lost when the backend restarts.
 
-### Successful live LLM workflow
+### Previously verified live LLM workflow
 
 Verified on 2026-12-14 against the deployed Render API after the Phase 2.3 hardening deployment, using the aliases-and-transformations workflow:
 
@@ -166,7 +186,7 @@ Verified on 2026-12-14 against the deployed Render API after the Phase 2.3 harde
 - Deterministic evidence: 86% mapping confidence, 100% required-field coverage, 0 validation issues; 1 direct and 1 transformation mapping.
 - The live audit record included the same LLM trace, graph path, recommendation, route, and explanation.
 
-This is a successful live request reference, not a guarantee of Gemini availability. If the provider is unavailable, the deterministic fallback remains in effect.
+This is a successful live request reference, not a guarantee of Gemini availability. If the provider is unavailable, the deterministic fallback remains in effect. The final 2026-12-15 deployment check could not repeat it because the backend returned HTTP 503.
 
 ### Audit persistence limitation
 
@@ -176,19 +196,43 @@ Audit records remain in the backend process's in-memory store (latest 100 record
 
 The Render backend is connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. Frontend and backend are independently built by Vercel and Render respectively.
 
-## Validation
+## Final validation
 
 ```powershell
 cd backend
 python -m pytest
 ```
 
-Latest Phase 2.3 regression run: **33 passed**, including provider-response tests against the actual `ControlledLLMService` with mocked HTTP responses, end-to-end fallback/audit preservation, and existing deterministic workflow cases.
+Latest full backend regression run: **33 passed**, including all existing deterministic workflow tests and the controlled LLM service tests for successful structured responses, provider timeout/error, malformed output, invalid provider structure, missing configuration, and output limits.
 
 ```powershell
 cd frontend
 npm run build
 ```
+
+The production frontend build succeeded after the Phase 3 productization.
+
+### Deterministic outcome demonstrations
+
+All demonstrations used synthetic data and runtime JSON requests:
+
+| Input | Result | Route | Required coverage | Review items |
+|---|---|---|---|---|
+| `ui_test_samples/01_direct_mapping.json` | `READY` | `READY_CONTINUE` | 100% | 0 |
+| `ui_test_samples/04_review_required_relationship.json` | `REVIEW_REQUIRED` | `HUMAN_REVIEW` | 100% | 1 |
+| `ui_test_samples/06_required_conversion_failure_blocked.json` | `BLOCKED` | `REQUIRED_FIELD_RESOLUTION` | 0% | 1 |
+
+The previously unseen **Northstar CRM → Unified CRM** pair from `01_direct_mapping.json` was submitted through the runtime JSON endpoint and produced `READY`, `READY_CONTINUE`, six mappings, and an audit reference. It was not one of the seeded scenario API cases.
+
+The responsive UI was checked at 1366px desktop width and 390px narrow width with no horizontal overflow.
+
+### Controlled LLM validation
+
+- Structured Gemini-compatible response: **passed** in the controlled service test suite.
+- Timeout and provider errors: **deterministic fallback passed**.
+- Malformed or invalid provider output: **deterministic fallback passed**.
+- Missing API key: **deterministic fallback passed without provider access**.
+- Deterministic status, route, mappings, validation, and audit remain authoritative and unchanged by presentation enhancement.
 
 ## Phase 2.3 Controlled LLM
 
@@ -202,4 +246,4 @@ The one approved LLM role is presentation: after the deterministic decision and 
 
 Configure locally by copying `.env.example` to `.env` and setting `LLM_API_KEY`. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_BASE`, and `LLM_TIMEOUT` are optional overrides. If no key is configured, the workflow remains fully functional in deterministic fallback mode.
 
-Deterministic rules remain authoritative. This MVP does not perform production writes or claim autonomous/production-ready migration.
+Deterministic rules remain authoritative. This MVP does not perform production writes or claim autonomous/production-ready migration. Synthetic demonstration data only; accepting a recommendation does not authorize or execute an actual migration.
