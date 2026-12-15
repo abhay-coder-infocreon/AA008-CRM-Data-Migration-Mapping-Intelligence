@@ -1,4 +1,6 @@
-export const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+export const API_BASE =
+  import.meta.env.VITE_API_BASE_URL ||
+  `${window.location.protocol}//${window.location.hostname}:8000`;
 
 type MigrationTable = { name: string; columns: unknown[] };
 
@@ -160,6 +162,13 @@ export type MigrationResult = {
   llm_explanation: ControlledLLMExplanation;
 };
 
+export type DemoScenario = {
+  id: string;
+  name: string;
+  description: string;
+  request: MigrationRequest;
+};
+
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, init);
   if (!response.ok) {
@@ -183,3 +192,5 @@ export const analyzeMigration = (request: MigrationRequest) =>
   });
 
 export const getAudit = () => requestJson<AuditEntry[]>('/api/audit');
+
+export const getScenarios = () => requestJson<DemoScenario[]>('/api/scenarios');
