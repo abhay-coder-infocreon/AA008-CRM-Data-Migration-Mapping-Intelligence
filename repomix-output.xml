@@ -80,7 +80,6 @@ frontend/vite.config.ts
 md_files/01_LangGraph_Evolution_Guide.md
 md_files/01_Productization_and_Business_UX_Guide.md
 md_files/02_Controlled_LLM_and_Evaluation_Guide.md
-md_files/02_Demo_Portfolio_and_Final_Validation_Guide.md
 md_files/02_Deterministic_AgenticAI_Architecture_Guide.md
 md_files/03_AI_Assisted_Build_and_Repomix_Guide.md
 md_files/04_Workflow_Shared_Context_Explainability_Guide.md
@@ -299,7 +298,7 @@ route selected
 final result
 ```
 
-Simple application logging or a workflow trace is sufficient for the internship.
+Simple application logging or a workflow trace is sufficient for this project.
 
 Do not introduce a separate observability platform unless genuinely useful.
 
@@ -360,7 +359,7 @@ This phase improves how the **business user experiences the application**.
 Move from:
 
 ```text
-Technical Demo
+technical workflow
 → Internal Agent Details
 → Raw Recommendation
 ```
@@ -506,7 +505,7 @@ Examples:
 - configuration
 - audit lookup
 
-SQLite or the existing simple database is sufficient for the internship.
+SQLite or the existing simple database is sufficient for this project.
 
 Do not introduce heavy infrastructure just for Phase 3.
 
@@ -786,7 +785,7 @@ At minimum:
 - secret management
 - traceability
 
-Do not claim that these make an internship MVP production-ready.
+Do not claim that these make an application production-ready.
 
 ---
 
@@ -821,198 +820,6 @@ Add them only if the Product Bible and current post explicitly require them.
 - [ ] final Repomix generated
 </file>
 
-<file path="md_files/02_Demo_Portfolio_and_Final_Validation_Guide.md">
-# RealRails Batch 2 — Demo, Portfolio & Final Validation Guide
-## Purpose
-
-Use this guide for Phase 3.2.
-
-The objective is to make the implemented project easy to review and demonstrate.
-
-Do not create a large academic report.
-
----
-
-# 1. Final Story
-
-A strong final project should communicate:
-
-```text
-Business Problem
-      ↓
-Why This Product Exists
-      ↓
-How the Agentic AI Works
-      ↓
-What the Product Recommends
-      ↓
-Why the Recommendation Is Explainable
-      ↓
-How the Architecture Evolved
-```
-
----
-
-# 2. README Quality
-
-The README should answer:
-
-- what problem is solved?
-- who is the user?
-- what does the application do?
-- what agents exist?
-- what is deterministic?
-- how is LangGraph used?
-- what conditional routing exists?
-- where is the LLM used?
-- how is fallback handled?
-- how is the result explained/audited?
-- how can I run it?
-- where is the deployed app?
-- what are the limitations?
-
-Keep it concise.
-
----
-
-# 3. Architecture Summary
-
-Use a simple architecture such as:
-
-```text
-Business User
-    ↓
-Frontend
-    ↓
-FastAPI
-    ↓
-LangGraph
-    ↓
-Domain Agents
-    ↓
-Deterministic Rules
-    ↓
-Conditional Routing
-    ↓
-Decision
-    ↓
-Controlled LLM Enhancement
-    ↓
-Explanation / Audit
-```
-
-Adapt this to the actual implementation.
-
-Do not show components that do not exist.
-
----
-
-# 4. Demo Scenarios
-
-Prepare 2–3 scenarios:
-
-### Scenario A — Normal
-Shows the standard workflow.
-
-### Scenario B — Conditional / Exception
-Shows a meaningful alternate graph route.
-
-### Scenario C — LLM / Fallback
-Shows the controlled LLM role or fallback behavior.
-
-Each should be reproducible.
-
----
-
-# 5. 2–3 Minute Demo Flow
-
-Recommended order:
-
-```text
-1. Business problem — 15 sec
-2. Product screen — 20 sec
-3. Submit input — 20 sec
-4. Show recommendation — 20 sec
-5. Show reasons/evidence — 20 sec
-6. Show alternate route — 25 sec
-7. Show LLM contribution — 20 sec
-8. Show architecture — 20 sec
-9. Close with business value — 15 sec
-```
-
-Exact timing is not mandatory.
-
-Keep the demo focused.
-
----
-
-# 6. Portfolio Evidence
-
-Useful portfolio evidence:
-
-- repository
-- deployed URL
-- screenshots
-- README
-- architecture diagram
-- Product Bible summary
-- sample scenarios
-- technology stack
-- short project description
-
-Optional:
-
-- demo video
-
----
-
-# 7. Short Portfolio Description Pattern
-
-```text
-Built a domain-specific Agentic AI application for <business problem>.
-The solution uses specialized agents, deterministic decision logic,
-LangGraph orchestration with conditional routing, and a controlled LLM
-enhancement for <specific role>. The application includes explainable
-recommendations, audit evidence, Dockerized deployment, and a business-facing UI.
-```
-
-Adapt this to the actual case.
-
----
-
-# 8. Final Validation
-
-Before submission:
-
-- [ ] README matches actual code
-- [ ] Product Bible requirements are still respected
-- [ ] demo scenarios run successfully
-- [ ] normal route works
-- [ ] conditional route works
-- [ ] controlled LLM use/fallback works
-- [ ] explanation/evidence works
-- [ ] audit works
-- [ ] cloud URL works if supplied
-- [ ] no secrets committed
-- [ ] screenshots are current
-- [ ] limitations are honest
-- [ ] latest Repomix generated
-
----
-
-# 9. Avoid Overclaiming
-
-Do not claim:
-
-- production-ready enterprise system
-- fully autonomous decision authority
-- real integrations that are mocked/seeded
-- certifications/compliance not demonstrated
-- guaranteed AI accuracy
-- advanced security controls that were not implemented
-
-Describe the project accurately as an internship MVP / demo-ready application.
-</file>
 
 <file path="md_files/02_Deterministic_AgenticAI_Architecture_Guide.md">
 # RealRails Batch 2 — Deterministic Agentic AI Architecture Guide
@@ -1377,7 +1184,7 @@ Do not allow AI to:
 - claim tests passed when they were not run
 - treat generated code as validated evidence
 
-The student must run the application and capture evidence.
+The developer must run the application and capture evidence.
 
 ---
 
@@ -1652,7 +1459,7 @@ If the deterministic result changes after containerization, fix the container co
 
 ## Preferred Path
 
-Use **Azure Container Apps** when the student's Azure subscription is available and working.
+Use **Azure Container Apps** when the developer's Azure subscription is available and working.
 
 A simple architecture may be:
 
@@ -1679,9 +1486,9 @@ Frontend → Vercel or equivalent
 Backend  → Render or equivalent
 ```
 
-The internship goal is cloud deployment and validation, not a specific billing product.
+The deployment goal is cloud deployment and validation, not a specific billing product.
 
-Do not remain blocked for days because a student subscription cannot be activated.
+Do not remain blocked for days because a cloud subscription cannot be activated.
 
 ---
 
@@ -1807,7 +1614,7 @@ Per-field mapping recommendation: DIRECT_MAP / TRANSFORM / DEFAULT / UNMAPPED / 
 - Transformation rule library
 - Known mapping aliases
 
-Use seeded/sample data for the internship MVP unless the current GitHub post explicitly allows an external integration.
+Use seeded/sample data for the application unless the current GitHub post explicitly allows an external integration.
 
 ## 8. Agent Definitions
 
@@ -1941,7 +1748,7 @@ Record at minimum:
 - final recommendation
 - errors or fallback state
 
-An in-memory audit store is acceptable for the internship MVP unless a later phase explicitly requires persistence.
+An in-memory audit store is acceptable for the application unless a later phase explicitly requires persistence.
 
 ## 17. Sample Scenarios
 
@@ -1951,7 +1758,7 @@ An in-memory audit store is acceptable for the internship MVP unless a later pha
 | Naming mismatch | Alias-based mappings required | DIRECT_MAP + evidence |
 | Relationship mismatch | Target relationship cannot be safely derived | REVIEW |
 
-These scenarios should be implemented as seeded/demo data or reproducible test inputs.
+These scenarios should be implemented as seeded data or reproducible test inputs.
 
 ## 18. Expected MVP UI
 
@@ -1993,7 +1800,7 @@ The LLM is an enhancement layer. It must not replace deterministic authority whe
 
 ## 22. Acceptance Criteria
 
-The case is ready for core internship progression when:
+The case is ready for project completion when:
 
 - [ ] The supplied business input can be submitted through the application.
 - [ ] Input is validated and normalized.
@@ -2032,7 +1839,6 @@ Use with:
 
 Files:
 1. `01_Productization_and_Business_UX_Guide.md`
-2. `02_Demo_Portfolio_and_Final_Validation_Guide.md`
 
 Phase 3 is optional and should remain lightweight.
 </file>
@@ -6897,7 +6703,7 @@ Open `http://localhost:5173`. API documentation is available at `http://localhos
 ## API
 
 - `GET /health` — service health
-- `GET /api/scenarios` — seeded demo scenarios and request payloads
+- `GET /api/scenarios` — seeded example scenarios and request payloads
 - `POST /api/migrations/analyze` — validate and analyze a schema migration request
 - `GET /api/audit` — latest 100 in-memory workflow audit records
 

@@ -2,7 +2,7 @@
 
 An advisory CRM schema-mapping workspace for migration analysts, data engineers, and CRM implementation leads. It analyzes source and destination schemas, recommends field mappings and transformations, identifies unsafe or unresolved items, and exposes the evidence behind each result.
 
-This is an internship MVP, not a production migration system. It does not write CRM records, execute migrations, or grant autonomous migration authority.
+The application provides advisory source-to-target schema mapping, validation, and explainable recommendations. It does not write CRM records or execute migrations.
 
 ## Product overview
 
@@ -92,28 +92,28 @@ The LLM receives only status, confidence, required coverage, relationship confli
 - In-memory audit records and browser-local recent-case/review state.
 - Dockerized frontend and backend.
 
-## Reproducible demo scenarios
+## Example scenarios
 
 Use the UI's scenario selector or upload the listed JSON file.
 
 1. **Direct mapping — `ui_test_samples/01_direct_mapping.json`**
    - Result: `READY`
    - Route: `READY_CONTINUE`
-   - Demonstrates six direct mappings, 100% required-field coverage, and preserved relationships.
+   - Shows six direct mappings, 100% required-field coverage, and preserved relationships.
 
 2. **Relationship review — `ui_test_samples/04_review_required_relationship.json`**
    - Result: `REVIEW_REQUIRED`
    - Route: `HUMAN_REVIEW`
-   - Demonstrates alias mappings with an unverified destination relationship.
+   - Shows alias mappings with an unverified destination relationship.
 
 3. **Required conversion failure — `ui_test_samples/06_required_conversion_failure_blocked.json`**
    - Result: `BLOCKED`
    - Route: `REQUIRED_FIELD_RESOLUTION`
-   - Demonstrates why invalid sample data for a required target prevents progression.
+   - Shows why invalid sample data for a required target prevents progression.
 
 For a transformation example, also use `ui_test_samples/02_aliases_and_transforms.json`.
 
-## 2–3 minute demo flow
+## Example workflow walkthrough
 
 1. **Problem — 15s:** Explain that CRM migrations need consistent, explainable mapping decisions across mismatched schemas.
 2. **Input — 20s:** Open a scenario or upload `01_direct_mapping.json`; show source, destination, samples, and aliases.
@@ -184,18 +184,6 @@ Both endpoints returned HTTP 200 during validation on 2026-12-15. Availability m
 
 The frontend uses `VITE_API_BASE_URL`; the backend uses `CRM_ALLOWED_ORIGINS`. LLM settings are server-side environment variables, and `LLM_API_KEY` must remain a secret.
 
-## Screenshots
-
-No screenshot assets are currently committed in this repository. For a portfolio submission, capture:
-
-- Dashboard / overview
-- New mapping case with a selected scenario
-- Recommendation and field evidence
-- Alternate `HUMAN_REVIEW` or `REQUIRED_FIELD_RESOLUTION` route
-- Advanced & Audit trace
-
-Store captures under `docs/screenshots/` and link them here after they are added.
-
 ## Limitations
 
 - The application analyzes synthetic or user-supplied schemas; it has no live CRM connectors.
@@ -203,7 +191,7 @@ Store captures under `docs/screenshots/` and link them here after they are added
 - Audit records are kept in the backend process's memory, limited to the latest 100 runs, and are lost on restart.
 - Recent cases and review decisions are stored only in browser `localStorage`.
 - The LLM can be unavailable or return invalid output; deterministic fallback remains functional.
-- No authentication, authorization, RBAC, durable database, encryption-at-rest, compliance certification, or enterprise security controls are demonstrated.
+- The application currently has no authentication, authorization, RBAC, durable database, encryption-at-rest, compliance certification, or enterprise security controls.
 - Supported transformations are intentionally limited to configured type conversions, defaults, and sample-evidenced whitespace normalization.
 - Mapping quality depends on schema metadata, aliases, samples, and the implemented deterministic rules.
 
@@ -232,36 +220,3 @@ npm run build
 
 Current result: **production build succeeded**.
 
-## Final README checklist
-
-- [x] Business problem and primary users are stated.
-- [x] Implemented workflow and five agents are documented.
-- [x] Deterministic rules and three conditional routes are explicit.
-- [x] LangGraph state and orchestration are described.
-- [x] Controlled LLM role and fallback are bounded.
-- [x] Explanation and audit behavior are documented.
-- [x] Reproducible demo scenarios and run steps are included.
-- [x] Deployment state and live endpoint checks are stated accurately.
-- [x] Limitations and non-goals are explicit.
-- [x] Claims were checked against the application and latest Repomix.
-
-## Demo checklist
-
-- [ ] Open the live or local application.
-- [ ] Run the direct-mapping scenario.
-- [ ] Show field evidence and transformation/validation details.
-- [ ] Run the relationship-review scenario.
-- [ ] Run the required-conversion-blocked scenario.
-- [ ] Show the graph trace and selected conditional route.
-- [ ] Explain the controlled LLM and deterministic fallback.
-- [ ] Keep the closing statement focused on advisory business value.
-
-## Portfolio checklist
-
-- [x] Repository README is concise and evidence-based.
-- [x] Architecture, stack, and demo scenarios are included.
-- [x] Cloud URLs and local run instructions are provided.
-- [x] Limitations and future improvements are honest.
-- [ ] Add current screenshots to `docs/screenshots/`.
-- [ ] Add a short demo video if desired.
-- [ ] Confirm the deployed URLs before sharing the portfolio.
