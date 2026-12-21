@@ -1,0 +1,33 @@
+{
+  "inventory_rows": 49,
+  "candidate_files": 49,
+  "inventory_mismatches": [],
+  "export_mismatches": [],
+  "modes": [
+    "100644"
+  ],
+  "license_files": [],
+  "head_removed": [
+    "AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md",
+    "repomix-output.xml"
+  ],
+  "head_modified": [
+    "README.md"
+  ],
+  "phase23_commits": [
+    "f2fc128 Productize CRM migration workspace",
+    "08cb46f Document Phase 3 portfolio validation",
+    "6a70681 Document final demo and portfolio package"
+  ],
+  "phase23_name_status": [
+    "M\tREADME.md",
+    "M\tbackend/app/main.py",
+    "M\tfrontend/index.html",
+    "M\tfrontend/src/App.tsx",
+    "M\tfrontend/src/api.ts",
+    "M\tfrontend/src/styles.css",
+    "M\trepomix-output.xml"
+  ],
+  "repomix_included": 46,
+  "repomix_sha256": "324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17"
+}

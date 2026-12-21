@@ -1,0 +1,41 @@
+tests/test_llm_service.py::test_controlled_llm_accepts_valid_structured_provider_response
+tests/test_llm_service.py::test_controlled_llm_provider_failure_uses_deterministic_fallback[failure0-timeout]
+tests/test_llm_service.py::test_controlled_llm_provider_failure_uses_deterministic_fallback[failure1-provider_error]
+tests/test_llm_service.py::test_controlled_llm_rejects_malformed_json_content
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[None]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body1]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body2]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body3]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body4]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body5]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body6]
+tests/test_llm_service.py::test_controlled_llm_unexpected_provider_structure_falls_back[body7]
+tests/test_llm_service.py::test_controlled_llm_missing_api_key_uses_fallback_without_request
+tests/test_llm_service.py::test_controlled_llm_rejects_output_over_documented_length_limits[content0]
+tests/test_llm_service.py::test_controlled_llm_rejects_output_over_documented_length_limits[content1]
+tests/test_llm_service.py::test_controlled_llm_rejects_output_over_documented_length_limits[content2]
+tests/test_migration_workflow.py::test_health_endpoint
+tests/test_migration_workflow.py::test_simple_scenario_returns_direct_mappings_and_audit
+tests/test_migration_workflow.py::test_conditional_graph_populates_shared_workflow_state
+tests/test_migration_workflow.py::test_agent_trace_records_inputs_context_changes_and_structured_outputs
+tests/test_migration_workflow.py::test_alias_scenario_exposes_transforms_and_evidence
+tests/test_migration_workflow.py::test_relationship_mismatch_requires_review_and_is_not_silently_dropped
+tests/test_migration_workflow.py::test_invalid_duplicate_columns_are_rejected
+tests/test_migration_workflow.py::test_defaults_optional_unmapped_and_required_review_are_explicit
+tests/test_migration_workflow.py::test_unconvertible_sample_is_explained_without_fabricating_preview
+tests/test_migration_workflow.py::test_unconvertible_required_sample_blocks_migration
+tests/test_migration_workflow.py::test_conversion_failure_ui_samples_have_expected_decisions
+tests/test_migration_workflow.py::test_phase23_normal_valid_llm_output
+tests/test_migration_workflow.py::test_phase23_ambiguous_name_stays_human_review
+tests/test_migration_workflow.py::test_phase23_timeout_or_error_uses_deterministic_fallback
+tests/test_migration_workflow.py::test_phase23_invalid_output_uses_fallback
+tests/test_migration_workflow.py::test_phase23_required_conversion_edge_stays_blocked
+tests/test_migration_workflow.py::test_actual_llm_http_failure_preserves_decision_route_and_audit
+
+============================== warnings summary ===============================
+..\..\..\..\..\..\ABHAYR~1\AppData\Local\Temp\p00-venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\ABHAYR~1\AppData\Local\Temp\p00-venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+33 tests collected in 1.06s

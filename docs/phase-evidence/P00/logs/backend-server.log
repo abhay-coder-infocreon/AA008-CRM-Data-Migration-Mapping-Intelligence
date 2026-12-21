@@ -1,0 +1,40 @@
+[?9001h[?1004h[?25l[2J[HINFO:     Started server process [11112]
+]0;C:\Users\ABHAY RABANIYOS\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\bin\bash.exe[?25hINFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62905 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62907 - "GET /api/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62917 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62918 - "GET /api/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62919 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62920 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62921 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62922 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62923 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62924 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62925 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62926 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62927 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62928 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62929 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62930 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62931 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62932 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62933 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62934 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62935 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62936 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62937 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62938 - "POST /api/migrations/analyze HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:62939 - "POST /api/migrations/analyze HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:51852 - "GET /api/scenarios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56015 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49682 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51852 - "GET /api/scenarios HTTP/1.1" 200 OK[K
+INFO:     127.0.0.1:58218 - "OPTIONS /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58218 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58218 - "GET /api/audit HTTP/1.1" 200 OK[K
+INFO:     127.0.0.1:50060 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50060 - "GET /api/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64061 - "POST /api/migrations/analyze HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64061 - "GET /api/audit HTTP/1.1" 200 OK

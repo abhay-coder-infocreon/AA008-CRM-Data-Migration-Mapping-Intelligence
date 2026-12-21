@@ -1,0 +1,68 @@
+{
+  "phase": "P00",
+  "observed_at_utc": "2026-12-21T17:36:00Z",
+  "tested_commit": "6a70681e9390c8b7a0c9784db7b9ed798716dcb5",
+  "source_environment": "Clean git archive of pinned candidate (core.autocrlf=false), backend uvicorn 127.0.0.1:8000, frontend Vite 127.0.0.1:5173, LLM_API_KEY unset, isolated incognito Chromium profile.",
+  "screenshots": [
+    {"file": "ui/01_overview_desktop_1440x900.png", "viewport": "1440x900", "screen": "Overview (empty workspace)", "observed": "Hero, three zero-count summary cards, empty recent-cases panel."},
+    {"file": "ui/02_new_case_desktop_1440x900.png", "viewport": "1440x900", "screen": "New mapping case", "observed": "Seeded Simple schema selected; case name, scenario selector, upload control, JSON editor marked Valid format."},
+    {"file": "ui/03_ready_desktop_1440x900.png", "viewport": "1440x900", "screen": "READY recommendation", "observed": "Banner 'The mapping plan is ready for your review', pill READY FOR REVIEW, 100% mapping confidence, 100% required-field coverage, 0 items to review, three DIRECT MAPPING rows."},
+    {"file": "ui/04_ready_advanced_audit_desktop.png", "viewport": "1440x900 full page", "screen": "Advanced & Audit (READY run)", "observed": "Route READY_CONTINUE, Controlled LLM Not used (not_configured / not_attempted), five agent cards, 9-node graph trace, recorded runs list."},
+    {"file": "ui/05_review_required_desktop_1440x900.png", "viewport": "1440x900", "screen": "REVIEW_REQUIRED recommendation", "observed": "Banner 'Human review is required before use', pill Needs human review, Relationship mismatch case, 1 issue (RELATIONSHIP_NOT_PRESERVED)."},
+    {"file": "ui/06_blocked_desktop_1440x900.png", "viewport": "1440x900", "screen": "BLOCKED recommendation", "observed": "Banner 'Resolve required fields before migration', pill Resolve required fields, Required conversion blocked case, 0% required-field coverage, Resolve source fields button."},
+    {"file": "ui/07_blocked_tablet_768x1024.png", "viewport": "768x1024", "screen": "BLOCKED recommendation", "observed": "Layout renders without horizontal overflow (scrollWidth 753, innerWidth 768)."},
+    {"file": "ui/08_blocked_mobile_390x844.png", "viewport": "390x844", "screen": "BLOCKED recommendation", "observed": "Sidebar collapses to icon bar, but recommendation table overflows horizontally (scrollWidth 662 vs innerWidth 390). Logged as nonblocking gap GAP-P00-01."},
+    {"file": "ui/09_invalid_json_error_desktop_1440x900.png", "viewport": "1440x900", "screen": "New case invalid JSON error", "observed": "Error banner 'Unable to continue. Correct the JSON input before running the analysis.', state 'Needs correction', Generate button disabled."}
+  ],
+  "ui_checks": {
+    "ready": {
+      "banner": "The mapping plan is ready for your review",
+      "status_pill": "READY FOR REVIEW",
+      "required_coverage": "100%",
+      "mapping_confidence": "100%",
+      "advanced_route": "READY_CONTINUE",
+      "controlled_llm": "Not used",
+      "llm_status": "not_configured",
+      "llm_validation": "not_attempted",
+      "agent_cards": ["Schema Analyzer Agent", "Field Mapping Agent", "Transformation Agent", "Validation Agent", "Migration Decision Agent"],
+      "graph_trace_length": 9
+    },
+    "review_required": {
+      "banner": "Human review is required before use",
+      "status_pill": "Needs human review",
+      "case_name": "Relationship mismatch case",
+      "issue_count": 1
+    },
+    "blocked": {
+      "banner": "Resolve required fields before migration",
+      "status_pill": "Resolve required fields",
+      "case_name": "Required conversion blocked case",
+      "input_source": "ui_test_samples/06_required_conversion_failure_blocked.json loaded into the JSON editor",
+      "required_coverage": "0%"
+    },
+    "invalid_json": {
+      "input": "{not-json",
+      "error_banner": "Unable to continue. Correct the JSON input before running the analysis.",
+      "input_state": "Needs correction",
+      "generate_disabled": true
+    },
+    "browser_local_storage": {
+      "key": "crm-migration-recent-cases",
+      "present": true,
+      "count": 3,
+      "records": [
+        {"caseName": "Required conversion blocked case", "status": "BLOCKED", "reviewStatus": "Pending"},
+        {"caseName": "Relationship mismatch case", "status": "REVIEW_REQUIRED", "reviewStatus": "Pending"},
+        {"caseName": "Simple schema case", "status": "READY", "reviewStatus": "Pending"}
+      ],
+      "note": "Cases and review decisions are stored only in browser localStorage; no durable server persistence."
+    },
+    "viewport_overflow": {
+      "desktop_1440x900": "no horizontal overflow observed",
+      "tablet_768x1024": {"innerWidth": 768, "scrollWidth": 753},
+      "mobile_390x844": {"innerWidth": 390, "scrollWidth": 662, "observation": "horizontal overflow in recommendation table"}
+    },
+    "console": "Only Vite connection and React DevTools development messages; no page errors captured.",
+    "live_provider": "NOT_RUN — no authorized LLM_API_KEY; all runs used deterministic not_configured fallback."
+  }
+}

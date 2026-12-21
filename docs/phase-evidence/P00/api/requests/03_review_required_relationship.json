@@ -1,0 +1,137 @@
+{
+  "source_schema": {
+    "name": "Flat Service Export",
+    "tables": [
+      {
+        "name": "organizations",
+        "columns": [
+          {
+            "name": "org_code",
+            "type": "string",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "org_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "people",
+        "columns": [
+          {
+            "name": "person_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "organization_label",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "Relational Service CRM",
+    "tables": [
+      {
+        "name": "organizations",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "people",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "organization_id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "foreign_key": "organizations.id"
+          },
+          {
+            "name": "region_code",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "person_organization",
+        "source_table": "people",
+        "source_field": "organization_id",
+        "target_table": "organizations",
+        "target_field": "id"
+      }
+    ]
+  },
+  "sample_rows": {
+    "organizations": [
+      {
+        "org_code": "ORG-A",
+        "org_name": "Cedar Grove"
+      }
+    ],
+    "people": [
+      {
+        "person_code": 703,
+        "full_name": "Morgan Lee",
+        "organization_label": "Cedar Grove"
+      }
+    ]
+  },
+  "aliases": {
+    "organizations.id": [
+      "organizations.org_code"
+    ],
+    "organizations.name": [
+      "organizations.org_name"
+    ],
+    "people.id": [
+      "people.person_code"
+    ]
+  }
+}

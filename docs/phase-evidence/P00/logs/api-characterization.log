@@ -1,0 +1,13 @@
+health=200 scenarios=3
+seed:simple-schema                                      http=200 status=READY           route=READY_CONTINUE           agents=5 audit=True llm=not_configured fallback=True
+seed:naming-mismatch                                    http=200 status=READY           route=READY_CONTINUE           agents=5 audit=True llm=not_configured fallback=True
+seed:relationship-mismatch                              http=200 status=REVIEW_REQUIRED route=HUMAN_REVIEW             agents=5 audit=True llm=not_configured fallback=True
+sample:01_direct_mapping.json                           http=200 status=READY           route=READY_CONTINUE           agents=5 audit=True llm=not_configured fallback=True
+sample:02_aliases_and_transforms.json                   http=200 status=READY           route=READY_CONTINUE           agents=5 audit=True llm=not_configured fallback=True
+sample:03_review_required_relationship.json             http=200 status=BLOCKED         route=REQUIRED_FIELD_RESOLUTION agents=5 audit=True llm=not_configured fallback=True
+sample:04_review_required_relationship.json             http=200 status=REVIEW_REQUIRED route=HUMAN_REVIEW             agents=5 audit=True llm=not_configured fallback=True
+sample:05_optional_conversion_failure_review.json       http=200 status=REVIEW_REQUIRED route=HUMAN_REVIEW             agents=5 audit=True llm=not_configured fallback=True
+sample:06_required_conversion_failure_blocked.json      http=200 status=BLOCKED         route=REQUIRED_FIELD_RESOLUTION agents=5 audit=True llm=not_configured fallback=True
+{'case': 'duplicate_columns_rejected', 'http_status': 422, 'expected': 422, 'observed_error': True}
+{'case': 'unknown_relationship_endpoint_rejected', 'http_status': 422, 'expected': 422, 'observed_error': True}
+wrote D:\BIA agentic and gen ai\infocreon Internship\CRM Data Migration Mapping Intelligence\docs\phase-evidence\P00\api\p00_api_runs.json

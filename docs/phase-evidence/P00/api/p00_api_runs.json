@@ -1,0 +1,693 @@
+{
+  "phase": "P00",
+  "generated_at": "2026-12-21T12:03:40.981028+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "runs": [
+    {
+      "case": "seed:simple-schema",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 2,
+      "required_targets_covered": 2,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 3,
+        "TRANSFORM": 0,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 1.0,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-B979E6DB7DD1",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 3 target fields: 3 direct, 0 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Legacy CRM",
+        "Unified CRM"
+      ]
+    },
+    {
+      "case": "seed:naming-mismatch",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 1,
+      "required_targets_covered": 1,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 2,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.847,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-B7B2C142391D",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 3 target fields: 1 direct, 2 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Salesforce Export",
+        "Target CRM"
+      ]
+    },
+    {
+      "case": "seed:relationship-mismatch",
+      "http_status": 200,
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "deterministic_test": "status == \"REVIEW_REQUIRED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "human_review",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 1,
+      "required_targets_covered": 1,
+      "relationship_conflicts": 1,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "RELATIONSHIP_NOT_PRESERVED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 2,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.94,
+      "summary": "Review flagged mappings and relationship conflicts before migration.",
+      "audit_reference": "AUD-068759F6D673",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Review flagged mappings and relationship conflicts before migration. The deterministic workflow evaluated 3 target fields: 2 direct, 1 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 1 destination relationship(s) could not be verified against source metadata. Selected route: HUMAN_REVIEW. Condition REVIEW_REQUIRED matched because ",
+      "input_schema_names": [
+        "Flat Export",
+        "Relational CRM"
+      ]
+    },
+    {
+      "case": "sample:01_direct_mapping.json",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 4,
+      "required_targets_covered": 4,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 6,
+        "TRANSFORM": 0,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 1.0,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-20EC71407DDB",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 6 target fields: 6 direct, 0 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Northstar CRM",
+        "Unified CRM"
+      ]
+    },
+    {
+      "case": "sample:02_aliases_and_transforms.json",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "CONFIGURED_TARGET_DEFAULT"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 1,
+      "required_targets_covered": 1,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 2,
+        "DEFAULT": 1,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.835,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-B8860FD9DC23",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 4 target fields: 1 direct, 2 requiring transformation, 1 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Salesforce Export",
+        "Customer Platform"
+      ]
+    },
+    {
+      "case": "sample:03_review_required_relationship.json",
+      "http_status": 200,
+      "status": "BLOCKED",
+      "route": "REQUIRED_FIELD_RESOLUTION",
+      "condition": "BLOCKED",
+      "deterministic_test": "status == \"BLOCKED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "blocked_resolution",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW",
+        "REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT",
+        "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 0.5,
+      "required_targets": 6,
+      "required_targets_covered": 3,
+      "relationship_conflicts": 1,
+      "review_count": 4,
+      "validation_issue_codes": [
+        "REQUIRED_FIELD_UNRESOLVED",
+        "REQUIRED_FIELD_UNRESOLVED",
+        "SAMPLE_CONVERSION_FAILED",
+        "RELATIONSHIP_NOT_PRESERVED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 3,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 2
+      },
+      "score": 0.67,
+      "summary": "Sample conversion failed for required target field(s) organizations.id; correct the source values before migration.",
+      "audit_reference": "AUD-E58547B96341",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Sample conversion failed for required target field(s) organizations.id; correct the source values before migration. The deterministic workflow evaluated 6 target fields: 3 direct, 1 requiring transformation, 0 using defaults, 2 for review, and 0 optional unmapped. Required-field coverage is 50%; 1 destination relationship(s) could not be verified against source metadata. Sample conversion findings",
+      "input_schema_names": [
+        "Flat Service Export",
+        "Relational Service CRM"
+      ]
+    },
+    {
+      "case": "sample:04_review_required_relationship.json",
+      "http_status": 200,
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "deterministic_test": "status == \"REVIEW_REQUIRED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "human_review",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 5,
+      "required_targets_covered": 5,
+      "relationship_conflicts": 1,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "RELATIONSHIP_NOT_PRESERVED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 5,
+        "TRANSFORM": 0,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.92,
+      "summary": "Review flagged mappings and relationship conflicts before migration.",
+      "audit_reference": "AUD-D38A53FC7073",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Review flagged mappings and relationship conflicts before migration. The deterministic workflow evaluated 5 target fields: 5 direct, 0 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 1 destination relationship(s) could not be verified against source metadata. Selected route: HUMAN_REVIEW. Condition REVIEW_REQUIRED matched because ",
+      "input_schema_names": [
+        "Export without relationship metadata",
+        "Relational CRM"
+      ]
+    },
+    {
+      "case": "sample:05_optional_conversion_failure_review.json",
+      "http_status": 200,
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "deterministic_test": "status == \"REVIEW_REQUIRED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "human_review",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 0,
+      "required_targets_covered": 0,
+      "relationship_conflicts": 0,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "SAMPLE_CONVERSION_FAILED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.91,
+      "summary": "Sample conversion failed for optional target field(s) contacts.id; confirm or correct the source values before migration.",
+      "audit_reference": "AUD-78B1ACF6D815",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Sample conversion failed for optional target field(s) contacts.id; confirm or correct the source values before migration. The deterministic workflow evaluated 2 target fields: 1 direct, 1 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Sample conversion f",
+      "input_schema_names": [
+        "Legacy CRM Export",
+        "New CRM"
+      ]
+    },
+    {
+      "case": "sample:06_required_conversion_failure_blocked.json",
+      "http_status": 200,
+      "status": "BLOCKED",
+      "route": "REQUIRED_FIELD_RESOLUTION",
+      "condition": "BLOCKED",
+      "deterministic_test": "status == \"BLOCKED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "blocked_resolution",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION"
+      ],
+      "required_coverage": 0.0,
+      "required_targets": 1,
+      "required_targets_covered": 0,
+      "relationship_conflicts": 0,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "SAMPLE_CONVERSION_FAILED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.91,
+      "summary": "Sample conversion failed for required target field(s) contacts.id; correct the source values before migration.",
+      "audit_reference": "AUD-C73F6D62D54C",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Sample conversion failed for required target field(s) contacts.id; correct the source values before migration. The deterministic workflow evaluated 2 target fields: 1 direct, 1 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 0%; 0 destination relationship(s) could not be verified against source metadata. Sample conversion findings: Samp",
+      "input_schema_names": [
+        "Legacy CRM Export",
+        "New CRM"
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "duplicate_columns_rejected",
+      "http_status": 422,
+      "expected": 422,
+      "observed_error": true
+    },
+    {
+      "case": "unknown_relationship_endpoint_rejected",
+      "http_status": 422,
+      "expected": 422,
+      "observed_error": true
+    }
+  ],
+  "notes": [
+    "Backend started from clean git archive of 6a70681e9390c8b7a0c9784db7b9ed798716dcb5 with LLM_API_KEY unset.",
+    "No live provider call was authorized or executed; llm_trace is expected to show not_configured fallback."
+  ],
+  "health": {
+    "http_status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "scenarios_endpoint": {
+    "http_status": 200,
+    "ids": [
+      "simple-schema",
+      "naming-mismatch",
+      "relationship-mismatch"
+    ],
+    "names": [
+      "Simple schema",
+      "Naming mismatch",
+      "Relationship mismatch"
+    ]
+  },
+  "audit_endpoint_before": {
+    "http_status": 200,
+    "count": 0
+  }
+}

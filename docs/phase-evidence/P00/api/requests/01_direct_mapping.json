@@ -1,0 +1,147 @@
+{
+  "source_schema": {
+    "name": "Northstar CRM",
+    "tables": [
+      {
+        "name": "companies",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "website",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "company_id",
+            "type": "integer",
+            "foreign_key": "companies.id"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "contact_company",
+        "source_table": "contacts",
+        "source_field": "company_id",
+        "target_table": "companies",
+        "target_field": "id"
+      }
+    ]
+  },
+  "destination_schema": {
+    "name": "Unified CRM",
+    "tables": [
+      {
+        "name": "companies",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "website",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "company_id",
+            "type": "integer",
+            "foreign_key": "companies.id"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "contact_company",
+        "source_table": "contacts",
+        "source_field": "company_id",
+        "target_table": "companies",
+        "target_field": "id"
+      }
+    ]
+  },
+  "sample_rows": {
+    "companies": [
+      {
+        "id": 31,
+        "name": "Juniper Works",
+        "website": "https://juniper.example"
+      },
+      {
+        "id": 32,
+        "name": "Blue Oak Studio",
+        "website": null
+      }
+    ],
+    "contacts": [
+      {
+        "id": 401,
+        "email": "samira@example.test",
+        "company_id": 31
+      },
+      {
+        "id": 402,
+        "email": "devon@example.test",
+        "company_id": 32
+      }
+    ]
+  },
+  "aliases": {}
+}

@@ -1,0 +1,75 @@
+{
+  "phase": "P00",
+  "source_repository": "https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence",
+  "candidate_commit": "6a70681e9390c8b7a0c9784db7b9ed798716dcb5",
+  "candidate_tree": "4548fbfe1b23427eb77a0a58df74aba830d8ec6b",
+  "phase23_reference_commit": "59efa996d47ada21d2348636c967cc1f780ae8ca",
+  "phase23_reference_tree": "72e3dec9d5830fb25863d7999063db1eb7e2efea",
+  "local_head_commit": "cf78e1d14b0a68a57a32fe0d0de911b37e407d2d",
+  "local_head_tree": "e2c1d63adf907a5961fd9256afd3f851dc5a3a2d",
+  "inventory": {
+    "path": "P001/Project_26_EDMTIP_Set01_Product_Bible_v1.0.1/Project_26_EDMTIP_Set01_Product_Bible_v1.0.1/AA008_Source_File_Inventory.csv",
+    "rows": 49,
+    "candidate_git_files": 49,
+    "missing_from_git": [],
+    "extra_in_git": [],
+    "mismatches": [],
+    "raw_git_blob_match": true
+  },
+  "clean_export_core_autocrlf_false": {
+    "path": "C:\\Users\\ABHAYR~1\\AppData\\Local\\Temp\\p00-aa008-6a70681",
+    "files": 49,
+    "mismatches": [],
+    "match": true
+  },
+  "git_modes": [
+    "100644"
+  ],
+  "non_regular_mode_entries": [],
+  "license_files": [],
+  "zip_comment_or_git_metadata": {
+    "observed": "Git commit subject and author recorded; no Git notes. Supplied ZIP file is not present in this workspace, so archive SHA-256 and ZIP comment were not independently recomputed; Set 01 inventory SHA-256 was the comparison input.",
+    "commit_subject": "Document final demo and portfolio package",
+    "commit_author_date": "Abhay Rabaniyos\n2026-12-15T12:54:15+05:30"
+  },
+  "local_head_delta_vs_candidate": {
+    "removed": [
+      "AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md",
+      "repomix-output.xml"
+    ],
+    "added": [],
+    "modified": [
+      "README.md"
+    ]
+  },
+  "phase23_reference_delta": {
+    "commits": [
+      "f2fc128 Productize CRM migration workspace",
+      "08cb46f Document Phase 3 portfolio validation",
+      "6a70681 Document final demo and portfolio package"
+    ],
+    "name_status": [
+      "M\tREADME.md",
+      "M\tbackend/app/main.py",
+      "M\tfrontend/index.html",
+      "M\tfrontend/src/App.tsx",
+      "M\tfrontend/src/api.ts",
+      "M\tfrontend/src/styles.css",
+      "M\trepomix-output.xml"
+    ],
+    "stat": "README.md               |  344 +++++---\n backend/app/main.py     |    4 +-\n frontend/index.html     |    2 +-\n frontend/src/App.tsx    | 1110 +++++++++++++----------\n frontend/src/api.ts     |   13 +-\n frontend/src/styles.css |  558 ++++++------\n repomix-output.xml      | 2251 +++++++++++++++++++++++++++++------------------\n 7 files changed, 2527 insertions(+), 1755 deletions(-)"
+  },
+  "repomix": {
+    "path": "docs/phase-evidence/P00/repomix/repomix-output.xml",
+    "sha256": "324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17",
+    "included_files": 46,
+    "candidate_files": 49,
+    "excluded_files": [
+      "frontend/package-lock.json",
+      "project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf",
+      "repomix-output.xml"
+    ],
+    "security_check": "No suspicious files detected (Repomix 1.19.0 output)"
+  },
+  "crlf_note": "The workspace checkout has core.autocrlf=true, so a default git archive produced CRLF bytes for 41 text files. Setting core.autocrlf=false produced byte-identical LF files matching all 49 Set 01 inventory hashes."
+}

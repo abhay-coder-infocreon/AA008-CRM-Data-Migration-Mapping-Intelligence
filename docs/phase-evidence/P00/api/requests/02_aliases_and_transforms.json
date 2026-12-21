@@ -1,0 +1,87 @@
+{
+  "source_schema": {
+    "name": "Salesforce Export",
+    "tables": [
+      {
+        "name": "customer",
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "email_address",
+            "type": "string"
+          },
+          {
+            "name": "created_on",
+            "type": "string"
+          },
+          {
+            "name": "lifecycle_stage",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "Customer Platform",
+    "tables": [
+      {
+        "name": "customer",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "default": "new"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "sample_rows": {
+    "customer": [
+      {
+        "customer_id": "204",
+        "email_address": " alex@example.test ",
+        "created_on": "2024-06-02T09:30:00"
+      },
+      {
+        "customer_id": "205",
+        "email_address": "lee@example.test",
+        "created_on": "2024-06-04T15:10:00"
+      }
+    ]
+  },
+  "aliases": {
+    "customer.id": [
+      "customer.customer_id"
+    ],
+    "customer.email": [
+      "customer.email_address"
+    ],
+    "customer.created_at": [
+      "customer.created_on"
+    ]
+  }
+}

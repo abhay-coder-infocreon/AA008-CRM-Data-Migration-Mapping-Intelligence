@@ -1,0 +1,45 @@
+[2m
+📦 Repomix v1.19.0
+[22m
+[2mNo custom config found at repomix.config.ts, repomix.config.mts, repomix.config.cts, repomix.config.js, repomix.config.mjs, repomix.config.cjs, repomix.config.json5, repomix.config.jsonc, repomix.config.json or global config at C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.ts, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.mts, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.cts, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.js, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.mjs, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.cjs, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.json5, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.jsonc, C:\Users\ABHAY RABANIYOS\AppData\Local\Repomix\repomix.config.json.
+You can add a config file for additional settings. Please check https://github.com/yamadashy/repomix for more information.[22m
+[K[?25l⠋ Initializing...
+[K[1A[K[?25l⠙ Searching for files...
+[K[1A[K[?25l⠹ Searching for files...
+[K[1A[K[?25l⠸ Processing file... (46/46) [2mREADME.md[22m
+[K[1A[K[?25l⠼ Processing file... (46/46) [2mREADME.md[22m
+[K[1A[K[?25l⠴ Running security check... (46/46) [2mREADME.md[22m
+[K[1A[K[?25l⠦ Generating output...
+[K[1A[K[?25l⠧ Calculating metrics... (46/46) [2mAA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md[22m
+[K[1A[K[?25l✔ Packing completed successfully!
+[?25h
+📈 Top 10 Files by Token Count:
+[2m───────────────────────────────[22m
+1.  frontend/src/App.tsx [2m(8,305 tokens, 35,346 chars, 17.4%)[22m
+2.  frontend/src/styles.css [2m(7,522 tokens, 22,008 chars, 15.8%)[22m
+3.  backend/app/services/orchestrators/migration_orchestrator.py [2m(5,046 tokens, 24,660 chars, 10.6%)[22m
+4.  backend/tests/test_migration_workflow.py [2m(4,916 tokens, 21,717 chars, 10.3%)[22m
+5.  README.md [2m(2,514 tokens, 11,970 chars, 5.3%)[22m
+6.  AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md [2m(1,815 tokens, 8,881 chars, 3.8%)[22m
+7.  backend/app/models/schemas.py [2m(1,771 tokens, 7,861 chars, 3.7%)[22m
+8.  backend/tests/test_llm_service.py [2m(1,503 tokens, 6,725 chars, 3.2%)[22m
+9.  backend/app/services/llm_service.py [2m(1,451 tokens, 6,937 chars, 3%)[22m
+10. frontend/src/api.ts [2m(1,274 tokens, 5,429 chars, 2.7%)[22m
+
+🔎 Security Check:
+[2m──────────────────[22m
+[32m✔[39m No suspicious files detected.
+
+
+📊 Pack Summary:
+[2m────────────────[22m
+  Total Files: 46 files
+ Total Tokens: 47,672 tokens
+  Total Chars: 2,06,079 chars
+       Output: D:\BIA agentic and gen ai\infocreon Internship\CRM Data Migration Mapping Intelligence\docs\phase-evidence\P00\repomix\repomix-output.xml
+     Security: ✔ No suspicious files detected
+
+[32m🎉 All Done![39m
+Your repository has been successfully packed.
+
+💡 Repomix is now available in your browser! Try it at [4mhttps://repomix.com[24m
