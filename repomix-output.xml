@@ -1,10 +1,10 @@
-This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
 
 <file_summary>
 This section contains a summary of this file.
 
 <purpose>
-This file contains a packed representation of the entire repository's contents.
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
 It is designed to be easily consumable by AI systems for analysis, code review,
 or other automated processes.
 </purpose>
@@ -32,6 +32,7 @@ The content is organized as follows:
 <notes>
 - Some files may have been excluded based on .gitignore rules and Repomix's configuration
 - Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: P001/**, docs/phase-evidence/P00/repomix/**
 - Files matching patterns in .gitignore are excluded
 - Files matching default ignore patterns are excluded
 - Files are sorted by Git change count (files with more changes are at the bottom)
@@ -40,61 +41,124 @@ The content is organized as follows:
 </file_summary>
 
 <directory_structure>
+backend/
+  app/
+    data/
+      __init__.py
+      scenarios.py
+    models/
+      __init__.py
+      schemas.py
+    routes/
+      __init__.py
+      migration_routes.py
+    services/
+      agents/
+        __init__.py
+        decision_agent.py
+        field_mapper.py
+        schema_analyzer.py
+        transformation_planner.py
+        validator.py
+      orchestrators/
+        __init__.py
+        migration_orchestrator.py
+      __init__.py
+      llm_service.py
+    __init__.py
+    main.py
+  tests/
+    test_llm_service.py
+    test_migration_workflow.py
+  .dockerignore
+  Dockerfile
+  requirements.txt
+docs/
+  Customer_Validation_Queue/
+    P00_Business_Questions.md
+  gap-analysis/
+    GAP_REGISTER.csv
+  phase-evidence/
+    P00/
+      api/
+        requests/
+          01_direct_mapping.json
+          02_aliases_and_transforms.json
+          03_review_required_relationship.json
+          04_review_required_relationship.json
+          05_optional_conversion_failure_review.json
+          06_required_conversion_failure_blocked.json
+        p00_api_runs.json
+        p00_baseline_comparison.json
+        ui_characterization.json
+      logs/
+        pip-freeze.txt
+      scripts/
+        p00_api_characterize.py
+        p00_compare_baseline.py
+        p00_source_manifest.py
+      source/
+        AA008_source_manifest.csv
+        instructions_sha256.txt
+        source_comparison.json
+      ui/
+        01_overview_desktop_1440x900.png
+        02_new_case_desktop_1440x900.png
+        03_ready_desktop_1440x900.png
+        04_ready_advanced_audit_desktop.png
+        05_review_required_desktop_1440x900.png
+        06_blocked_desktop_1440x900.png
+        07_blocked_tablet_768x1024.png
+        08_blocked_mobile_390x844.png
+        09_invalid_json_error_desktop_1440x900.png
+      validation/
+        P00_VALIDATION_RESULTS.csv
+      P00_API_AND_DECISION_CONTRACT.md
+      P00_BASELINE_REPORT.md
+      P00_EVIDENCE_MANIFEST.csv
+      P00_INHERITED_GAP_LEDGER.csv
+      P00_SOURCE_INVENTORY.md
+      README.md
+      SHA256SUMS
+  REPO_LINKAGE.md
+frontend/
+  src/
+    api.ts
+    App.tsx
+    main.tsx
+    styles.css
+    vite-env.d.ts
+  .dockerignore
+  Dockerfile
+  index.html
+  package.json
+  tsconfig.json
+  vite.config.ts
+md_files/
+  01_LangGraph_Evolution_Guide.md
+  01_Productization_and_Business_UX_Guide.md
+  02_Controlled_LLM_and_Evaluation_Guide.md
+  02_Deterministic_AgenticAI_Architecture_Guide.md
+  03_AI_Assisted_Build_and_Repomix_Guide.md
+  04_Workflow_Shared_Context_Explainability_Guide.md
+  05_Docker_Cloud_and_Validation_Guide.md
+  AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md
+  README.md
+project_guide/
+  CRM_Migration_Mapping_Intelligence_Guide.pdf
+ui_test_samples/
+  01_direct_mapping.json
+  02_aliases_and_transforms.json
+  03_review_required_relationship.json
+  04_review_required_relationship.json
+  05_optional_conversion_failure_review.json
+  06_required_conversion_failure_blocked.json
+  README.md
 .env.example
 .gitignore
-backend/.dockerignore
-backend/app/__init__.py
-backend/app/data/__init__.py
-backend/app/data/scenarios.py
-backend/app/main.py
-backend/app/models/__init__.py
-backend/app/models/schemas.py
-backend/app/routes/__init__.py
-backend/app/routes/migration_routes.py
-backend/app/services/__init__.py
-backend/app/services/agents/__init__.py
-backend/app/services/agents/decision_agent.py
-backend/app/services/agents/field_mapper.py
-backend/app/services/agents/schema_analyzer.py
-backend/app/services/agents/transformation_planner.py
-backend/app/services/agents/validator.py
-backend/app/services/llm_service.py
-backend/app/services/orchestrators/__init__.py
-backend/app/services/orchestrators/migration_orchestrator.py
-backend/Dockerfile
-backend/requirements.txt
-backend/tests/test_llm_service.py
-backend/tests/test_migration_workflow.py
+AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md
 docker-compose.yml
-frontend/.dockerignore
-frontend/Dockerfile
-frontend/index.html
-frontend/package.json
-frontend/src/api.ts
-frontend/src/App.tsx
-frontend/src/main.tsx
-frontend/src/styles.css
-frontend/src/vite-env.d.ts
-frontend/tsconfig.json
-frontend/vite.config.ts
-md_files/01_LangGraph_Evolution_Guide.md
-md_files/01_Productization_and_Business_UX_Guide.md
-md_files/02_Controlled_LLM_and_Evaluation_Guide.md
-md_files/02_Deterministic_AgenticAI_Architecture_Guide.md
-md_files/03_AI_Assisted_Build_and_Repomix_Guide.md
-md_files/04_Workflow_Shared_Context_Explainability_Guide.md
-md_files/05_Docker_Cloud_and_Validation_Guide.md
-md_files/AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md
-md_files/README.md
-project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf
 README.md
-ui_test_samples/01_direct_mapping.json
-ui_test_samples/02_aliases_and_transforms.json
-ui_test_samples/03_review_required_relationship.json
-ui_test_samples/04_review_required_relationship.json
-ui_test_samples/05_optional_conversion_failure_review.json
-ui_test_samples/06_required_conversion_failure_blocked.json
-ui_test_samples/README.md
 </directory_structure>
 
 <files>
@@ -819,7 +883,6 @@ Add them only if the Product Bible and current post explicitly require them.
 - [ ] secrets are not committed
 - [ ] final Repomix generated
 </file>
-
 
 <file path="md_files/02_Deterministic_AgenticAI_Architecture_Guide.md">
 # RealRails Batch 2 — Deterministic Agentic AI Architecture Guide
@@ -1843,26 +1906,6 @@ Files:
 Phase 3 is optional and should remain lightweight.
 </file>
 
-<file path=".env.example">
-LLM_PROVIDER=openai
-LLM_MODEL=gpt-4o-mini
-LLM_API_KEY=
-LLM_API_BASE=https://api.openai.com/v1/chat/completions
-LLM_TIMEOUT=10
-</file>
-
-<file path="backend/.dockerignore">
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-</file>
-
-<file path="backend/app/__init__.py">
-
-</file>
-
 <file path="backend/app/data/__init__.py">
 
 </file>
@@ -2041,10 +2084,6 @@ def analyze_migration(request: MigrationRequest):
 @router.get("/audit", response_model=list[AuditRecord])
 def get_audit():
     return AUDIT_LOG
-</file>
-
-<file path="backend/app/services/__init__.py">
-
 </file>
 
 <file path="backend/app/services/agents/__init__.py">
@@ -2294,6 +2333,14 @@ def analyze_schemas(request: MigrationRequest) -> SchemaProfile:
 
 </file>
 
+<file path="backend/app/services/__init__.py">
+
+</file>
+
+<file path="backend/app/__init__.py">
+
+</file>
+
 <file path="backend/tests/test_llm_service.py">
 import json
 import socket
@@ -2524,6 +2571,2881 @@ def test_controlled_llm_rejects_output_over_documented_length_limits(
     assert trace.fallback_used is True
 </file>
 
+<file path="backend/.dockerignore">
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+</file>
+
+<file path="docs/Customer_Validation_Queue/P00_Business_Questions.md">
+# P00 Business / Owner Questions
+
+Project 26 · P00 · prepared 2026-12-21. All questions OPEN. No customer policy is inferred; no real customer data is used.
+
+| CQ-ID | Phase | Requirement / decision | Question / evidence | Owner | Authorized fallback or NONE | Impact / dependent gate | Disposition |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CQ-P00-01 | P00 | R00-01, R00-04; DEC-01, IG-09 | Which exact revision is approved for adoption: pinned candidate `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` (which contains 3 commits after Phase 2.3 reference `59efa99`, including frontend productization/UI rewrite and README/CORS changes) or the Phase 2.3 reference `59efa996d47ada21d2348636c967cc1f780ae8ca`? What is the separate Phase 3 disposition? Evidence: `docs/phase-evidence/P00/source/source_comparison.json` (`phase23_reference_delta`). | Project owner | **NONE** for adoption (characterization may continue on candidate for evidence only) | Blocks R00-01/R00-04 closure and all dependent phases; unverified Phase 3 must not be adopted | OPEN |
+| CQ-P00-02 | P00 | R00-01, R00-04; DEC-11 | The candidate has no LICENSE or COPYING file. Confirm the source license, ownership and publication rights for any public repository or reuse. Evidence: `docs/phase-evidence/P00/source/source_comparison.json` (`license_files: []`). | Project owner / rights holder | **NONE** for public release or publication; internal characterization only | Explicit R00-01 fail condition while unresolved; blocks public repository publication | OPEN |
+| CQ-P00-03 | P00 | R00-03; DEC-05 | Is a live LLM provider call authorized for P00 verification, and who supplies an approved key/server-side configuration? Evidence: all P00 runs used no-key deterministic fallback (`not_configured`); live verification recorded NOT_RUN. | Project owner / security-data owner | Deterministic no-key fallback (already verified) for all analysis behavior; live success recorded NOT_RUN | Only live-provider evidence is missing; does not block deterministic baseline characterization | OPEN |
+| CQ-P00-04 | P00 | Execution protocol / R00-01..R00-04 | Supply the approved instructions repository URL + exact SHA, this phase's GitHub discussion URL, decision IDs/resolutions, and owner/reviewer identity. Supplied local Set 01–04 artifacts are hashed in `docs/phase-evidence/P00/source/instructions_sha256.txt`, but are not an approved repository revision. | Project owner | **NONE** for technical acceptance or phase closure; local evidence preparation valid | Blocks phase review, approval record and next-phase authorization | OPEN |
+</file>
+
+<file path="docs/gap-analysis/GAP_REGISTER.csv">
+gap_id,project,observed_phase,observed_date,repository,tested_commit,repomix_hash,phase_post_url,role_or_user_journey,actual_observation,expected_or_desired_outcome,approved_requirement_or_phase,classification,business_impact,architecture_or_security_impact,evidence_ref,decision_now,final_stage_candidate,owner,status,approval_ref
+"GAP-P00-01","P26","P00","2026-12-21","https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence","6a70681e9390c8b7a0c9784db7b9ed798716dcb5","324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17","NOT_PROVIDED_PENDING","Analyst reviews a BLOCKED recommendation at a 390x844 mobile viewport","Recommendation table overflows horizontally: document scrollWidth 662 CSS px vs innerWidth 390 CSS px; sidebar collapses to icon bar but page scrolls sideways","Responsive layout without horizontal page overflow at mobile width; readable table or contained scroll region","P00 baseline capture only; UI redesign explicitly out of P00 scope; UI/responsive ownership belongs to later authorized UI phase","Nonblocking UI responsive observation","Reduced readability on small phones; no data or decision impact","None","docs/phase-evidence/P00/api/ui_characterization.json; docs/phase-evidence/P00/ui/08_blocked_mobile_390x844.png","Log only; no UI change in P00","true","Product owner","OPEN","PENDING"
+"GAP-P00-02","P26","P00","2026-12-21","https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence","6a70681e9390c8b7a0c9784db7b9ed798716dcb5","324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17","NOT_PROVIDED_PENDING","Dependency review and reproducible clean install from the candidate","Backend requirements use version ranges and resolved transitive drift vs Set 04 preparation freeze (langchain-core 1.9.6 vs 1.9.5; langsmith 0.18.1 vs 0.18.0); frontend package.json uses latest ranges but package-lock pins exact versions and npm ci passed","Pinned or locked Python dependencies and dependency governance/SBOM in later phases","P00 source/dependency inventory; own governance in P01+ supply-chain work","Nonblocking dependency reproducibility observation","Minor reproducibility variance for future test runs; no observed functional failure","Potential supply-chain drift without lockfile governance; no immediate exploit observed","docs/phase-evidence/P00/logs/pip-freeze.txt; docs/phase-evidence/P00/logs/frontend-npm-ci.log; docs/phase-evidence/P00/P00_BASELINE_REPORT.md","Log only; record exact resolved freeze; no dependency change in P00","true","Technical owner","OPEN","PENDING"
+</file>
+
+<file path="docs/phase-evidence/P00/api/requests/01_direct_mapping.json">
+{
+  "source_schema": {
+    "name": "Northstar CRM",
+    "tables": [
+      {
+        "name": "companies",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "website",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "company_id",
+            "type": "integer",
+            "foreign_key": "companies.id"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "contact_company",
+        "source_table": "contacts",
+        "source_field": "company_id",
+        "target_table": "companies",
+        "target_field": "id"
+      }
+    ]
+  },
+  "destination_schema": {
+    "name": "Unified CRM",
+    "tables": [
+      {
+        "name": "companies",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "website",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "company_id",
+            "type": "integer",
+            "foreign_key": "companies.id"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "contact_company",
+        "source_table": "contacts",
+        "source_field": "company_id",
+        "target_table": "companies",
+        "target_field": "id"
+      }
+    ]
+  },
+  "sample_rows": {
+    "companies": [
+      {
+        "id": 31,
+        "name": "Juniper Works",
+        "website": "https://juniper.example"
+      },
+      {
+        "id": 32,
+        "name": "Blue Oak Studio",
+        "website": null
+      }
+    ],
+    "contacts": [
+      {
+        "id": 401,
+        "email": "samira@example.test",
+        "company_id": 31
+      },
+      {
+        "id": 402,
+        "email": "devon@example.test",
+        "company_id": 32
+      }
+    ]
+  },
+  "aliases": {}
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/requests/02_aliases_and_transforms.json">
+{
+  "source_schema": {
+    "name": "Salesforce Export",
+    "tables": [
+      {
+        "name": "customer",
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "email_address",
+            "type": "string"
+          },
+          {
+            "name": "created_on",
+            "type": "string"
+          },
+          {
+            "name": "lifecycle_stage",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "Customer Platform",
+    "tables": [
+      {
+        "name": "customer",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "email",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "default": "new"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "sample_rows": {
+    "customer": [
+      {
+        "customer_id": "204",
+        "email_address": " alex@example.test ",
+        "created_on": "2024-06-02T09:30:00"
+      },
+      {
+        "customer_id": "205",
+        "email_address": "lee@example.test",
+        "created_on": "2024-06-04T15:10:00"
+      }
+    ]
+  },
+  "aliases": {
+    "customer.id": [
+      "customer.customer_id"
+    ],
+    "customer.email": [
+      "customer.email_address"
+    ],
+    "customer.created_at": [
+      "customer.created_on"
+    ]
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/requests/03_review_required_relationship.json">
+{
+  "source_schema": {
+    "name": "Flat Service Export",
+    "tables": [
+      {
+        "name": "organizations",
+        "columns": [
+          {
+            "name": "org_code",
+            "type": "string",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "org_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "people",
+        "columns": [
+          {
+            "name": "person_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "organization_label",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "Relational Service CRM",
+    "tables": [
+      {
+        "name": "organizations",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "people",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "organization_id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "foreign_key": "organizations.id"
+          },
+          {
+            "name": "region_code",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "person_organization",
+        "source_table": "people",
+        "source_field": "organization_id",
+        "target_table": "organizations",
+        "target_field": "id"
+      }
+    ]
+  },
+  "sample_rows": {
+    "organizations": [
+      {
+        "org_code": "ORG-A",
+        "org_name": "Cedar Grove"
+      }
+    ],
+    "people": [
+      {
+        "person_code": 703,
+        "full_name": "Morgan Lee",
+        "organization_label": "Cedar Grove"
+      }
+    ]
+  },
+  "aliases": {
+    "organizations.id": [
+      "organizations.org_code"
+    ],
+    "organizations.name": [
+      "organizations.org_name"
+    ],
+    "people.id": [
+      "people.person_code"
+    ]
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/requests/04_review_required_relationship.json">
+{
+  "source_schema": {
+    "name": "Export without relationship metadata",
+    "tables": [
+      {
+        "name": "accounts",
+        "columns": [
+          {
+            "name": "account_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "account_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "contact_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "account_code",
+            "type": "integer",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "Relational CRM",
+    "tables": [
+      {
+        "name": "accounts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "primary_key": true
+          },
+          {
+            "name": "full_name",
+            "type": "string",
+            "nullable": false,
+            "required": true
+          },
+          {
+            "name": "account_id",
+            "type": "integer",
+            "nullable": false,
+            "required": true,
+            "foreign_key": "accounts.id"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "contact_account",
+        "source_table": "contacts",
+        "source_field": "account_id",
+        "target_table": "accounts",
+        "target_field": "id"
+      }
+    ]
+  },
+  "sample_rows": {
+    "accounts": [
+      {
+        "account_code": 120,
+        "account_name": "Cedar Grove"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_code": 804,
+        "full_name": "Morgan Lee",
+        "account_code": 120
+      }
+    ]
+  },
+  "aliases": {
+    "accounts.id": [
+      "accounts.account_code"
+    ],
+    "accounts.name": [
+      "accounts.account_name"
+    ],
+    "contacts.id": [
+      "contacts.contact_code"
+    ],
+    "contacts.account_id": [
+      "contacts.account_code"
+    ]
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/requests/05_optional_conversion_failure_review.json">
+{
+  "source_schema": {
+    "name": "Legacy CRM Export",
+    "tables": [
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "legacy_id",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "New CRM",
+    "tables": [
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "sample_rows": {
+    "contacts": [
+      {
+        "legacy_id": "not-a-number",
+        "email": "taylor@example.test"
+      }
+    ]
+  },
+  "aliases": {
+    "contacts.id": [
+      "contacts.legacy_id"
+    ]
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/requests/06_required_conversion_failure_blocked.json">
+{
+  "source_schema": {
+    "name": "Legacy CRM Export",
+    "tables": [
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "legacy_id",
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "destination_schema": {
+    "name": "New CRM",
+    "tables": [
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "nullable": false
+          },
+          {
+            "name": "email",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "relationships": []
+  },
+  "sample_rows": {
+    "contacts": [
+      {
+        "legacy_id": "not-a-number",
+        "email": "taylor@example.test"
+      }
+    ]
+  },
+  "aliases": {
+    "contacts.id": [
+      "contacts.legacy_id"
+    ]
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/p00_api_runs.json">
+{
+  "phase": "P00",
+  "generated_at": "2026-12-21T12:03:40.981028+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "runs": [
+    {
+      "case": "seed:simple-schema",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 2,
+      "required_targets_covered": 2,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 3,
+        "TRANSFORM": 0,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 1.0,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-B979E6DB7DD1",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 3 target fields: 3 direct, 0 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Legacy CRM",
+        "Unified CRM"
+      ]
+    },
+    {
+      "case": "seed:naming-mismatch",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 1,
+      "required_targets_covered": 1,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 2,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.847,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-B7B2C142391D",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 3 target fields: 1 direct, 2 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Salesforce Export",
+        "Target CRM"
+      ]
+    },
+    {
+      "case": "seed:relationship-mismatch",
+      "http_status": 200,
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "deterministic_test": "status == \"REVIEW_REQUIRED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "human_review",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 1,
+      "required_targets_covered": 1,
+      "relationship_conflicts": 1,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "RELATIONSHIP_NOT_PRESERVED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 2,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.94,
+      "summary": "Review flagged mappings and relationship conflicts before migration.",
+      "audit_reference": "AUD-068759F6D673",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Review flagged mappings and relationship conflicts before migration. The deterministic workflow evaluated 3 target fields: 2 direct, 1 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 1 destination relationship(s) could not be verified against source metadata. Selected route: HUMAN_REVIEW. Condition REVIEW_REQUIRED matched because ",
+      "input_schema_names": [
+        "Flat Export",
+        "Relational CRM"
+      ]
+    },
+    {
+      "case": "sample:01_direct_mapping.json",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 4,
+      "required_targets_covered": 4,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 6,
+        "TRANSFORM": 0,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 1.0,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-20EC71407DDB",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 6 target fields: 6 direct, 0 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Northstar CRM",
+        "Unified CRM"
+      ]
+    },
+    {
+      "case": "sample:02_aliases_and_transforms.json",
+      "http_status": 200,
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "deterministic_test": "status == \"READY\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "ready_continue",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "CONFIGURED_TARGET_DEFAULT"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 1,
+      "required_targets_covered": 1,
+      "relationship_conflicts": 0,
+      "review_count": 0,
+      "validation_issue_codes": [],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 2,
+        "DEFAULT": 1,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.835,
+      "summary": "Mappings passed deterministic checks; review transformation steps before use.",
+      "audit_reference": "AUD-B8860FD9DC23",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Mappings passed deterministic checks; review transformation steps before use. The deterministic workflow evaluated 4 target fields: 1 direct, 2 requiring transformation, 1 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Selected route: READY_CONTINUE. Condition READY matched because",
+      "input_schema_names": [
+        "Salesforce Export",
+        "Customer Platform"
+      ]
+    },
+    {
+      "case": "sample:03_review_required_relationship.json",
+      "http_status": 200,
+      "status": "BLOCKED",
+      "route": "REQUIRED_FIELD_RESOLUTION",
+      "condition": "BLOCKED",
+      "deterministic_test": "status == \"BLOCKED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "blocked_resolution",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW",
+        "REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT",
+        "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 0.5,
+      "required_targets": 6,
+      "required_targets_covered": 3,
+      "relationship_conflicts": 1,
+      "review_count": 4,
+      "validation_issue_codes": [
+        "REQUIRED_FIELD_UNRESOLVED",
+        "REQUIRED_FIELD_UNRESOLVED",
+        "SAMPLE_CONVERSION_FAILED",
+        "RELATIONSHIP_NOT_PRESERVED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 3,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 2
+      },
+      "score": 0.67,
+      "summary": "Sample conversion failed for required target field(s) organizations.id; correct the source values before migration.",
+      "audit_reference": "AUD-E58547B96341",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Sample conversion failed for required target field(s) organizations.id; correct the source values before migration. The deterministic workflow evaluated 6 target fields: 3 direct, 1 requiring transformation, 0 using defaults, 2 for review, and 0 optional unmapped. Required-field coverage is 50%; 1 destination relationship(s) could not be verified against source metadata. Sample conversion findings",
+      "input_schema_names": [
+        "Flat Service Export",
+        "Relational Service CRM"
+      ]
+    },
+    {
+      "case": "sample:04_review_required_relationship.json",
+      "http_status": 200,
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "deterministic_test": "status == \"REVIEW_REQUIRED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "human_review",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 5,
+      "required_targets_covered": 5,
+      "relationship_conflicts": 1,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "RELATIONSHIP_NOT_PRESERVED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 5,
+        "TRANSFORM": 0,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.92,
+      "summary": "Review flagged mappings and relationship conflicts before migration.",
+      "audit_reference": "AUD-D38A53FC7073",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Review flagged mappings and relationship conflicts before migration. The deterministic workflow evaluated 5 target fields: 5 direct, 0 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 1 destination relationship(s) could not be verified against source metadata. Selected route: HUMAN_REVIEW. Condition REVIEW_REQUIRED matched because ",
+      "input_schema_names": [
+        "Export without relationship metadata",
+        "Relational CRM"
+      ]
+    },
+    {
+      "case": "sample:05_optional_conversion_failure_review.json",
+      "http_status": 200,
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "deterministic_test": "status == \"REVIEW_REQUIRED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "human_review",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW"
+      ],
+      "required_coverage": 1.0,
+      "required_targets": 0,
+      "required_targets_covered": 0,
+      "relationship_conflicts": 0,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "SAMPLE_CONVERSION_FAILED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.91,
+      "summary": "Sample conversion failed for optional target field(s) contacts.id; confirm or correct the source values before migration.",
+      "audit_reference": "AUD-78B1ACF6D815",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Sample conversion failed for optional target field(s) contacts.id; confirm or correct the source values before migration. The deterministic workflow evaluated 2 target fields: 1 direct, 1 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 100%; 0 destination relationship(s) could not be verified against source metadata. Sample conversion f",
+      "input_schema_names": [
+        "Legacy CRM Export",
+        "New CRM"
+      ]
+    },
+    {
+      "case": "sample:06_required_conversion_failure_blocked.json",
+      "http_status": 200,
+      "status": "BLOCKED",
+      "route": "REQUIRED_FIELD_RESOLUTION",
+      "condition": "BLOCKED",
+      "deterministic_test": "status == \"BLOCKED\"",
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "agent_count": 5,
+      "agent_agents": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "graph_trace": [
+        "context_builder",
+        "schema_analyzer",
+        "field_mapper",
+        "transformation_planner",
+        "validator",
+        "decision_agent",
+        "blocked_resolution",
+        "controlled_llm",
+        "explanation_audit"
+      ],
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION"
+      ],
+      "required_coverage": 0.0,
+      "required_targets": 1,
+      "required_targets_covered": 0,
+      "relationship_conflicts": 0,
+      "review_count": 1,
+      "validation_issue_codes": [
+        "SAMPLE_CONVERSION_FAILED"
+      ],
+      "mapping_statuses": {
+        "DIRECT_MAP": 1,
+        "TRANSFORM": 1,
+        "DEFAULT": 0,
+        "UNMAPPED": 0,
+        "REVIEW": 0
+      },
+      "score": 0.91,
+      "summary": "Sample conversion failed for required target field(s) contacts.id; correct the source values before migration.",
+      "audit_reference": "AUD-C73F6D62D54C",
+      "audit_record_found": true,
+      "llm_trace": {
+        "llm_used": false,
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "status": "not_configured",
+        "fallback_used": true,
+        "validation_status": "not_attempted"
+      },
+      "explanation_contains_route": true,
+      "explanation_prefix": "Sample conversion failed for required target field(s) contacts.id; correct the source values before migration. The deterministic workflow evaluated 2 target fields: 1 direct, 1 requiring transformation, 0 using defaults, 0 for review, and 0 optional unmapped. Required-field coverage is 0%; 0 destination relationship(s) could not be verified against source metadata. Sample conversion findings: Samp",
+      "input_schema_names": [
+        "Legacy CRM Export",
+        "New CRM"
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "duplicate_columns_rejected",
+      "http_status": 422,
+      "expected": 422,
+      "observed_error": true
+    },
+    {
+      "case": "unknown_relationship_endpoint_rejected",
+      "http_status": 422,
+      "expected": 422,
+      "observed_error": true
+    }
+  ],
+  "notes": [
+    "Backend started from clean git archive of 6a70681e9390c8b7a0c9784db7b9ed798716dcb5 with LLM_API_KEY unset.",
+    "No live provider call was authorized or executed; llm_trace is expected to show not_configured fallback."
+  ],
+  "health": {
+    "http_status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "scenarios_endpoint": {
+    "http_status": 200,
+    "ids": [
+      "simple-schema",
+      "naming-mismatch",
+      "relationship-mismatch"
+    ],
+    "names": [
+      "Simple schema",
+      "Naming mismatch",
+      "Relationship mismatch"
+    ]
+  },
+  "audit_endpoint_before": {
+    "http_status": 200,
+    "count": 0
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/p00_baseline_comparison.json">
+{
+  "phase": "P00",
+  "phase23_reference_tree": "C:\\Users\\ABHAY RABANIYOS\\AppData\\Local\\Temp\\p00-aa008-59efa99",
+  "candidate_tree": "C:\\Users\\ABHAY RABANIYOS\\AppData\\Local\\Temp\\p00-aa008-6a70681",
+  "phase23_cases": 9,
+  "candidate_cases": 9,
+  "identical_cases": 9,
+  "differing_cases": [],
+  "all_decisions_identical": true,
+  "scenario_ids": [
+    "simple-schema",
+    "naming-mismatch",
+    "relationship-mismatch"
+  ],
+  "case_decisions": {
+    "sample:01_direct_mapping.json": {
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 1.0,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 0,
+      "validation_issue_codes": []
+    },
+    "sample:02_aliases_and_transforms.json": {
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "CONFIGURED_TARGET_DEFAULT"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.835,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 0,
+      "validation_issue_codes": []
+    },
+    "sample:03_review_required_relationship.json": {
+      "status": "BLOCKED",
+      "route": "REQUIRED_FIELD_RESOLUTION",
+      "condition": "BLOCKED",
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "AMBIGUOUS_OR_UNSAFE_MAPPING_REQUIRES_HUMAN_REVIEW",
+        "REQUIRED_TARGET_REQUIRES_MAPPING_OR_DEFAULT",
+        "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.67,
+      "required_coverage": 0.5,
+      "relationship_conflicts": 1,
+      "validation_issue_codes": [
+        "REQUIRED_FIELD_UNRESOLVED",
+        "REQUIRED_FIELD_UNRESOLVED",
+        "SAMPLE_CONVERSION_FAILED",
+        "RELATIONSHIP_NOT_PRESERVED"
+      ]
+    },
+    "sample:04_review_required_relationship.json": {
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.92,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 1,
+      "validation_issue_codes": [
+        "RELATIONSHIP_NOT_PRESERVED"
+      ]
+    },
+    "sample:05_optional_conversion_failure_review.json": {
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "OPTIONAL_SAMPLE_CONVERSION_FAILURE_REQUIRES_REVIEW"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.91,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 0,
+      "validation_issue_codes": [
+        "SAMPLE_CONVERSION_FAILED"
+      ]
+    },
+    "sample:06_required_conversion_failure_blocked.json": {
+      "status": "BLOCKED",
+      "route": "REQUIRED_FIELD_RESOLUTION",
+      "condition": "BLOCKED",
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "REQUIRED_SAMPLE_CONVERSION_FAILURE_BLOCKS_MIGRATION"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.91,
+      "required_coverage": 0.0,
+      "relationship_conflicts": 0,
+      "validation_issue_codes": [
+        "SAMPLE_CONVERSION_FAILED"
+      ]
+    },
+    "seed:naming-mismatch": {
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "triggered_rules": [
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.847,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 0,
+      "validation_issue_codes": []
+    },
+    "seed:relationship-mismatch": {
+      "status": "REVIEW_REQUIRED",
+      "route": "HUMAN_REVIEW",
+      "condition": "REVIEW_REQUIRED",
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE",
+        "KNOWN_ALIAS_COMPATIBLE_TYPE",
+        "CONVERTIBLE_TYPE_REQUIRES_TRANSFORM",
+        "UNPRESERVED_RELATIONSHIP_REQUIRES_REVIEW"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 0.94,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 1,
+      "validation_issue_codes": [
+        "RELATIONSHIP_NOT_PRESERVED"
+      ]
+    },
+    "seed:simple-schema": {
+      "status": "READY",
+      "route": "READY_CONTINUE",
+      "condition": "READY",
+      "triggered_rules": [
+        "EXACT_NAME_COMPATIBLE_TYPE"
+      ],
+      "agent_sequence": [
+        "Schema Analyzer Agent",
+        "Field Mapping Agent",
+        "Transformation Agent",
+        "Validation Agent",
+        "Migration Decision Agent"
+      ],
+      "score": 1.0,
+      "required_coverage": 1.0,
+      "relationship_conflicts": 0,
+      "validation_issue_codes": []
+    }
+  },
+  "comparison_fields": [
+    "http_status",
+    "status",
+    "route",
+    "condition",
+    "deterministic_test",
+    "agent_sequence",
+    "graph_trace",
+    "triggered_rules",
+    "mappings",
+    "required_coverage",
+    "relationship_conflicts",
+    "validation_issue_codes",
+    "score",
+    "summary",
+    "llm_trace",
+    "explanation_has_route"
+  ],
+  "note": "Both trees were executed with TestClient under the same Python 3.12 environment and no LLM_API_KEY. Orphan explanation/audit identifiers are excluded from the comparison; deterministic decision fields are compared exactly."
+}
+</file>
+
+<file path="docs/phase-evidence/P00/api/ui_characterization.json">
+{
+  "phase": "P00",
+  "observed_at_utc": "2026-12-21T17:36:00Z",
+  "tested_commit": "6a70681e9390c8b7a0c9784db7b9ed798716dcb5",
+  "source_environment": "Clean git archive of pinned candidate (core.autocrlf=false), backend uvicorn 127.0.0.1:8000, frontend Vite 127.0.0.1:5173, LLM_API_KEY unset, isolated incognito Chromium profile.",
+  "screenshots": [
+    {"file": "ui/01_overview_desktop_1440x900.png", "viewport": "1440x900", "screen": "Overview (empty workspace)", "observed": "Hero, three zero-count summary cards, empty recent-cases panel."},
+    {"file": "ui/02_new_case_desktop_1440x900.png", "viewport": "1440x900", "screen": "New mapping case", "observed": "Seeded Simple schema selected; case name, scenario selector, upload control, JSON editor marked Valid format."},
+    {"file": "ui/03_ready_desktop_1440x900.png", "viewport": "1440x900", "screen": "READY recommendation", "observed": "Banner 'The mapping plan is ready for your review', pill READY FOR REVIEW, 100% mapping confidence, 100% required-field coverage, 0 items to review, three DIRECT MAPPING rows."},
+    {"file": "ui/04_ready_advanced_audit_desktop.png", "viewport": "1440x900 full page", "screen": "Advanced & Audit (READY run)", "observed": "Route READY_CONTINUE, Controlled LLM Not used (not_configured / not_attempted), five agent cards, 9-node graph trace, recorded runs list."},
+    {"file": "ui/05_review_required_desktop_1440x900.png", "viewport": "1440x900", "screen": "REVIEW_REQUIRED recommendation", "observed": "Banner 'Human review is required before use', pill Needs human review, Relationship mismatch case, 1 issue (RELATIONSHIP_NOT_PRESERVED)."},
+    {"file": "ui/06_blocked_desktop_1440x900.png", "viewport": "1440x900", "screen": "BLOCKED recommendation", "observed": "Banner 'Resolve required fields before migration', pill Resolve required fields, Required conversion blocked case, 0% required-field coverage, Resolve source fields button."},
+    {"file": "ui/07_blocked_tablet_768x1024.png", "viewport": "768x1024", "screen": "BLOCKED recommendation", "observed": "Layout renders without horizontal overflow (scrollWidth 753, innerWidth 768)."},
+    {"file": "ui/08_blocked_mobile_390x844.png", "viewport": "390x844", "screen": "BLOCKED recommendation", "observed": "Sidebar collapses to icon bar, but recommendation table overflows horizontally (scrollWidth 662 vs innerWidth 390). Logged as nonblocking gap GAP-P00-01."},
+    {"file": "ui/09_invalid_json_error_desktop_1440x900.png", "viewport": "1440x900", "screen": "New case invalid JSON error", "observed": "Error banner 'Unable to continue. Correct the JSON input before running the analysis.', state 'Needs correction', Generate button disabled."}
+  ],
+  "ui_checks": {
+    "ready": {
+      "banner": "The mapping plan is ready for your review",
+      "status_pill": "READY FOR REVIEW",
+      "required_coverage": "100%",
+      "mapping_confidence": "100%",
+      "advanced_route": "READY_CONTINUE",
+      "controlled_llm": "Not used",
+      "llm_status": "not_configured",
+      "llm_validation": "not_attempted",
+      "agent_cards": ["Schema Analyzer Agent", "Field Mapping Agent", "Transformation Agent", "Validation Agent", "Migration Decision Agent"],
+      "graph_trace_length": 9
+    },
+    "review_required": {
+      "banner": "Human review is required before use",
+      "status_pill": "Needs human review",
+      "case_name": "Relationship mismatch case",
+      "issue_count": 1
+    },
+    "blocked": {
+      "banner": "Resolve required fields before migration",
+      "status_pill": "Resolve required fields",
+      "case_name": "Required conversion blocked case",
+      "input_source": "ui_test_samples/06_required_conversion_failure_blocked.json loaded into the JSON editor",
+      "required_coverage": "0%"
+    },
+    "invalid_json": {
+      "input": "{not-json",
+      "error_banner": "Unable to continue. Correct the JSON input before running the analysis.",
+      "input_state": "Needs correction",
+      "generate_disabled": true
+    },
+    "browser_local_storage": {
+      "key": "crm-migration-recent-cases",
+      "present": true,
+      "count": 3,
+      "records": [
+        {"caseName": "Required conversion blocked case", "status": "BLOCKED", "reviewStatus": "Pending"},
+        {"caseName": "Relationship mismatch case", "status": "REVIEW_REQUIRED", "reviewStatus": "Pending"},
+        {"caseName": "Simple schema case", "status": "READY", "reviewStatus": "Pending"}
+      ],
+      "note": "Cases and review decisions are stored only in browser localStorage; no durable server persistence."
+    },
+    "viewport_overflow": {
+      "desktop_1440x900": "no horizontal overflow observed",
+      "tablet_768x1024": {"innerWidth": 768, "scrollWidth": 753},
+      "mobile_390x844": {"innerWidth": 390, "scrollWidth": 662, "observation": "horizontal overflow in recommendation table"}
+    },
+    "console": "Only Vite connection and React DevTools development messages; no page errors captured.",
+    "live_provider": "NOT_RUN — no authorized LLM_API_KEY; all runs used deterministic not_configured fallback."
+  }
+}
+</file>
+
+<file path="docs/phase-evidence/P00/logs/pip-freeze.txt">
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+distro==1.9.0
+fastapi==0.115.14
+h11==0.16.0
+httpcore==1.0.9
+httpcore2==2.18.1
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.18.1
+idna==3.22
+iniconfig==2.3.1
+jsonpatch==1.49
+jsonpointer==3.12
+langchain-core==1.9.6
+langchain-protocol==0.0.22
+langgraph==1.3.5
+langgraph-checkpoint==4.4.1
+langgraph-prebuilt==1.2.0
+langgraph-sdk==0.4.17
+langsmith==0.18.1
+meteorjson==3.13.0
+ormsgpack==1.13.1
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.9.2
+pydantic_core==2.23.4
+Pygments==2.21.0
+pytest==8.4.2
+python-dotenv==1.2.4
+PyYAML==6.0.5
+requests==2.34.2
+requests-toolbelt==1.0.0
+sniffio==1.3.1
+starlette==0.46.2
+tenacity==9.2.1
+truststore==0.10.5
+typing_extensions==4.16.0
+urllib3==2.8.1
+uuid_utils==1.3.0
+uvicorn==0.34.3
+watchfiles==1.3.0
+websockets==17.4
+xxhash==4.1.0
+zstandard==0.26.0
+</file>
+
+<file path="docs/phase-evidence/P00/scripts/p00_api_characterize.py">
+"""P00 characterization of the inherited AA008 API.
+
+Runs the seeded scenarios and the ui_test_samples request files against a live
+backend started from the pinned AA008 candidate and writes a JSON evidence file.
+No source code is changed. No external writes are performed.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = "http://127.0.0.1:8000"
+OUT = Path(__file__).resolve().parents[1] / "api" / "p00_api_runs.json"
+SAMPLES = Path(__file__).resolve().parents[1] / "api" / "requests"
+
+
+def request_json(method: str, path: str, body: dict | None = None):
+    data = None
+    headers = {"Accept": "application/json"}
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(BASE + path, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return response.status, json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        raw = error.read().decode("utf-8", errors="replace")
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            payload = raw
+        return error.code, payload
+
+
+def summarize(name: str, request: dict, response_status: int, result: dict, audit_match: bool):
+    validation = result.get("validation", {})
+    trace = result.get("llm_trace", {})
+    return {
+        "case": name,
+        "http_status": response_status,
+        "status": result.get("status"),
+        "route": result.get("route", {}).get("route_name"),
+        "condition": result.get("route", {}).get("condition_name"),
+        "deterministic_test": result.get("route", {}).get("deterministic_test"),
+        "agent_sequence": result.get("agent_sequence"),
+        "agent_count": len(result.get("agent_outputs", [])),
+        "agent_agents": [item.get("agent") for item in result.get("agent_outputs", [])],
+        "graph_trace": result.get("graph_trace"),
+        "triggered_rules": result.get("triggered_rules"),
+        "required_coverage": validation.get("required_coverage"),
+        "required_targets": validation.get("required_targets"),
+        "required_targets_covered": validation.get("required_targets_covered"),
+        "relationship_conflicts": validation.get("relationship_conflicts"),
+        "review_count": validation.get("review_count"),
+        "validation_issue_codes": [issue.get("code") for issue in validation.get("issues", [])],
+        "mapping_statuses": {
+            status: sum(1 for mapping in result.get("mappings", []) if mapping.get("status") == status)
+            for status in ("DIRECT_MAP", "TRANSFORM", "DEFAULT", "UNMAPPED", "REVIEW")
+        },
+        "score": result.get("score"),
+        "summary": result.get("summary"),
+        "audit_reference": result.get("audit_reference"),
+        "audit_record_found": audit_match,
+        "llm_trace": trace,
+        "explanation_contains_route": f"Selected route: {result.get('route', {}).get('route_name')}" in result.get("explanation", ""),
+        "explanation_prefix": (result.get("explanation") or "")[:400],
+        "input_schema_names": [
+            request.get("source_schema", {}).get("name"),
+            request.get("destination_schema", {}).get("name"),
+        ],
+    }
+
+
+def main() -> int:
+    evidence = {
+        "phase": "P00",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "base_url": BASE,
+        "runs": [],
+        "negative_cases": [],
+        "notes": [
+            "Backend started from clean git archive of 6a70681e9390c8b7a0c9784db7b9ed798716dcb5 with LLM_API_KEY unset.",
+            "No live provider call was authorized or executed; llm_trace is expected to show not_configured fallback.",
+        ],
+    }
+
+    health_status, health_body = request_json("GET", "/health")
+    evidence["health"] = {"http_status": health_status, "body": health_body}
+
+    scenario_status, scenarios = request_json("GET", "/api/scenarios")
+    evidence["scenarios_endpoint"] = {
+        "http_status": scenario_status,
+        "ids": [item["id"] for item in scenarios],
+        "names": [item["name"] for item in scenarios],
+    }
+
+    audit_status, audit_before = request_json("GET", "/api/audit")
+    evidence["audit_endpoint_before"] = {
+        "http_status": audit_status,
+        "count": len(audit_before) if isinstance(audit_before, list) else None,
+    }
+
+    for scenario in scenarios:
+        status, result = request_json("POST", "/api/migrations/analyze", scenario["request"])
+        audit_match = False
+        if status == 200:
+            _, audit_items = request_json("GET", "/api/audit")
+            audit_match = any(
+                item.get("workflow_id") == result.get("workflow_id")
+                and item.get("audit_reference") == result.get("audit_reference")
+                for item in audit_items
+            )
+        summary = summarize(f"seed:{scenario['id']}", scenario["request"], status, result, audit_match)
+        evidence["runs"].append(summary)
+
+    sample_dir = SAMPLES
+    for path in sorted(sample_dir.glob("*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        status, result = request_json("POST", "/api/migrations/analyze", payload)
+        audit_match = False
+        if status == 200:
+            _, audit_items = request_json("GET", "/api/audit")
+            audit_match = any(
+                item.get("workflow_id") == result.get("workflow_id")
+                and item.get("audit_reference") == result.get("audit_reference")
+                for item in audit_items
+            )
+        evidence["runs"].append(summarize(f"sample:{path.name}", payload, status, result, audit_match))
+
+    # Negative input validation case: duplicate column names must be rejected.
+    bad = {
+        "source_schema": {
+            "name": "source",
+            "tables": [{"name": "contacts", "columns": [{"name": "id"}, {"name": "ID"}]}],
+        },
+        "destination_schema": {
+            "name": "target",
+            "tables": [{"name": "contacts", "columns": [{"name": "id"}]}],
+        },
+    }
+    bad_status, bad_result = request_json("POST", "/api/migrations/analyze", bad)
+    evidence["negative_cases"].append(
+        {
+            "case": "duplicate_columns_rejected",
+            "http_status": bad_status,
+            "expected": 422,
+            "observed_error": bool(bad_result),
+        }
+    )
+
+    # Negative input validation case: malformed relationship endpoint must be rejected.
+    bad_rel = {
+        "source_schema": {
+            "name": "source",
+            "tables": [{"name": "contacts", "columns": [{"name": "id"}]}],
+        },
+        "destination_schema": {
+            "name": "target",
+            "tables": [{"name": "contacts", "columns": [{"name": "id"}, {"name": "account_id"}]}],
+            "relationships": [
+                {
+                    "name": "contact_account",
+                    "source_table": "contacts",
+                    "source_field": "account_id",
+                    "target_table": "accounts",
+                    "target_field": "id",
+                }
+            ],
+        },
+    }
+    bad_rel_status, bad_rel_result = request_json("POST", "/api/migrations/analyze", bad_rel)
+    evidence["negative_cases"].append(
+        {
+            "case": "unknown_relationship_endpoint_rejected",
+            "http_status": bad_rel_status,
+            "expected": 422,
+            "observed_error": bool(bad_rel_result),
+        }
+    )
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(evidence, indent=2), encoding="utf-8")
+
+    print(f"health={health_status} scenarios={len(scenarios)}")
+    for run in evidence["runs"]:
+        print(
+            f"{run['case']:<55} http={run['http_status']} status={run['status']:<15} "
+            f"route={run['route']:<24} agents={run['agent_count']} "
+            f"audit={run['audit_record_found']} llm={run['llm_trace'].get('status')} "
+            f"fallback={run['llm_trace'].get('fallback_used')}"
+        )
+    for item in evidence["negative_cases"]:
+        print(item)
+    print(f"wrote {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+</file>
+
+<file path="docs/phase-evidence/P00/scripts/p00_compare_baseline.py">
+"""Run the inherited API decision surface for one clean AA008 tree.
+
+Usage: python p00_compare_baseline.py <tree-root> <output.json>
+
+The script imports the backend package from the given tree, calls the API via
+TestClient, and records only deterministic decision fields. It sets no provider
+key and does not perform external writes.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def main() -> int:
+    root = Path(sys.argv[1]).resolve()
+    out = Path(sys.argv[2]).resolve()
+    backend = root / "backend"
+    sys.path.insert(0, str(backend))
+    os.chdir(backend)
+    for key in ("LLM_API_KEY", "LLM_PROVIDER", "LLM_MODEL", "LLM_API_BASE"):
+        os.environ.pop(key, None)
+
+    from fastapi.testclient import TestClient  # noqa: E402
+    from app.main import app  # noqa: E402
+    from app.services.orchestrators import migration_orchestrator  # noqa: E402
+
+    client = TestClient(app)
+
+    def summarize(payload: dict) -> dict:
+        response = client.post("/api/migrations/analyze", json=payload)
+        result = response.json()
+        return {
+            "http_status": response.status_code,
+            "status": result.get("status"),
+            "route": result.get("route", {}).get("route_name"),
+            "condition": result.get("route", {}).get("condition_name"),
+            "deterministic_test": result.get("route", {}).get("deterministic_test"),
+            "agent_sequence": result.get("agent_sequence"),
+            "graph_trace": result.get("graph_trace"),
+            "triggered_rules": result.get("triggered_rules"),
+            "mappings": [
+                {
+                    "source_field": item.get("source_field"),
+                    "target_field": item.get("target_field"),
+                    "status": item.get("status"),
+                    "confidence": item.get("confidence"),
+                    "transformation": item.get("transformation"),
+                    "default_value": item.get("default_value"),
+                }
+                for item in result.get("mappings", [])
+            ],
+            "required_coverage": result.get("validation", {}).get("required_coverage"),
+            "relationship_conflicts": result.get("validation", {}).get("relationship_conflicts"),
+            "validation_issue_codes": [
+                issue.get("code") for issue in result.get("validation", {}).get("issues", [])
+            ],
+            "score": result.get("score"),
+            "summary": result.get("summary"),
+            "llm_trace": result.get("llm_trace"),
+            "explanation_has_route": f"Selected route: {result.get('route', {}).get('route_name')}"
+            in (result.get("explanation") or ""),
+        }
+
+    cases: dict[str, dict] = {}
+    scenarios = client.get("/api/scenarios").json()
+    for scenario in scenarios:
+        cases[f"seed:{scenario['id']}"] = summarize(scenario["request"])
+    sample_dir = root / "ui_test_samples"
+    for path in sorted(sample_dir.glob("*.json")):
+        cases[f"sample:{path.name}"] = summarize(
+            json.loads(path.read_text(encoding="utf-8"))
+        )
+
+    output = {
+        "tree": str(root),
+        "cases": cases,
+        "scenario_ids": [scenario["id"] for scenario in scenarios],
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(output, indent=2), encoding="utf-8")
+    print(f"{root.name}: {len(cases)} cases -> {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</file>
+
+<file path="docs/phase-evidence/P00/scripts/p00_source_manifest.py">
+"""Build the P00 source manifest and provenance comparison.
+
+Compares:
+  - Set 01 archive inventory (relative path, bytes, sha256)
+  - raw Git blobs of candidate 6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+  - clean `git archive` export made with core.autocrlf=false
+  - local HEAD tree
+  - Phase 2.3 regression reference 59efa996d47ada21d2348636c967cc1f780ae8ca
+and records which candidate files are inside the fresh Repomix snapshot.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+EVIDENCE = ROOT / "docs" / "phase-evidence" / "P00"
+CANDIDATE = "6a70681e9390c8b7a0c9784db7b9ed798716dcb5"
+PHASE23 = "59efa996d47ada21d2348636c967cc1f780ae8ca"
+INVENTORY = (
+    ROOT
+    / "P001"
+    / "Project_26_EDMTIP_Set01_Product_Bible_v1.0.1"
+    / "Project_26_EDMTIP_Set01_Product_Bible_v1.0.1"
+    / "AA008_Source_File_Inventory.csv"
+)
+CLEAN_EXPORT = Path(tempfile.gettempdir()) / "p00-aa008-6a70681"
+REPOMIX = EVIDENCE / "repomix" / "repomix-output.xml"
+
+
+def git(*args: str) -> bytes:
+    return subprocess.run(
+        ["git", *args], cwd=ROOT, check=True, capture_output=True
+    ).stdout
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    return sha256_bytes(path.read_bytes())
+
+
+def main() -> int:
+    rows = list(csv.DictReader(INVENTORY.open(encoding="utf-8")))
+    inv = {row["source_relative_path"]: row for row in rows}
+
+    tree_entries = git("ls-tree", "-r", "--full-tree", CANDIDATE).decode().splitlines()
+    git_paths: dict[str, dict[str, str]] = {}
+    for line in tree_entries:
+        meta, path = line.split("\t", 1)
+        mode, kind, obj = meta.split()
+        blob = git("cat-file", "blob", obj)
+        git_paths[path] = {
+            "mode": mode,
+            "type": kind,
+            "blob_sha1": obj,
+            "bytes": str(len(blob)),
+            "sha256": sha256_bytes(blob),
+        }
+
+    export_mismatches = []
+    for rel in sorted(git_paths):
+        export_path = CLEAN_EXPORT / rel
+        if not export_path.exists():
+            export_mismatches.append({"path": rel, "reason": "missing_export"})
+            continue
+        if sha256_file(export_path) != git_paths[rel]["sha256"]:
+            export_mismatches.append({"path": rel, "reason": "export_sha256_mismatch"})
+
+    inventory_mismatches = []
+    for rel, row in sorted(inv.items()):
+        info = git_paths.get(rel)
+        if info is None:
+            inventory_mismatches.append({"path": rel, "reason": "missing_in_git"})
+            continue
+        if info["sha256"] != row["sha256"] or info["bytes"] != row["bytes"]:
+            inventory_mismatches.append(
+                {
+                    "path": rel,
+                    "reason": "inventory_vs_git_blob_mismatch",
+                    "inventory_sha256": row["sha256"],
+                    "git_sha256": info["sha256"],
+                }
+            )
+
+    head_tree = git("ls-tree", "-r", "--name-only", "HEAD").decode().splitlines()
+    candidate_set = set(git_paths)
+    head_set = set(head_tree)
+    head_only = sorted(head_set - candidate_set)
+    candidate_only = sorted(candidate_set - head_set)
+
+    # Compare HEAD worktree content for changed tracked candidate files.
+    head_changed = []
+    for rel in sorted(candidate_set & head_set):
+        head_blob = git("show", f"HEAD:{rel}")
+        if sha256_bytes(head_blob) != git_paths[rel]["sha256"]:
+            head_changed.append(rel)
+
+    phase23_diff = git("diff", "--name-status", PHASE23, CANDIDATE).decode().splitlines()
+    phase23_stat = git("diff", "--stat", PHASE23, CANDIDATE).decode().strip()
+    between = git("log", "--oneline", "--reverse", f"{PHASE23}..{CANDIDATE}").decode().splitlines()
+
+    repomix_text = REPOMIX.read_text(encoding="utf-8")
+    repomix_paths = set(re.findall(r'<file path="([^"]+)"', repomix_text))
+    repomix_hash = sha256_file(REPOMIX)
+
+    def rationale(rel: str) -> str:
+        if rel in repomix_paths:
+            return "included: sanitized bounded P00 source context"
+        if rel == "repomix-output.xml":
+            return "excluded: historical nested snapshot from Phase 2.3 package"
+        if rel == "project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf":
+            return "excluded: binary PDF guide (not text context)"
+        if rel == "frontend/package-lock.json":
+            return "excluded: dependency lockfile (default Repomix lockfile exclusion); verified separately by SHA and npm ci"
+        return "excluded: not matched by P00 include set"
+
+    manifest_path = EVIDENCE / "source" / "AA008_source_manifest.csv"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    with manifest_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            [
+                "source_relative_path",
+                "bytes",
+                "sha256",
+                "git_mode",
+                "git_blob_sha1",
+                "inventory_match",
+                "clean_export_match",
+                "repomix_included",
+                "repomix_rationale",
+                "tested_commit",
+            ]
+        )
+        for rel in sorted(git_paths):
+            info = git_paths[rel]
+            inv_match = rel in inv and inv[rel]["sha256"] == info["sha256"] and inv[rel]["bytes"] == info["bytes"]
+            export_ok = not any(item["path"] == rel for item in export_mismatches)
+            writer.writerow(
+                [
+                    rel,
+                    info["bytes"],
+                    info["sha256"],
+                    info["mode"],
+                    info["blob_sha1"],
+                    str(inv_match).lower(),
+                    str(export_ok).lower(),
+                    str(rel in repomix_paths).lower(),
+                    rationale(rel),
+                    CANDIDATE,
+                ]
+            )
+
+    comparison = {
+        "phase": "P00",
+        "source_repository": "https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence",
+        "candidate_commit": CANDIDATE,
+        "candidate_tree": git("rev-parse", f"{CANDIDATE}^{{tree}}").decode().strip(),
+        "phase23_reference_commit": PHASE23,
+        "phase23_reference_tree": git("rev-parse", f"{PHASE23}^{{tree}}").decode().strip(),
+        "local_head_commit": git("rev-parse", "HEAD").decode().strip(),
+        "local_head_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
+        "inventory": {
+            "path": str(INVENTORY.relative_to(ROOT)).replace("\\", "/"),
+            "rows": len(rows),
+            "candidate_git_files": len(git_paths),
+            "missing_from_git": sorted(set(inv) - candidate_set),
+            "extra_in_git": sorted(candidate_set - set(inv)),
+            "mismatches": inventory_mismatches,
+            "raw_git_blob_match": len(inventory_mismatches) == 0,
+        },
+        "clean_export_core_autocrlf_false": {
+            "path": str(CLEAN_EXPORT),
+            "files": len(git_paths),
+            "mismatches": export_mismatches,
+            "match": len(export_mismatches) == 0,
+        },
+        "git_modes": sorted({info["mode"] for info in git_paths.values()}),
+        "non_regular_mode_entries": [
+            rel for rel, info in git_paths.items() if info["mode"] != "100644"
+        ],
+        "license_files": [
+            rel for rel in git_paths if "license" in rel.lower() or "copying" in rel.lower()
+        ],
+        "zip_comment_or_git_metadata": {
+            "observed": "Git commit subject and author recorded; no Git notes. Supplied ZIP file is not present in this workspace, so archive SHA-256 and ZIP comment were not independently recomputed; Set 01 inventory SHA-256 was the comparison input.",
+            "commit_subject": git("show", "-s", "--format=%s", CANDIDATE).decode().strip(),
+            "commit_author_date": git("show", "-s", "--format=%an%n%aI", CANDIDATE).decode().strip(),
+        },
+        "local_head_delta_vs_candidate": {
+            "removed": candidate_only,
+            "added": head_only,
+            "modified": head_changed,
+        },
+        "phase23_reference_delta": {
+            "commits": between,
+            "name_status": phase23_diff,
+            "stat": phase23_stat,
+        },
+        "repomix": {
+            "path": str(REPOMIX.relative_to(ROOT)).replace("\\", "/"),
+            "sha256": repomix_hash,
+            "included_files": len(repomix_paths),
+            "candidate_files": len(git_paths),
+            "excluded_files": sorted(candidate_set - repomix_paths),
+            "security_check": "No suspicious files detected (Repomix 1.19.0 output)",
+        },
+        "crlf_note": "The workspace checkout has core.autocrlf=true, so a default git archive produced CRLF bytes for 41 text files. Setting core.autocrlf=false produced byte-identical LF files matching all 49 Set 01 inventory hashes.",
+    }
+    out = EVIDENCE / "source" / "source_comparison.json"
+    out.write_text(json.dumps(comparison, indent=2), encoding="utf-8")
+
+    print(json.dumps({
+        "inventory_rows": len(rows),
+        "candidate_files": len(git_paths),
+        "inventory_mismatches": inventory_mismatches,
+        "export_mismatches": export_mismatches,
+        "modes": comparison["git_modes"],
+        "license_files": comparison["license_files"],
+        "head_removed": candidate_only,
+        "head_modified": head_changed,
+        "phase23_commits": between,
+        "phase23_name_status": phase23_diff,
+        "repomix_included": len(repomix_paths),
+        "repomix_sha256": repomix_hash,
+    }, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</file>
+
+<file path="docs/phase-evidence/P00/source/AA008_source_manifest.csv">
+source_relative_path,bytes,sha256,git_mode,git_blob_sha1,inventory_match,clean_export_match,repomix_included,repomix_rationale,tested_commit
+.env.example,126,b085662ffd0fa44f06a1916ab98650f0ee837b1bc98ea0b470fb2107b5b3437c,100644,0ec1ec3ae30e6b7af72d7b82315c79748c293147,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+.gitignore,393,e7ab0f9b0f9a7220e16568b54f06e324d8ce0f34deb2f0c9925bb129d9a6b5de,100644,de8b50dc9bd2f80a9a964caaba09b879579b93d8,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md,8939,aca7c1f376aefd1f0938a24f5aead7b79acd6ea5e7d10c79af5e5ead25d4ec14,100644,84148a9a90480d75abe92c0885479f264be608d6,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+README.md,11995,61bc395ce16746f2013791961bdaa3c7e63b84981096a67cbad153853c8c764c,100644,3af7721f44659fb3e0e69f1dfbbc34aefdfe5600,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/.dockerignore,51,4304fc1fc23bf645f61d965b92cb74c1c495a2c4c10bbb4d4b2efc385d6f92ab,100644,804e8d874e95520a30acdbcd57c9620e0933423e,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/Dockerfile,266,9e714b27b99f21e957acdb459750ccbd23e1f42109f64ad78f789d77f2f84708,100644,df0a13ed5cd3b2f112a35dedb4cbfbace1894464,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/data/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/data/scenarios.py,5268,a2a16f30116be9c9b7e8bd74ebdcd28b8d00181e44ad380d17499d1305e737b4,100644,92394d8348a3475de3acfc1ba33e0934d04d9f56,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/main.py,706,e4261a0f8026c93fd2fab0b9066fc0ba2f0ebfc4949294de907fe1cfa7b372d0,100644,b9f8d3bdd3d17ad76a1f247568557ee02f8bcf59,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/models/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/models/schemas.py,7862,fac9d21d5cb983262bdf02c7043779fac34c45013e6abf8b3c2675e18d03d833,100644,d63e681e3cc0f32340c98b7e85d01a4496e9b0ab,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/routes/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/routes/migration_routes.py,666,f6fd2dbe6432b212e97e3f9b4558bc4f4f7a131dc93faa8dc2ab62b4b3cc5a93,100644,7259fd892aad1f7d7dee9b0add31f6caff027cf7,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/agents/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/agents/decision_agent.py,3294,104dc8620b924d7b3054f80cdf5dc508b4174a170f0c95d71d0ec8cfae5b8410,100644,fd87cbf1ce150b6e0c7bcc7ad045fb44a2c33ce6,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/agents/field_mapper.py,6709,fd2fd316e3e65684ec4b7a1d31aac00fad917eb7aec51cbed8c10dbfb73e6113,100644,9898cec3da4f9a3a468fb7b6d93c85023d7dadbc,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/agents/schema_analyzer.py,2473,cc62f98644f7ed899873b83b192c8f4064b2e6d8b16c46a1e3937acd7e347703,100644,0dce789279e7456538cdebe0842bf76565d83e2a,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/agents/transformation_planner.py,5282,3acc3e51619b0af686fd0c1b05141899b2c1f2b4fcf09c558019edeb606728c6,100644,487ecf8525b2911154e8ff19449b30090047915e,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/agents/validator.py,5986,5003c9f4d2a2f505ce8b05b6c9ca886d49dc330774a211c8095a79ae342c148e,100644,ce0907dc0e4d4672ef1fd3087b72af09b6688597,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/llm_service.py,6938,a7802137d9f89bbaa4e6adf2b722c47d49bd3dd6a1cb55699eb331531196a96a,100644,339528b5a365f345497027c83bbce419efa40771,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/orchestrators/__init__.py,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,100644,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/app/services/orchestrators/migration_orchestrator.py,24667,951d5556613ceb023a6ef608a923f335b9d43ecc4c21f17c7c7b4a6e0fc499b9,100644,09db78b0353b5c3d1e35c60fb3ea2b40ef6216cc,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/requirements.txt,127,de745f46d135cbd0d3ca549921d4eed1fa8222fc355aab8b2f43bbb049f4eda3,100644,1728bf2f5e5afb82785e333f52a190f2bfd20338,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/tests/test_llm_service.py,6726,a8f53936f91b15002d084e8c2bf97aae14a39be3ca509103cbb9095bd0566cf5,100644,1c180ab9680bf376b154a4a57f24949606939a22,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+backend/tests/test_migration_workflow.py,21718,5fc0e7c06fa5d436792c484a4391c5e87c3c10bd20c8977aeeae0840630f64c2,100644,9ff83863cc3b7a33e068ac1ca44c3fa2a0c2e2c8,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+docker-compose.yml,969,6e44106a69b5cbf97d70b7e1f296eade361a5b49e257204a87cf4fa319ccba7a,100644,d1447ccb2dc213b31e0d7661a2469cf12a00bd90,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/.dockerignore,35,d723381e642bad935f5f683dfbbc99b58ae455dc690d93f87b9521e76689950a,100644,660e523fd0eb403325dec36abf6edf2972508ad2,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/Dockerfile,266,2fbad04b432d19f4bb2669bfc0165884d45ed428b03957e1a0c28a163fd7cf67,100644,f992ad62d7a5ad1398cd71b9040bd7bb64610900,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/index.html,383,454fcaf92b035a2fc01a68d76ca3641fbe2082c4abc916272a579710856833aa,100644,b81ff0891729e8ffe924ccbe814b3af078bf71b5,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/package-lock.json,40880,2c71eeb1642f77c29bb19bd065576777b55f93cc5e251d478bbd9ddb8d708154,100644,db53644f8bbf2756507e66c0ba413b078694266c,true,true,false,excluded: dependency lockfile (default Repomix lockfile exclusion); verified separately by SHA and npm ci,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/package.json,500,711e7452ee8df9e77031ecdfe4a4a775f8e06e86c7979a34b6c5c184a6d2a64e,100644,b42b0aa9219f2eafa4b5825136cef45bf8aef7bb,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/src/App.tsx,35413,ed0a5bd7f114ce546db324d353adda062401e6361b1f24b168dc9f51c092fdda,100644,59a95ee3580930a78d0043bf024f6fab87681b06,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/src/api.ts,5430,ef3363fc79b89d151ffac95a4349b53d265dc2fd9bf2930990a932aecd5fbfd5,100644,288e1222a61d40fb00d5b3e139215d3c1f351a17,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/src/main.tsx,238,240903a71d5933c9b6910e054295ec4551c18803cd024ad6ef6d52134d96202a,100644,8f7da6f6e34bbc6fc2c671ac2607f5480c83cdda,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/src/styles.css,22009,3673eeeb67cfbb7c65dbc240a5e9614c7b95e38edf22e22a62e5695ddaaf9e50,100644,4ac91e9bc0a6afcb0dd1c9f7659c9cc7b48075ee,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/src/vite-env.d.ts,38,65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5,100644,11f02fe2a0061d6e6e1f271b21da95423b448b32,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/tsconfig.json,408,a9a24c6e296d3bee7c123ad856b43d77d1790bcd52922a3b85964ce014ffb7f3,100644,e84f2af3e7884f63ed5ffb0d052194ebe00adf9f,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+frontend/vite.config.ts,133,d1bf20324809996534f30069114a1c15784969e2f090cb36f871d688dde2ca9f,100644,56f7628070385d4d234e42cf0ac9fe0f1fecc3ad,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf,107078,f79321db64114d999de3d48386aae2c6ca0ad1812ff249c1b543c1ba1475ce06,100644,a43102027ae9683352735286c65439656c192b25,true,true,false,excluded: binary PDF guide (not text context),6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+repomix-output.xml,236991,0f864fd3f6cd992afb7a8eab58157a5067a77f81515df68c562807e3aa695361,100644,d63561ddd3b753e8dfcb0481a6f0378c0fe8edfa,true,true,false,excluded: historical nested snapshot from Phase 2.3 package,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/01_direct_mapping.json,3107,af056c5e21c4ec6cea18f8cf1aa0958ad66051f393a16237d6a959ea2871936d,100644,0e749c29edf14278b32fde79c863017b1b40fa05,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/02_aliases_and_transforms.json,1776,49788f342dc24ec86f8478dfd29e6f84e334e333baa1346f847453e25f08f472,100644,b52a08f7030487240dbd0e35ddf54f6c2fc0ff5c,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/03_review_required_relationship.json,2966,097b04d62f099320c996ae8ff759e8c71f4818ea653af5d926b4290120c0edac,100644,bad2fd53b4a91223a0afa097c58fa61fc41d4289,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/04_review_required_relationship.json,2908,ae706ec25ce3b002e422f69dd5ae57a7f2d2675484d265b144d8a71fc4ef5501,100644,bcd3de84cd5332003ebba47bc563011f4967e3bd,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/05_optional_conversion_failure_review.json,906,0558bfa97e2d63a45fc8130c6389a9a8b4484b230cf6fb41b098a5546fc9a2da,100644,8294e47ba358d11a3c3d3c2a3133893874e54b06,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/06_required_conversion_failure_blocked.json,967,acebe19af5d7df2666563e124db982cd11902588520edc213e63883848ec8ff4,100644,29dda1f08e803731abc626d43ad37367acabd33b,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+ui_test_samples/README.md,1557,4af09561a9653a3935b5c278c2f8862bc51b90c3ee75120665871a05343732bd,100644,b264dc66db2cb42aff286de73df55072d074a9ef,true,true,true,included: sanitized bounded P00 source context,6a70681e9390c8b7a0c9784db7b9ed798716dcb5
+</file>
+
+<file path="docs/phase-evidence/P00/source/instructions_sha256.txt">
+9b21259047ce49851319255268ba815f671729972f9de1eab601862ecb6fb277  P001/Project_26_EDMTIP_Revision_Manifest_v1.0.1.md
+83f3c59be65fb6d9c2ba686a672f0ee6f5f9bce2c446c0d07f2544fd366265ce  P001/Project_26_EDMTIP_Requirement_Coverage_Report_v1.0.1.csv
+6bab280ed09887f604f43a259cd21a5bbca20c967f779b6eb2106a1332494120  P001/Project_26_EDMTIP_Interactive_Application_Simulation_v1.1.html
+45fd2b51756a8c97999690fda1a0cfa1726c01577eae9ff05116b5f3c7671463  P001/Project_26_EDMTIP_Set01_Product_Bible_v1.0.1/Project_26_EDMTIP_Set01_Product_Bible_v1.0.1/SHA256SUMS
+92ccede3219a2ae17b3f5d4c7c643d151f2123d4a2de6a0c8de4d95f5a997b51  P001/Project_26_EDMTIP_Set02_Feeder_Documents_v1.0.1/Project_26_EDMTIP_Set02_Feeder_Documents_v1.0.1/SHA256SUMS
+78a57ba46e178573169f9fbbc9cc4a0c10925bcc96b7c7808d571c619e6efe31  P001/Project_26_EDMTIP_Set03_Engineering_Guardrails_v1.0.1/Project_26_EDMTIP_Set03_Engineering_Guardrails_v1.0.1/SHA256SUMS
+713417a9c64ff56b6da2f8bab163a37ceb72ffb93e1f984d24ce36923451a314  P001/Project_26_EDMTIP_Set04_Execution_Validation_v1.0.1/Project_26_EDMTIP_Set04_Execution_Validation_v1.0.1/SHA256SUMS
+</file>
+
+<file path="docs/phase-evidence/P00/source/source_comparison.json">
+{
+  "phase": "P00",
+  "source_repository": "https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence",
+  "candidate_commit": "6a70681e9390c8b7a0c9784db7b9ed798716dcb5",
+  "candidate_tree": "4548fbfe1b23427eb77a0a58df74aba830d8ec6b",
+  "phase23_reference_commit": "59efa996d47ada21d2348636c967cc1f780ae8ca",
+  "phase23_reference_tree": "72e3dec9d5830fb25863d7999063db1eb7e2efea",
+  "local_head_commit": "cf78e1d14b0a68a57a32fe0d0de911b37e407d2d",
+  "local_head_tree": "e2c1d63adf907a5961fd9256afd3f851dc5a3a2d",
+  "inventory": {
+    "path": "P001/Project_26_EDMTIP_Set01_Product_Bible_v1.0.1/Project_26_EDMTIP_Set01_Product_Bible_v1.0.1/AA008_Source_File_Inventory.csv",
+    "rows": 49,
+    "candidate_git_files": 49,
+    "missing_from_git": [],
+    "extra_in_git": [],
+    "mismatches": [],
+    "raw_git_blob_match": true
+  },
+  "clean_export_core_autocrlf_false": {
+    "path": "C:\\Users\\ABHAYR~1\\AppData\\Local\\Temp\\p00-aa008-6a70681",
+    "files": 49,
+    "mismatches": [],
+    "match": true
+  },
+  "git_modes": [
+    "100644"
+  ],
+  "non_regular_mode_entries": [],
+  "license_files": [],
+  "zip_comment_or_git_metadata": {
+    "observed": "Git commit subject and author recorded; no Git notes. Supplied ZIP file is not present in this workspace, so archive SHA-256 and ZIP comment were not independently recomputed; Set 01 inventory SHA-256 was the comparison input.",
+    "commit_subject": "Document final demo and portfolio package",
+    "commit_author_date": "Abhay Rabaniyos\n2026-12-15T12:54:15+05:30"
+  },
+  "local_head_delta_vs_candidate": {
+    "removed": [
+      "AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md",
+      "repomix-output.xml"
+    ],
+    "added": [],
+    "modified": [
+      "README.md"
+    ]
+  },
+  "phase23_reference_delta": {
+    "commits": [
+      "f2fc128 Productize CRM migration workspace",
+      "08cb46f Document Phase 3 portfolio validation",
+      "6a70681 Document final demo and portfolio package"
+    ],
+    "name_status": [
+      "M\tREADME.md",
+      "M\tbackend/app/main.py",
+      "M\tfrontend/index.html",
+      "M\tfrontend/src/App.tsx",
+      "M\tfrontend/src/api.ts",
+      "M\tfrontend/src/styles.css",
+      "M\trepomix-output.xml"
+    ],
+    "stat": "README.md               |  344 +++++---\n backend/app/main.py     |    4 +-\n frontend/index.html     |    2 +-\n frontend/src/App.tsx    | 1110 +++++++++++++----------\n frontend/src/api.ts     |   13 +-\n frontend/src/styles.css |  558 ++++++------\n repomix-output.xml      | 2251 +++++++++++++++++++++++++++++------------------\n 7 files changed, 2527 insertions(+), 1755 deletions(-)"
+  },
+  "repomix": {
+    "path": "docs/phase-evidence/P00/repomix/repomix-output.xml",
+    "sha256": "324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17",
+    "included_files": 46,
+    "candidate_files": 49,
+    "excluded_files": [
+      "frontend/package-lock.json",
+      "project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf",
+      "repomix-output.xml"
+    ],
+    "security_check": "No suspicious files detected (Repomix 1.19.0 output)"
+  },
+  "crlf_note": "The workspace checkout has core.autocrlf=true, so a default git archive produced CRLF bytes for 41 text files. Setting core.autocrlf=false produced byte-identical LF files matching all 49 Set 01 inventory hashes."
+}
+</file>
+
+<file path="docs/phase-evidence/P00/validation/P00_VALIDATION_RESULTS.csv">
+requirement_id,phase,validation_id,work_item,status,exact_tested_commit,evidence_class,evidence_ref,observed_result,limitations
+"R00-01","P00","V00-01","P00-W01","BLOCKED","6a70681e9390c8b7a0c9784db7b9ed798716dcb5","REPRODUCED+REPORTED","docs/phase-evidence/P00/P00_SOURCE_INVENTORY.md; docs/phase-evidence/P00/source/source_comparison.json; docs/phase-evidence/P00/source/AA008_source_manifest.csv; docs/phase-evidence/P00/logs/source-manifest.log","49/49 inventory paths and raw Git blob SHA-256 match; clean core.autocrlf=false export matches 49/49; all modes 100644; local HEAD delta is documentation-only. Revision and Phase 3 disposition pending; no LICENSE file exists so license/publication rights are unresolved.","Supplied ZIP not present, archive SHA-256/ZIP comment REPORTED only; owner revision/license decisions PENDING -> explicit R00-01 fail condition"
+"R00-02","P00","V00-02","P00-W02","PASS","6a70681e9390c8b7a0c9784db7b9ed798716dcb5","REPRODUCED+OBSERVED","docs/phase-evidence/P00/api/p00_api_runs.json; docs/phase-evidence/P00/api/p00_baseline_comparison.json; docs/phase-evidence/P00/api/ui_characterization.json; docs/phase-evidence/P00/ui/","9/9 live API cases HTTP 200 with 5 agents, route, explanation and audit record; READY/REVIEW_REQUIRED/BLOCKED observed in API and browser UI; decisions identical to Phase 2.3 reference on all 9 cases; Phase 2.3 suite 33 passed.","UI captured at 1440x900, 768x1024, 390x844; mobile horizontal overflow logged GAP-P00-01; no UI changes in P00"
+"R00-03","P00","V00-03","P00-W03","PASS_WITH_LIVE_NOT_RUN","6a70681e9390c8b7a0c9784db7b9ed798716dcb5","REPRODUCED","docs/phase-evidence/P00/logs/backend-pytest.log; docs/phase-evidence/P00/logs/pytest-collect.log; docs/phase-evidence/P00/api/p00_api_runs.json","Existing suite 33 passed (1 deprecation warning) including mocked provider timeout, HTTP error, malformed JSON, unexpected provider structures, missing API key and over-length rejection; live API no-key fallback independently observed as not_configured on all 9 cases.","Successful live provider call NOT_RUN: no authorized LLM_API_KEY; no live call attempted"
+"R00-04","P00","V00-04","P00-W04","BLOCKED","6a70681e9390c8b7a0c9784db7b9ed798716dcb5","REPRODUCED+OBSERVED","docs/phase-evidence/P00/P00_BASELINE_REPORT.md; docs/phase-evidence/P00/P00_INHERITED_GAP_LEDGER.csv; docs/gap-analysis/GAP_REGISTER.csv; docs/Customer_Validation_Queue/P00_Business_Questions.md","Browser-local cases, in-memory audit, advisory-only execution, absent connectors/writes/tenancy and owning phases recorded; source manifest and Repomix published; no Phase 3 adoption performed.","Candidate contains unverified Phase 3 delta vs accepted Phase 2.3 reference; adoption and Phase 3 disposition pending explicit owner decision (DEC-01/IG-09)"
+</file>
+
+<file path="docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md">
+# P00 API and decision contract (inherited AA008 candidate)
+
+Tested commit: `6a70681e9390c8b7a0c9784db7b9ed798716dcb5`. Observed from `backend/app/routes/migration_routes.py`, `backend/app/models/schemas.py`, `backend/app/services/orchestrators/migration_orchestrator.py`, `backend/app/services/agents/`, `backend/app/services/llm_service.py` and live local runs.
+
+## HTTP API
+
+| Method | Path | Request | Response | Notes |
+| --- | --- | --- | --- | --- |
+| GET | `/health` | none | `{"status":"ok"}` | Observed HTTP 200 |
+| GET | `/api/scenarios` | none | `list[DemoScenario]` | Three seeded scenarios: `simple-schema`, `naming-mismatch`, `relationship-mismatch` |
+| POST | `/api/migrations/analyze` | `MigrationRequest` | `MigrationResult` | Deterministic analysis; no destination writes |
+| GET | `/api/audit` | none | `list[AuditRecord]` | In-memory list, newest first, capped at latest 100 runs, lost on restart |
+
+CORS defaults: `CRM_ALLOWED_ORIGINS` or `http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173` (candidate differs from Phase 2.3 only by adding these defaults). No authentication, tenant, project, role or authorization layer exists.
+
+## Request contract (`MigrationRequest`)
+
+- `source_schema` / `destination_schema`: `name`, `tables[{name, columns[{name, type="string", nullable=true, required=false, default=null, primary_key=false, foreign_key=null}]}]`, `relationships[{name, source_table, source_field, target_table, target_field}]`.
+- Table names unique (case-insensitive); column names unique within a table; relationship endpoints must reference existing fields — invalid input returns HTTP 422.
+- `sample_rows`: optional map of table -> list of row objects (synthetic samples only).
+- `aliases`: optional map of target field key/name -> list of source field names or keys.
+
+## Deterministic decision contract
+
+Five domain agents run in fixed order inside a LangGraph `StateGraph`:
+
+`context_builder -> schema_analyzer -> field_mapper -> transformation_planner -> validator -> decision_agent -> <route> -> controlled_llm -> explanation_audit`
+
+Agent responsibilities (observed in `agent_sequence` and `/api/audit`):
+
+1. Schema Analyzer Agent — profiles tables, fields, types, constraints, relationships, supplied source samples.
+2. Field Mapping Agent — normalized exact-name and configured-alias matching, type conversion planning, defaults, ambiguity review.
+3. Transformation Agent — plans casts, parsing, defaults, sample-evidenced whitespace normalization and previews.
+4. Validation Agent — required-target coverage, sample conversion outcomes, destination relationship preservation.
+5. Migration Decision Agent — deterministic precedence, average confidence score, status and triggered rules.
+
+Mapping statuses: `DIRECT_MAP`, `TRANSFORM`, `DEFAULT`, `UNMAPPED`, `REVIEW`.
+
+Decision precedence observed:
+
+- `BLOCKED` when required coverage < 1 (unresolved required target or failed required sample conversion).
+- `REVIEW_REQUIRED` for failed optional conversion, relationship conflict, or ambiguous/unsafe `REVIEW` mapping.
+- `READY` otherwise.
+
+Routes:
+
+| Status | Route name | Condition | Destination node |
+| --- | --- | --- | --- |
+| `READY` | `READY_CONTINUE` | `status == "READY"` | `ready_continue` |
+| `REVIEW_REQUIRED` | `HUMAN_REVIEW` | `status == "REVIEW_REQUIRED"` | `human_review` |
+| `BLOCKED` | `REQUIRED_FIELD_RESOLUTION` | `status == "BLOCKED"` | `blocked_resolution` |
+
+Every route continues through `controlled_llm` and `explanation_audit`.
+
+## Controlled LLM contract
+
+- Provider: configurable OpenAI-compatible chat-completions endpoint (`LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_API_BASE`, `LLM_TIMEOUT`).
+- Prompt input is bounded deterministic evidence only: status, score string, required coverage string, relationship conflict count, route name, mapping counts, validation issue codes. No raw sample rows or customer records.
+- Response must be JSON with `summary` (20–700 chars), 1–5 `reasons` (each 1–500 chars), `confidence_note` (10–300 chars).
+- Missing key -> `not_configured` fallback; timeout -> `timeout` fallback; HTTP/transport error -> `provider_error` fallback; malformed JSON/structure/length -> `invalid_output` fallback with `validation_status` `failed`/`not_attempted`.
+- LLM output is presentation-only and never changes mappings, status, route, validation or audit decisions.
+- Observed P00 runs with no key: every case returned `llm_used=false`, `fallback_used=true`, `status=not_configured`, `validation_status=not_attempted`.
+
+## Result / audit contract
+
+`MigrationResult` contains: `workflow_id`, `status`, `score`, `summary`, `mappings`, `transformation_plan`, `validation`, `schema_profile`, `agent_outputs`, `agent_sequence`, `triggered_rules`, `explanation`, `audit_reference`, `errors`, `graph_trace`, `route`, `llm_trace`, `llm_explanation`.
+
+`AuditRecord` adds: `executed_at`, source/destination schema names, mapping count, and full copies of the above evidence. Audit records are held only in process memory (`AUDIT_LOG`, max 100). The UI also stores up to 12 recent cases and review status in browser `localStorage` under `crm-migration-recent-cases`; this is not a durable audit store.
+
+## Observed characterization (9 cases, live local API)
+
+| Case | Status | Route | Required coverage | Conflicts | Issues |
+| --- | --- | --- | --- | --- | --- |
+| seed `simple-schema` | READY | READY_CONTINUE | 100% | 0 | none |
+| seed `naming-mismatch` | READY | READY_CONTINUE | 100% | 0 | none |
+| seed `relationship-mismatch` | REVIEW_REQUIRED | HUMAN_REVIEW | 100% | 1 | RELATIONSHIP_NOT_PRESERVED |
+| sample `01_direct_mapping.json` | READY | READY_CONTINUE | 100% | 0 | none |
+| sample `02_aliases_and_transforms.json` | READY | READY_CONTINUE | 100% | 0 | none |
+| sample `03_review_required_relationship.json` | BLOCKED | REQUIRED_FIELD_RESOLUTION | 0% | 1 | REQUIRED_FIELD_UNRESOLVED, RELATIONSHIP_NOT_PRESERVED |
+| sample `04_review_required_relationship.json` | REVIEW_REQUIRED | HUMAN_REVIEW | 100% | 1 | RELATIONSHIP_NOT_PRESERVED |
+| sample `05_optional_conversion_failure_review.json` | REVIEW_REQUIRED | HUMAN_REVIEW | 100% | 0 | SAMPLE_CONVERSION_FAILED (warning) |
+| sample `06_required_conversion_failure_blocked.json` | BLOCKED | REQUIRED_FIELD_RESOLUTION | 0% | 0 | SAMPLE_CONVERSION_FAILED (error) |
+
+All 9 cases: HTTP 200, 5 agents, audit record found, no-key fallback, explanation contains selected route. Negative API checks: duplicate columns HTTP 422; unknown relationship endpoint HTTP 422.
+
+Comparison with Phase 2.3 reference `59efa99`: all 9 deterministic decision surfaces (status, route, condition, deterministic test, agent sequence, graph trace, triggered rules, mappings, coverage, conflicts, issue codes, score, summary, llm trace, explanation route marker) are identical. See `api/p00_baseline_comparison.json`.
+
+## Advisory-only statement
+
+The API analyzes supplied schemas and synthetic samples. It has no CRM connector, no source database access, no destination write, no migration execution, no schema-only live introspection, no retry/idempotency, and no reconciliation. This matches P00 scope (preserve accepted behavior; no new business features).
+</file>
+
+<file path="docs/phase-evidence/P00/P00_BASELINE_REPORT.md">
+# Project 26 — P00 Baseline adoption and characterization
+
+Report status: **EVIDENCE SUBMITTED — ACCEPTANCE NOT CLAIMED.** P00 is **BLOCKED** for closure on owner decisions (revision/Phase 3 disposition, license/publication rights) and on supplying the approved instructions SHA, phase discussion link and decision IDs. All feasible characterization work from the ordered work items was executed and recorded. No original application source was changed. No next-phase work was started.
+
+| Field | Value |
+| --- | --- |
+| Phase | P00 — Baseline adoption and characterization (P00-W01..W04, R00-01..R00-04, V00-01..V00-04) |
+| Prepared | 2026-12-21 (UTC+5:30 local workstation) |
+| Source repository | `https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` |
+| Starting / candidate SHA | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` |
+| Tested source SHA | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` (clean `git archive`, `core.autocrlf=false`) |
+| Local workspace HEAD before evidence | `cf78e1d14b0a68a57a32fe0d0de911b37e407d2d` (pre-existing local commits; source code byte-identical to candidate) |
+| Phase 2.3 regression reference | `59efa996d47ada21d2348636c967cc1f780ae8ca` (executed: 33 passed; 9/9 decisions identical) |
+| Adopted runtime code delta | NONE — only `docs/` evidence added in P00 |
+| Repomix | `docs/phase-evidence/P00/repomix/repomix-output.xml`, SHA-256 `324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17`, 46 files / 47,672 tokens |
+| Owner approval / Phase 3 disposition | PENDING (DEC-01 / IG-09) |
+| License / publication rights | UNRESOLVED — no LICENSE/COPYING file in candidate (DEC-11) |
+| Live provider verification | NOT_RUN — no authorized key |
+
+Governing instruction artifacts supplied locally in `P001/` (no approved instructions repository URL or commit SHA was available; hashes recorded in `source/instructions_sha256.txt`):
+
+| Instruction artifact | SHA-256 |
+| --- | --- |
+| `Project_26_EDMTIP_Revision_Manifest_v1.0.1.md` | `9b21259047ce49851319255268ba815f671729972f9de1eab601862ecb6fb277` |
+| `Project_26_EDMTIP_Requirement_Coverage_Report_v1.0.1.csv` | `83f3c59be65fb6d9c2ba686a672f0ee6f5f9bce2c446c0d07f2544fd366265ce` |
+| `Project_26_EDMTIP_Interactive_Application_Simulation_v1.1.html` | `6bab280ed09887f604f43a259cd21a5bbca20c967f779b6eb2106a1332494120` |
+| Set 01 `SHA256SUMS` | `45fd2b51756a8c97999690fda1a0cfa1726c01577eae9ff05116b5f3c7671463` |
+| Set 02 `SHA256SUMS` | `92ccede3219a2ae17b3f5d4c7c643d151f2123d4a2de6a0c8de4d95f5a997b51` |
+| Set 03 `SHA256SUMS` | `78a57ba46e178573169f9fbbc9cc4a0c10925bcc96b7c7808d571c619e6efe31` |
+| Set 04 `SHA256SUMS` | `713417a9c64ff56b6da2f8bab163a37ceb72ffb93e1f984d24ce36923451a314` |
+
+Read during P00: Set 01 Product Bible / baseline and operating decisions / roadmap, Set 02 architecture and domain/AI/UI/connector contracts + `P00_Feeder.md`, Set 03 invariants/repository/security/UI-gap guardrails, Set 04 `P00_Validation.md` and execution/evidence templates, actual candidate source, tests, fixtures and Set 01 `AA008_Source_File_Inventory.csv`.
+
+## 1. Ordered work-item results
+
+### P00-W01 · R00-01 — Source provenance
+
+**Status: BLOCKED** (verification performed; owner revision decision and license/publication rights unresolved).
+
+- Inventory comparison: 49 inventory rows vs 49 candidate paths; raw Git blob bytes match **49/49** path, size and SHA-256; clean LF export matches **49/49**. No missing or extra paths. All Git modes are `100644`. See `P00_SOURCE_INVENTORY.md`, `source/AA008_source_manifest.csv`, `source/source_comparison.json`.
+- Local Windows line-ending nuance recorded: `core.autocrlf=true` caused 41 text files to differ by CRLF only in a default `git archive`; no source normalization was applied. Tests ran on the byte-exact LF export.
+- Generated/internal artifacts recorded separately: `frontend/package-lock.json`, binary guide PDF, historical `repomix-output.xml`. Repomix excluded the historical snapshot, binary PDF and lockfile with rationale in the manifest.
+- Phase 2.3 delta: candidate contains 3 commits after `59efa99` (Phase 3 productization candidate). Backend decision logic unchanged; frontend UI, README and CORS defaults changed. This is an unverified Phase 3 candidate delta and is not adopted as accepted Phase 3 evidence.
+- Local workspace HEAD delta vs candidate: README modified, Product Bible and historical Repomix removed; all code/test/config files byte-identical.
+- **Fail conditions triggered by R00-01:** no LICENSE/COPYING file in candidate -> license/publication rights unresolved; owner revision/Phase 3 disposition not supplied. Adoption is held; DEC-01/IG-09 and DEC-11 are logged in the Customer Validation Queue.
+- The supplied ZIP file itself was not present in the workspace; archive SHA-256 and ZIP comment were **REPORTED** by Set 01, not independently recomputed. The archive inventory was still verified against Git raw blobs.
+
+### P00-W02 · R00-02 — Original workflow characterization
+
+**Status: PASS (REPRODUCED + OBSERVED).**
+
+- Existing suite: `33 passed, 1 warning` on candidate; `33 passed, 1 warning` on Phase 2.3 reference (same Python environment). See `logs/backend-pytest.log`, `logs/phase23-reference-pytest.log`, `logs/pytest-collect.log`.
+- Live local API (`uvicorn` on `127.0.0.1:8000`, `LLM_API_KEY` unset): health 200; `/api/scenarios` returns 3 seeded scenarios; all 9 cases (3 seeded + 6 `ui_test_samples`) returned HTTP 200 with **5 agents**, explicit route, explanation containing selected route, and matching audit record in `/api/audit`. See `api/p00_api_runs.json`, `logs/api-characterization.log`.
+- Routes exercised:
+  - READY / `READY_CONTINUE`: seed `simple-schema`, seed `naming-mismatch`, sample `01`, sample `02`.
+  - REVIEW_REQUIRED / `HUMAN_REVIEW`: seed `relationship-mismatch`, sample `04`, sample `05`.
+  - BLOCKED / `REQUIRED_FIELD_RESOLUTION`: sample `03`, sample `06`.
+- Baseline decision comparison: all 9 deterministic decision surfaces match Phase 2.3 `59efa99` exactly (`api/p00_baseline_comparison.json`, `all_decisions_identical: true`).
+- Negative API checks: duplicate column names -> HTTP 422; relationship endpoint referencing an unknown table -> HTTP 422.
+- Original UI (browser, fresh incognito profile, Vite dev server on `127.0.0.1:5173`; original UI captured, **no UI changes**):
+  - READY flow: `ui/03_ready_desktop_1440x900.png`; Advanced & Audit with five agents, route `READY_CONTINUE`, LLM `not_configured` fallback, 9-node graph trace: `ui/04_ready_advanced_audit_desktop.png`.
+  - REVIEW_REQUIRED flow: `ui/05_review_required_desktop_1440x900.png` (1 relationship issue, Needs human review).
+  - BLOCKED flow: `ui/06_blocked_desktop_1440x900.png` (0% required coverage, Resolve required fields).
+  - Viewports: desktop 1440x900, tablet 768x1024 (`ui/07_blocked_tablet_768x1024.png`, no horizontal overflow, scrollWidth 753), mobile 390x844 (`ui/08_blocked_mobile_390x844.png`, horizontal overflow scrollWidth 662 vs 390 -> nonblocking GAP-P00-01).
+  - Error state: invalid JSON editor input disables Generate and shows error banner (`ui/09_invalid_json_error_desktop_1440x900.png`).
+  - Browser-local storage observed: `crm-migration-recent-cases` holds 3 cases with READY / REVIEW_REQUIRED / BLOCKED statuses.
+  - Browser console: only Vite connection and React DevTools development messages; no page errors.
+- UI scope-drift check: P00 made no UI source changes; diff is `docs/` only. New UI work is out of P00 scope; original screen capture only.
+
+### P00-W03 · R00-03 — Controlled LLM regression
+
+**Status: PASS with live provider NOT_RUN.**
+
+- Existing tests executed in clean candidate (`python -m pytest -q` in `backend/`): **33 passed**, exit 0, 1 Starlette/AnyIO deprecation warning. Coverage of contract includes:
+  - provider timeout and HTTP 403 error mocked at the actual adapter `urllib.request.urlopen` boundary (`test_controlled_llm_provider_failure_uses_deterministic_fallback[...]`, `test_actual_llm_http_failure_preserves_decision_route_and_audit`);
+  - malformed JSON content (`test_controlled_llm_rejects_malformed_json_content`);
+  - 8 unexpected provider envelope structures (`test_controlled_llm_unexpected_provider_structure_falls_back[...]`);
+  - missing API key without any provider request (`test_controlled_llm_missing_api_key_uses_fallback_without_request`);
+  - over-length output rejection (3 cases); valid structured response acceptance; decision/route preservation under LLM success and fallback.
+- Independent no-key evidence: live API runs (not only unit tests) with `LLM_API_KEY` unset returned `llm_trace.status=not_configured`, `llm_used=false`, `fallback_used=true`, `validation_status=not_attempted` on all 9 cases. All decisions stayed deterministic.
+- Live provider call: **NOT_RUN**. No authorized key or written authorization existed; no network provider request was made. No "live verified" claim is made.
+- Dependency observation: clean venv installed from `backend/requirements.txt` with Python 3.12.10; freeze in `logs/pip-freeze.txt` (fastapi 0.115.14, langgraph 1.3.5, pydantic 2.9.2, pytest 8.4.2, uvicorn 0.34.3; minor transitive drift vs Set 04 preparation freeze: langchain-core 1.9.6 vs 1.9.5, langsmith 0.18.1 vs 0.18.0). Frontend `npm ci` installed 26 packages and `npm run build` passed with Vite 8.4.1 (Node v20.20.0, npm 10.8.2). Logged as GAP-P00-02.
+
+### P00-W04 · R00-04 — Inherited gap ledger and source manifest
+
+**Status: Characterization PASS; adoption BLOCKED pending owner decision.**
+
+- Inherited capabilities and owning phases recorded in `P00_INHERITED_GAP_LEDGER.csv`:
+  - in-memory audit (`AUDIT_LOG`, latest 100, lost on restart, no tenant/project scope) -> P01 durable scoped audit;
+  - browser-local cases/review decisions (`localStorage`, up to 12) -> P01/P04;
+  - schema-only manual inputs, no connectors/snapshots -> P02–P03;
+  - advisory-only execution, no destination writes or migration execution -> P08 zero-write export, P09 gated sandbox;
+  - no reconciliation -> P10;
+  - no authentication/authorization/RBAC/durable tenancy/enterprise security -> P01, verified P12;
+  - bounded LLM explanation/fallback; optional semantic suggestions -> P05 with DEC-05 consent;
+  - unverified Phase 3 candidate delta (`f2fc128`, `08cb46f`, `6a70681` after `59efa99`) -> owner decision P00.
+- Observed nonblocking opportunities logged in canonical `docs/gap-analysis/GAP_REGISTER.csv`: GAP-P00-01 (mobile horizontal overflow at 390px), GAP-P00-02 (dependency pinning/reproducibility).
+- Customer policy/owner questions logged in `docs/Customer_Validation_Queue/P00_Business_Questions.md`: revision/Phase 3 disposition, license/publication rights, live provider authorization, approved instructions SHA/discussion link.
+- Source manifest published; Repomix regenerated sanitized and bounded. No Phase 3 adoption, no code changes, no next-phase work.
+- New adoption commit comparison: evidence commit adds `docs/` only. Relative to candidate `6a70681`, runtime/source files are byte-identical; relative to local pre-existing HEAD `cf78e1d`, only documentation files differed before this evidence commit. Exact evidence/adoption commit SHA is reported in the handoff and Git log; tested runtime SHA remains `6a70681`.
+
+## 2. Commands, environment and exit status
+
+Environment: Windows 11, Git Bash (`git version 2.56.0.windows.2`), Python 3.12.10 (clean venv `p00-venv`), Node v20.20.0, npm 10.8.2, Repomix 1.19.0, Chromium (packaged local browser, incognito profile), date 2026-12-21.
+
+| Step | Actual command (from project root unless noted) | Exit | Evidence |
+| --- | --- | --- | --- |
+| Clean candidate export + byte compare | `git -c core.autocrlf=false archive 6a70681 \| tar -x -C <temp>/p00-aa008-6a70681` then inventory SHA/size comparison | 0 | `logs/source-manifest.log`; 49/49 match |
+| Python deps | `python -m venv <temp>/p00-venv`; `p00-venv/Scripts/python.exe -m pip install -r <candidate>/backend/requirements.txt`; `pip freeze` | 0 | `logs/pip-freeze.txt` |
+| Backend tests (candidate) | `<candidate>/backend`: `p00-venv/Scripts/python.exe -m pytest -q` | 0 | `logs/backend-pytest.log` — 33 passed, 1 warning |
+| Backend tests (Phase 2.3 reference) | `<reference>/backend`: same pytest command | 0 | `logs/phase23-reference-pytest.log` — 33 passed, 1 warning |
+| Test collection list | `<candidate>/backend`: `python -m pytest --collect-only -q` | 0 | `logs/pytest-collect.log` — 33 tests |
+| Frontend install/build | `<candidate>/frontend`: `npm ci --no-audit --no-fund`; `npm run build` | 0 | `logs/frontend-npm-ci.log`; `logs/frontend-build.log` — built in 168ms |
+| Backend server | `<candidate>/backend`: `LLM_API_KEY= p00-venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000` | running during checks | `logs/backend-server.log`; health `{"status":"ok"}` |
+| Frontend server | `<candidate>/frontend`: `npx vite --host 127.0.0.1 --port 5173` | running during checks | `logs/frontend-server.log`; HTTP 200 |
+| API characterization | `python docs/phase-evidence/P00/scripts/p00_api_characterize.py` | 0 | `logs/api-characterization.log`; `api/p00_api_runs.json` — 9/9 cases + 2 negative 422 |
+| Phase 2.3 decision comparison | `python docs/phase-evidence/P00/scripts/p00_compare_baseline.py <tree> <out>` for `59efa99` and `6a70681`, then comparison | 0 | `api/p00_baseline_comparison.json` — 9/9 identical |
+| Source manifest | `python docs/phase-evidence/P00/scripts/p00_source_manifest.py` | 0 | `source/source_comparison.json`; `source/AA008_source_manifest.csv` |
+| Repomix | `<candidate>`: `npx --yes repomix@1.19.0 --style xml --output <docs>/phase-evidence/P00/repomix/repomix-output.xml --include ... --ignore ...` | 0 | `logs/repomix.log`; 46 files; no suspicious files |
+| Browser journeys | Preview/browser interactions at 1440x900, 768x1024, 390x844; inspection via browser evaluate | n/a (observed) | `api/ui_characterization.json`; `ui/*.png` |
+
+No Docker/Compose smoke, no deployed endpoint smoke, no live provider call, no external writes, and no customer-specific data were used. All sample data is synthetic (`example.test` addresses).
+
+## 3. Requirement / validation summary
+
+| Requirement | Validation | Result | Evidence class | Key evidence |
+| --- | --- | --- | --- | --- |
+| R00-01 | V00-01 | **BLOCKED** — revision/bytes verified; license/publication rights and owner revision decision unresolved | REPRODUCED + REPORTED | `P00_SOURCE_INVENTORY.md`, `source/source_comparison.json`, `source/AA008_source_manifest.csv` |
+| R00-02 | V00-02 | **PASS** — all three routes, 5 agents, explanation, audit, same decisions as Phase 2.3 | REPRODUCED + OBSERVED | `api/p00_api_runs.json`, `api/p00_baseline_comparison.json`, `ui/*.png` |
+| R00-03 | V00-03 | **PASS with live NOT_RUN** — 33/33 incl. mocked timeout/HTTP failure/malformed envelopes; no-key fallback observed live | REPRODUCED | `logs/backend-pytest.log`, `api/p00_api_runs.json` |
+| R00-04 | V00-04 | **Characterization complete; adoption BLOCKED** — inherited gaps/owning phases recorded, manifest/Repomix published, no Phase 3 adoption | REPRODUCED + OBSERVED | `P00_INHERITED_GAP_LEDGER.csv`, `GAP_REGISTER.csv`, `P00_BASELINE_REPORT.md` |
+
+Full row-level results: `validation/P00_VALIDATION_RESULTS.csv`.
+
+## 4. Known limitations / NOT_RUN
+
+- **BLOCKED — owner inputs:** approved instructions repository URL + SHA, phase discussion URL, decision IDs/resolutions, owner/reviewer identity and approval link were not supplied; supplied local instruction set hashes are recorded instead.
+- **BLOCKED — R00-01 fail conditions:** no license file; publication rights unresolved; owner revision/Phase 3 disposition pending. Adoption of the candidate is held.
+- **NOT_RUN — live LLM provider:** no authorized key; deterministic fallback verified separately. No live success claim.
+- **NOT_RUN — Docker Compose / deployed endpoints / production qualification:** out of P00 local baseline scope; not executed.
+- **REPORTED only — supplied ZIP archive SHA-256 and ZIP comment:** archive file absent from workspace; inventory was verified against Git blobs.
+- **Observed nonblocking:** mobile 390px horizontal overflow (GAP-P00-01); dependency range resolution drift (GAP-P00-02).
+- **No acceptance claim:** technical evidence submission does not record phase acceptance, does not approve Phase 3, and does not authorize P01 or any production release. Owner records outcome and separate next-phase authorization.
+</file>
+
+<file path="docs/phase-evidence/P00/P00_EVIDENCE_MANIFEST.csv">
+evidence_path,bytes,sha256,classification
+docs/phase-evidence/P00/api/p00_api_runs.json,24198,15f7a2faef7b87b8a22414ec3a5a931e4d726476df206b9f245d7c1cb0a84095,evidence
+docs/phase-evidence/P00/api/p00_baseline_comparison.json,7433,0aae1c593fe243fb0483a03d93ad55f167d6940c55008efac8786f3008558eb3,evidence
+docs/phase-evidence/P00/api/requests/01_direct_mapping.json,3107,af056c5e21c4ec6cea18f8cf1aa0958ad66051f393a16237d6a959ea2871936d,evidence
+docs/phase-evidence/P00/api/requests/02_aliases_and_transforms.json,1776,49788f342dc24ec86f8478dfd29e6f84e334e333baa1346f847453e25f08f472,evidence
+docs/phase-evidence/P00/api/requests/03_review_required_relationship.json,2966,097b04d62f099320c996ae8ff759e8c71f4818ea653af5d926b4290120c0edac,evidence
+docs/phase-evidence/P00/api/requests/04_review_required_relationship.json,2908,ae706ec25ce3b002e422f69dd5ae57a7f2d2675484d265b144d8a71fc4ef5501,evidence
+docs/phase-evidence/P00/api/requests/05_optional_conversion_failure_review.json,906,0558bfa97e2d63a45fc8130c6389a9a8b4484b230cf6fb41b098a5546fc9a2da,evidence
+docs/phase-evidence/P00/api/requests/06_required_conversion_failure_blocked.json,967,acebe19af5d7df2666563e124db982cd11902588520edc213e63883848ec8ff4,evidence
+docs/phase-evidence/P00/api/ui_characterization.json,5098,521d46260e91f8e694ea2eca5b4f9718bb4852fbff28b92d82c7f2a8acb936f2,evidence
+docs/phase-evidence/P00/logs/api-characterization.log,1937,2d9d8a2618d4f1e60f3f50024799531d075ad552c713a4e83c68a4e7388b637b,log
+docs/phase-evidence/P00/logs/backend-pytest.log,675,e8f790a8f466e232eff183712f81236c5910f9dff5c35f68de8681d0e8bce218,log
+docs/phase-evidence/P00/logs/backend-server.log,2839,ac2f637b3f21dec142fc285f78fa72cab11f5e94ff2da8f82059c7de59426d5b,log
+docs/phase-evidence/P00/logs/backend-server.stderr.log,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,log
+docs/phase-evidence/P00/logs/frontend-build.log,449,229dff2b81446c1789f6c3b1523427a64778752e0aedb5674410a7b4d72407ff,log
+docs/phase-evidence/P00/logs/frontend-npm-ci.log,25,eea091c3d2b5de342cf739d313b01ea8cacb89dbe65492f961d412dd00c39f1f,log
+docs/phase-evidence/P00/logs/frontend-server.log,407,3b7e2e17a5a728c689fec6d1975719380e59556676abce2f13cb3d1a0bde811f,log
+docs/phase-evidence/P00/logs/frontend-server.stderr.log,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,log
+docs/phase-evidence/P00/logs/phase23-reference-pytest.log,675,60a1c33b8459daa9742a2886a8048f2452f2045570368c47f3d2fa845ec01806,log
+docs/phase-evidence/P00/logs/pip-freeze.txt,930,c2373cab2ea2b3f53c19408ac4263ed248e26e1899b44fac4326ee915f768b79,log
+docs/phase-evidence/P00/logs/pytest-collect.log,3670,9f19c48c50deb9efa6bd44028417186dbc1a802bfecaab6777fd95f8fdcbb489,log
+docs/phase-evidence/P00/logs/repomix.log,3164,fe4faceb3e15eef12f203fc34a501c358cb163c9ca3fe56cb1101f6ee22385d9,log
+docs/phase-evidence/P00/logs/source-manifest.log,894,adc4a0fd71228230d89be878912bb494ce4085c9c401271de60035fb775cbf34,log
+docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md,7238,9cdc695c96fd05b334c3c839493da3b80be6356336189289fb230354055d11c0,evidence
+docs/phase-evidence/P00/P00_BASELINE_REPORT.md,16531,4793eac5e5c8493d051f09fde183fc242abc80d1f9406c9bdaf028e02d2daee0,evidence
+docs/phase-evidence/P00/P00_INHERITED_GAP_LEDGER.csv,3310,d165c2fc1a3d8cd33ed34e12603186eadbc011100bcac63a67d005f9e82b3db3,evidence
+docs/phase-evidence/P00/P00_SOURCE_INVENTORY.md,5212,77c001c3069a5d0ee2d3df7abf8b9301625ebd0b605fbe65b871557dabcaf3aa,evidence
+docs/phase-evidence/P00/README.md,2175,4e697144f00400e08d4ef5b77075c693e4615c1a0a62ca17b50e231b574646c0,evidence
+docs/phase-evidence/P00/repomix/repomix-output.xml,206245,324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17,source_pointer
+docs/phase-evidence/P00/scripts/p00_api_characterize.py,8377,9ad53d5f25b64b8ea49edbc9b7006715731f0bf24972dc86edd13921fd6b077e,script
+docs/phase-evidence/P00/scripts/p00_compare_baseline.py,3511,7a78a026111f43b6039ca0b643725e0673639cad5843d5360d8e695fc9a66a53,script
+docs/phase-evidence/P00/scripts/p00_source_manifest.py,9799,6bfb335ea77065f753f01bc6d4a86d4f093cca406463accc6e1a2d56b98aef74,script
+docs/phase-evidence/P00/source/AA008_source_manifest.csv,12690,e1d0cfe7faef8ba3640db60b9062e5853a171f5430d0e36b3519427ee8ba197a,evidence
+docs/phase-evidence/P00/source/instructions_sha256.txt,1105,94c5d433b34f65eb88dcf192a1c43d7ff4f1ca4d1132cc11622908725033a8fc,evidence
+docs/phase-evidence/P00/source/source_comparison.json,3413,32de346b62912968c866e4b0a5a58239cd2ba0e1540950e62cd301736fb8d677,evidence
+docs/phase-evidence/P00/ui/01_overview_desktop_1440x900.png,49934,6d5b670bfd6b3784763cc423dacf9d3cea919bffd4c54c3ed45f3dd5e1f3ad38,screenshot
+docs/phase-evidence/P00/ui/02_new_case_desktop_1440x900.png,24235,75253d4b049f331a5027a3c84090d26f6dcfdc4138542997870a5bcc0e3864f6,screenshot
+docs/phase-evidence/P00/ui/03_ready_desktop_1440x900.png,32030,8152c6627c840aba18f8f223168bc17202aec684d6a514b7647b585c02e24129,screenshot
+docs/phase-evidence/P00/ui/04_ready_advanced_audit_desktop.png,183908,66b56ae85a2c2ddde5951e72584c93b6af197cdf7d1ced57ef2fed573e6a9d21,screenshot
+docs/phase-evidence/P00/ui/05_review_required_desktop_1440x900.png,34539,1fd3f55d873078b162b8684b20c056748e0e32fbe091b2d7dbc66e78fb2afaae,screenshot
+docs/phase-evidence/P00/ui/06_blocked_desktop_1440x900.png,35700,f713aef576fcffe48314122ea701e52d6489bc4db5cb7f599186f50fc12ecca7,screenshot
+docs/phase-evidence/P00/ui/07_blocked_tablet_768x1024.png,48471,6cb66aeb8c59f380c9e13f2f26295d70317eab9a2cc545fac229700f5e6e62f3,screenshot
+docs/phase-evidence/P00/ui/08_blocked_mobile_390x844.png,43299,c8e7ee5ab619b44c82a784aba970811a3622e5814adcd7ff45ec9bfa185cde3b,screenshot
+docs/phase-evidence/P00/ui/09_invalid_json_error_desktop_1440x900.png,24105,65d60108c139afe3cb69a36162b1f294a286d58ddf4762fd1a69c1d56c5ffa59,screenshot
+docs/phase-evidence/P00/validation/P00_VALIDATION_RESULTS.csv,2791,41182185626f79a77245aea78cf11fc6810ad722e2ab46485996fd7c00b62417,evidence
+</file>
+
+<file path="docs/phase-evidence/P00/P00_INHERITED_GAP_LEDGER.csv">
+gap_id,project,inherited_area,observed_behavior,capability_gap,owning_phase,risk,evidence_ref,decision_now,status
+"IG-01","P26","Fixed five-agent LangGraph workflow","Schema Analyzer -> Field Mapping -> Transformation -> Validation -> Decision -> route -> Controlled LLM -> explanation/audit","No configurable or versioned rule/mapping lifecycle","Preserve in P00; generalize P04-P07","Low for P00 baseline","docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md","Preserve without change","OPEN"
+"IG-02","P26","Bounded LLM explanation and deterministic fallback","Evidence-only prompt with bounded JSON and fallback trace","Semantic suggestions limited to explanation; no provider metadata policy/consent","Keep bounded; optional semantic suggestions P05; DEC-05 consent required","Medium when real metadata is used","docs/phase-evidence/P00/api/p00_api_runs.json","Live provider NOT_RUN; fallback verified","OPEN"
+"IG-03","P26","In-memory audit list","AUDIT_LOG holds latest 100 AuditRecord objects in process memory","No durable redacted audit; lost on restart; no tenant/project scope","P01 (durable scoped audit)","High for production evidence","docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md","Do not fix in P00","OPEN"
+"IG-04","P26","Browser-local cases","localStorage key crm-migration-recent-cases stores up to 12 cases and review status","No server-side durable case/history; device-local only","P01/P04 versioned drafts","Medium for team use","docs/phase-evidence/P00/api/ui_characterization.json","Do not fix in P00","OPEN"
+"IG-05","P26","Schema-only manual JSON inputs","User supplies schema JSON/samples/aliases manually","No live connector/snapshot; no data profiling beyond supplied samples","P02-P03 connectors and snapshots","Medium for real migration use","docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md","Do not fix in P00","OPEN"
+"IG-06","P26","Advisory analysis only","No target execution or CRM writes; previews only","Zero-write export absent until P08; sandbox execution absent until P09","P08 export then P09 gated sandbox","Low risk (zero writes); capability absent","docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md","Do not fix in P00","OPEN"
+"IG-07","P26","No target reconciliation","No persisted destination readback or certification","Needs independent reconciliation and receipt/journal","P10","Not applicable until P09","docs/phase-evidence/P00/P00_BASELINE_REPORT.md","Do not fix in P00","OPEN"
+"IG-08","P26","No enterprise security","No authentication/authorization/RBAC/tenant/project isolation; CORS permissive defaults","Requires identity, membership, roles, server-side authorization and deny-by-default tests","P01 then P12 verification","High before any shared/real deployment","docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md","Do not fix in P00; local synthetic use only","OPEN"
+"IG-09","P26","Phase 3 candidate delta in supplied 6a70681","Candidate includes commits f2fc128/08cb46f/6a70681 after Phase 2.3 reference 59efa99; UI/README/CORS changes","Phase 3 acceptance evidence not supplied; adoption revision must be owner-selected","P00 owner decision (DEC-01) and separate Phase 3 disposition","Medium adoption/scope risk","docs/phase-evidence/P00/P00_SOURCE_INVENTORY.md","BLOCKED pending owner revision decision","OPEN"
+</file>
+
+<file path="docs/phase-evidence/P00/P00_SOURCE_INVENTORY.md">
+# P00 source inventory and provenance (R00-01 / V00-01)
+
+Prepared 2026-12-21. All values below are observed from the local Git repository and the supplied Set 01 inventory. The supplied ZIP file itself was not present in this workspace, so the archive SHA-256 and ZIP comment were not independently recomputed; the Set 01 per-file inventory was used for the byte comparison.
+
+| Field | Value |
+| --- | --- |
+| Source repository | `https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` |
+| Pinned candidate commit | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` |
+| Candidate tree SHA | `4548fbfe1b23427eb77a0a58df74aba830d8ec6b` |
+| Commit subject / author date | `Document final demo and portfolio package` / 2026-12-15T12:54:15+05:30 |
+| Phase 2.3 regression reference | `59efa996d47ada21d2348636c967cc1f780ae8ca` (tree `72e3dec9d5830fb25863d7999063db1eb7e2efea`) |
+| Local workspace HEAD | `cf78e1d14b0a68a57a32fe0d0de911b37e407d2d` (3 local commits ahead of candidate) |
+| Files in candidate | 49 tracked files, all mode `100644`, no symlinks or submodules |
+| Archive inventory rows | 49 |
+| Inventory vs Git raw blobs | 49/49 path, byte-size and SHA-256 match, 0 mismatches |
+| Clean `git archive` export (`core.autocrlf=false`) vs Git blobs | 49/49 match, 0 mismatches |
+| Inventory vs default Windows export (`core.autocrlf=true`) | 41 text files differ only by CRLF/LF line endings (not source content) |
+| License / publication rights | **NO LICENSE or COPYING file in the candidate tree — UNRESOLVED** |
+| ZIP comment / archive SHA-256 | REPORTED in Set 01 (`39bac161ea44d8dff8a8513b82d9f2acffb110756a61b1dcc9dbd3a946754ef0`); not independently recomputed |
+
+## W01 observations
+
+1. The supplied Set 01 inventory (`AA008_Source_File_Inventory.csv`) contains 49 paths. Every raw Git blob at `6a70681` matches its byte count and SHA-256. The working-tree checkout on this Windows machine has `core.autocrlf=true`, so `git archive 6a70681` without a setting change produced CRLF bytes for 41 text files. Running `git -C ... archive` with `core.autocrlf=false` produced an export that matches all 49 hashes exactly. The candidate source used for P00 tests is that clean LF export.
+2. All candidate entries are regular files (`100644`); no executable bit, symlink or submodule differs.
+3. Generated/derived artifacts in the candidate: `frontend/package-lock.json` (dependency lockfile), `project_guide/CRM_Migration_Mapping_Intelligence_Guide.pdf` (binary guide), and `repomix-output.xml` (historical nested Phase 2.3/Phase 3 snapshot). They are recorded in the manifest with separate include/exclude reasons. No normalization was applied to source files.
+4. The candidate contains three commits after the Phase 2.3 reference `59efa99`: `f2fc128 Productize CRM migration workspace`, `08cb46f Document Phase 3 portfolio validation`, `6a70681 Document final demo and portfolio package`. Diff `59efa99..6a70681` changes 7 files: `README.md`, `backend/app/main.py` (CORS default origins expanded to localhost/127.0.0.1 ports 5173 and 4173), `frontend/index.html` (title), `frontend/src/App.tsx`, `frontend/src/api.ts` (API base uses `window.location.hostname`, adds scenarios endpoint), `frontend/src/styles.css`, and `repomix-output.xml`. Backend agents, orchestrator, LLM service, schemas, routes and tests are unchanged. This is an unverified Phase 3 candidate delta; adopting it requires explicit owner disposition (IG-09 / DEC-01) and must not be treated as accepted Phase 3 evidence (R00-04).
+5. Local workspace HEAD `cf78e1d` differs from the candidate only in non-code documentation: it deletes the Product Bible and `repomix-output.xml`, and modifies `README.md`. All backend, frontend, configuration and test files are byte-identical to the candidate. P00 made no changes to original source code.
+
+## Files
+
+- `source/AA008_source_manifest.csv` — every candidate path with bytes, SHA-256, Git mode, blob SHA-1, inventory/export match flags, Repomix inclusion and rationale, tested commit.
+- `source/source_comparison.json` — machine-readable comparison with tree SHAs, local HEAD delta, Phase 2.3 delta and Repomix hash.
+- `source/instructions_sha256.txt` — SHA-256 of the supplied Set 01–04 instruction artifacts (no approved instructions repository URL/SHA was supplied).
+- `logs/source-manifest.log` — command output (exit 0).
+- `repomix/repomix-output.xml` — fresh sanitized bounded Repomix of the pinned candidate (46 files, 47,672 tokens, 206,079 chars, SHA-256 `324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17`), generated with `repomix@1.19.0`; security check: no suspicious files detected. Excluded: historical `repomix-output.xml`, binary PDF guide, `frontend/package-lock.json` (default lockfile exclusion; verified separately by SHA and `npm ci`).
+
+## Decision needed
+
+**Owner decision (DEC-01 / IG-09):** approve the exact adoptable revision and separately state the disposition of the Phase 3 candidate delta. **Publication rights (DEC-11):** no license file exists in the candidate, so public-repo publication rights are unresolved. R00-01 fails while these remain unresolved. No source edits or adoption commit were made.
+</file>
+
+<file path="docs/phase-evidence/P00/README.md">
+# P00 evidence index
+
+Start with `P00_BASELINE_REPORT.md`. Status: evidence submitted; acceptance not claimed; P00 closure **BLOCKED** on owner revision/Phase 3 disposition and license/publication rights (see `docs/Customer_Validation_Queue/P00_Business_Questions.md`).
+
+| Path | Content |
+| --- | --- |
+| `P00_BASELINE_REPORT.md` | Phase report: W01–W04, R/V results, commands, environment, exits, limitations |
+| `P00_SOURCE_INVENTORY.md` | R00-01 provenance, archive/Git comparison, Phase 2.3 delta, license finding |
+| `P00_API_AND_DECISION_CONTRACT.md` | API, deterministic decision, route, LLM and audit contract |
+| `P00_INHERITED_GAP_LEDGER.csv` | Inherited capabilities, risks and owning phases (IG-01..IG-09) |
+| `validation/P00_VALIDATION_RESULTS.csv` | Row-level R/V results with evidence class |
+| `source/AA008_source_manifest.csv` | 49-file candidate manifest with hashes, modes, Repomix inclusion |
+| `source/source_comparison.json` | Machine-readable provenance and tree comparisons |
+| `source/instructions_sha256.txt` | Hashes of supplied local instruction artifacts |
+| `api/p00_api_runs.json` | Live local API results for 9 cases + negative input checks |
+| `api/p00_baseline_comparison.json` | Deterministic decision comparison vs Phase 2.3 reference (9/9 identical) |
+| `api/ui_characterization.json` | Browser journey observations, viewport and localStorage facts |
+| `api/requests/` | Synthetic request fixtures used for API/UI runs |
+| `ui/*.png` | Original UI screenshots (READY / REVIEW_REQUIRED / BLOCKED / audit / viewports / error) |
+| `logs/` | Actual test, build, server, dependency, manifest and Repomix logs |
+| `repomix/repomix-output.xml` | Fresh sanitized bounded Repomix (46 files, SHA-256 `324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17`) |
+| `scripts/` | Reproducible characterization and manifest scripts used for P00 |
+| `P00_EVIDENCE_MANIFEST.csv` / `SHA256SUMS` | Hashes of evidence files (generated before commit) |
+
+Canonical gap register: `docs/gap-analysis/GAP_REGISTER.csv`. Customer/owner questions: `docs/Customer_Validation_Queue/P00_Business_Questions.md`. Repository linkage: `docs/REPO_LINKAGE.md`.
+</file>
+
+<file path="docs/phase-evidence/P00/SHA256SUMS">
+15f7a2faef7b87b8a22414ec3a5a931e4d726476df206b9f245d7c1cb0a84095  docs/phase-evidence/P00/api/p00_api_runs.json
+0aae1c593fe243fb0483a03d93ad55f167d6940c55008efac8786f3008558eb3  docs/phase-evidence/P00/api/p00_baseline_comparison.json
+af056c5e21c4ec6cea18f8cf1aa0958ad66051f393a16237d6a959ea2871936d  docs/phase-evidence/P00/api/requests/01_direct_mapping.json
+49788f342dc24ec86f8478dfd29e6f84e334e333baa1346f847453e25f08f472  docs/phase-evidence/P00/api/requests/02_aliases_and_transforms.json
+097b04d62f099320c996ae8ff759e8c71f4818ea653af5d926b4290120c0edac  docs/phase-evidence/P00/api/requests/03_review_required_relationship.json
+ae706ec25ce3b002e422f69dd5ae57a7f2d2675484d265b144d8a71fc4ef5501  docs/phase-evidence/P00/api/requests/04_review_required_relationship.json
+0558bfa97e2d63a45fc8130c6389a9a8b4484b230cf6fb41b098a5546fc9a2da  docs/phase-evidence/P00/api/requests/05_optional_conversion_failure_review.json
+acebe19af5d7df2666563e124db982cd11902588520edc213e63883848ec8ff4  docs/phase-evidence/P00/api/requests/06_required_conversion_failure_blocked.json
+521d46260e91f8e694ea2eca5b4f9718bb4852fbff28b92d82c7f2a8acb936f2  docs/phase-evidence/P00/api/ui_characterization.json
+2d9d8a2618d4f1e60f3f50024799531d075ad552c713a4e83c68a4e7388b637b  docs/phase-evidence/P00/logs/api-characterization.log
+e8f790a8f466e232eff183712f81236c5910f9dff5c35f68de8681d0e8bce218  docs/phase-evidence/P00/logs/backend-pytest.log
+ac2f637b3f21dec142fc285f78fa72cab11f5e94ff2da8f82059c7de59426d5b  docs/phase-evidence/P00/logs/backend-server.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/phase-evidence/P00/logs/backend-server.stderr.log
+229dff2b81446c1789f6c3b1523427a64778752e0aedb5674410a7b4d72407ff  docs/phase-evidence/P00/logs/frontend-build.log
+eea091c3d2b5de342cf739d313b01ea8cacb89dbe65492f961d412dd00c39f1f  docs/phase-evidence/P00/logs/frontend-npm-ci.log
+3b7e2e17a5a728c689fec6d1975719380e59556676abce2f13cb3d1a0bde811f  docs/phase-evidence/P00/logs/frontend-server.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/phase-evidence/P00/logs/frontend-server.stderr.log
+60a1c33b8459daa9742a2886a8048f2452f2045570368c47f3d2fa845ec01806  docs/phase-evidence/P00/logs/phase23-reference-pytest.log
+c2373cab2ea2b3f53c19408ac4263ed248e26e1899b44fac4326ee915f768b79  docs/phase-evidence/P00/logs/pip-freeze.txt
+9f19c48c50deb9efa6bd44028417186dbc1a802bfecaab6777fd95f8fdcbb489  docs/phase-evidence/P00/logs/pytest-collect.log
+fe4faceb3e15eef12f203fc34a501c358cb163c9ca3fe56cb1101f6ee22385d9  docs/phase-evidence/P00/logs/repomix.log
+adc4a0fd71228230d89be878912bb494ce4085c9c401271de60035fb775cbf34  docs/phase-evidence/P00/logs/source-manifest.log
+9cdc695c96fd05b334c3c839493da3b80be6356336189289fb230354055d11c0  docs/phase-evidence/P00/P00_API_AND_DECISION_CONTRACT.md
+4793eac5e5c8493d051f09fde183fc242abc80d1f9406c9bdaf028e02d2daee0  docs/phase-evidence/P00/P00_BASELINE_REPORT.md
+d165c2fc1a3d8cd33ed34e12603186eadbc011100bcac63a67d005f9e82b3db3  docs/phase-evidence/P00/P00_INHERITED_GAP_LEDGER.csv
+77c001c3069a5d0ee2d3df7abf8b9301625ebd0b605fbe65b871557dabcaf3aa  docs/phase-evidence/P00/P00_SOURCE_INVENTORY.md
+4e697144f00400e08d4ef5b77075c693e4615c1a0a62ca17b50e231b574646c0  docs/phase-evidence/P00/README.md
+324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17  docs/phase-evidence/P00/repomix/repomix-output.xml
+9ad53d5f25b64b8ea49edbc9b7006715731f0bf24972dc86edd13921fd6b077e  docs/phase-evidence/P00/scripts/p00_api_characterize.py
+7a78a026111f43b6039ca0b643725e0673639cad5843d5360d8e695fc9a66a53  docs/phase-evidence/P00/scripts/p00_compare_baseline.py
+6bfb335ea77065f753f01bc6d4a86d4f093cca406463accc6e1a2d56b98aef74  docs/phase-evidence/P00/scripts/p00_source_manifest.py
+e1d0cfe7faef8ba3640db60b9062e5853a171f5430d0e36b3519427ee8ba197a  docs/phase-evidence/P00/source/AA008_source_manifest.csv
+94c5d433b34f65eb88dcf192a1c43d7ff4f1ca4d1132cc11622908725033a8fc  docs/phase-evidence/P00/source/instructions_sha256.txt
+32de346b62912968c866e4b0a5a58239cd2ba0e1540950e62cd301736fb8d677  docs/phase-evidence/P00/source/source_comparison.json
+6d5b670bfd6b3784763cc423dacf9d3cea919bffd4c54c3ed45f3dd5e1f3ad38  docs/phase-evidence/P00/ui/01_overview_desktop_1440x900.png
+75253d4b049f331a5027a3c84090d26f6dcfdc4138542997870a5bcc0e3864f6  docs/phase-evidence/P00/ui/02_new_case_desktop_1440x900.png
+8152c6627c840aba18f8f223168bc17202aec684d6a514b7647b585c02e24129  docs/phase-evidence/P00/ui/03_ready_desktop_1440x900.png
+66b56ae85a2c2ddde5951e72584c93b6af197cdf7d1ced57ef2fed573e6a9d21  docs/phase-evidence/P00/ui/04_ready_advanced_audit_desktop.png
+1fd3f55d873078b162b8684b20c056748e0e32fbe091b2d7dbc66e78fb2afaae  docs/phase-evidence/P00/ui/05_review_required_desktop_1440x900.png
+f713aef576fcffe48314122ea701e52d6489bc4db5cb7f599186f50fc12ecca7  docs/phase-evidence/P00/ui/06_blocked_desktop_1440x900.png
+6cb66aeb8c59f380c9e13f2f26295d70317eab9a2cc545fac229700f5e6e62f3  docs/phase-evidence/P00/ui/07_blocked_tablet_768x1024.png
+c8e7ee5ab619b44c82a784aba970811a3622e5814adcd7ff45ec9bfa185cde3b  docs/phase-evidence/P00/ui/08_blocked_mobile_390x844.png
+65d60108c139afe3cb69a36162b1f294a286d58ddf4762fd1a69c1d56c5ffa59  docs/phase-evidence/P00/ui/09_invalid_json_error_desktop_1440x900.png
+41182185626f79a77245aea78cf11fc6810ad722e2ab46485996fd7c00b62417  docs/phase-evidence/P00/validation/P00_VALIDATION_RESULTS.csv
+</file>
+
+<file path="docs/REPO_LINKAGE.md">
+# Repository linkage — P00
+
+Prepared 2026-12-21. Fields are marked PENDING where owner input was not supplied. No repository was pushed, created or published by P00.
+
+| Linkage field | Value |
+| --- | --- |
+| Source code repository | `https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` |
+| Starting AA008 SHA | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` (pinned candidate from Set 01; tree `4548fbfe1b23427eb77a0a58df74aba830d8ec6b`) |
+| Phase 2.3 regression reference SHA | `59efa996d47ada21d2348636c967cc1f780ae8ca` |
+| Tested source SHA | `6a70681e9390c8b7a0c9784db7b9ed798716dcb5` |
+| Local workspace HEAD before P00 evidence | `cf78e1d14b0a68a57a32fe0d0de911b37e407d2d` |
+| P00 evidence/adoption commit (docs-only delta) | PENDING local commit at handoff; see `git log` / handoff message. Runtime code delta vs tested SHA: NONE. |
+| Approved instructions repository URL + SHA | **PENDING** — no instructions repository URL/SHA supplied. Local supplied artifact hashes: `docs/phase-evidence/P00/source/instructions_sha256.txt` |
+| Phase discussion link | **PENDING** — no GitHub discussion URL supplied |
+| Approved decision IDs / resolutions | **PENDING** — DEC-01, DEC-11 and IG-09 disposition required; see `docs/Customer_Validation_Queue/P00_Business_Questions.md` |
+| Owner / reviewer | **PENDING** |
+| Approval record link | **PENDING** |
+| Phase 3 disposition | **PENDING** — candidate includes unverified Phase 3 delta after Phase 2.3; not adopted as accepted evidence |
+| Base evidence folder | `docs/phase-evidence/P00/` |
+| Repomix | `docs/phase-evidence/P00/repomix/repomix-output.xml` (SHA-256 `324916d0657f519343c91ca9314dfce1bea5e2caba5e36cd878598be04ae2b17`) |
+| Phase post URL recorded in gap register | `NOT_PROVIDED_PENDING` |
+
+Original source reference from Set 01: `https://github.com/abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence/commit/59efa996d47ada21d2348636c967cc1f780ae8ca`
+</file>
+
+<file path="frontend/src/main.tsx">
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './styles.css';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
+</file>
+
+<file path="frontend/src/vite-env.d.ts">
+/// <reference types="vite/client" />
+</file>
+
 <file path="frontend/.dockerignore">
 node_modules/
 dist/
@@ -2553,23 +5475,6 @@ npm-debug.log*
     "@types/react-dom": "^18.3.0"
   }
 }
-</file>
-
-<file path="frontend/src/main.tsx">
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import './styles.css';
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
-</file>
-
-<file path="frontend/src/vite-env.d.ts">
-/// <reference types="vite/client" />
 </file>
 
 <file path="frontend/tsconfig.json">
@@ -3232,66 +6137,12 @@ export default defineConfig({ plugins: [react()] });
 }
 </file>
 
-<file path=".gitignore">
-# Python environments and generated files
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Historical generated snapshot; the repository-root Repomix is authoritative.
-md_files/repomix-output.xml
-
-# Node dependencies and build output
-node_modules/
-dist/
-npm-debug.log*
-
-# Local environment and editor files
-.env
-.env.*
-!.env.example
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-</file>
-
-<file path="backend/app/main.py">
-import os
-
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-
-from app.routes.migration_routes import router
-
-app = FastAPI(
-    title="CRM Data Migration Mapping Intelligence",
-    description="Deterministic, explainable CRM schema mapping MVP. No production migration writes.",
-    version="0.1.0",
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=os.getenv(
-        "CRM_ALLOWED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,"
-        "http://localhost:4173,http://127.0.0.1:4173",
-    ).split(","),
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
-
-
-app.include_router(router)
+<file path=".env.example">
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-4o-mini
+LLM_API_KEY=
+LLM_API_BASE=https://api.openai.com/v1/chat/completions
+LLM_TIMEOUT=10
 </file>
 
 <file path="backend/app/services/agents/decision_agent.py">
@@ -3829,6 +6680,40 @@ class ControlledLLMService:
         )
 </file>
 
+<file path="backend/app/main.py">
+import os
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.routes.migration_routes import router
+
+app = FastAPI(
+    title="CRM Data Migration Mapping Intelligence",
+    description="Deterministic, explainable CRM schema mapping MVP. No production migration writes.",
+    version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=os.getenv(
+        "CRM_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:4173,http://127.0.0.1:4173",
+    ).split(","),
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+app.include_router(router)
+</file>
+
 <file path="backend/Dockerfile">
 FROM python:3.12-slim
 
@@ -3898,6 +6783,300 @@ Use the frontend's **Upload JSON** control to load any of these request files, t
 These are request payloads for `POST /api/migrations/analyze`, not complete migration instructions. The app only analyzes schemas; it does not write or migrate production data.
 
 - `04_review_required_relationship.json` — same relationship mismatch, with a default for the otherwise unresolved required region. Expected: **REVIEW_REQUIRED** because required coverage is complete but the destination relationship is not preserved.
+</file>
+
+<file path=".gitignore">
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Historical generated snapshot; the repository-root Repomix is authoritative.
+md_files/repomix-output.xml
+
+# Node dependencies and build output
+node_modules/
+dist/
+npm-debug.log*
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+</file>
+
+<file path="AA008_CRM_Data_Migration_Mapping_Intelligence_Product_Bible.md">
+# AA008 — CRM Data Migration Mapping Intelligence
+## RealRails Agentic AI Batch 2 — Product Bible
+
+> **Role of this file:** This Product Bible is the domain source of truth for this case study.  
+> **Architecture rule:** Implement this case using the standard RealRails deterministic Agentic AI architecture.  
+> **Phase rule:** Do not introduce LangGraph or LLM features before the relevant later phase.
+
+| Field | Value |
+|---|---|
+| Case ID | `AA008` |
+| Domain | Data & Integration |
+| Complexity | Advanced |
+| Core Pattern | Business Input → Context → Domain Agents → Deterministic Rules → Decision → Explanation → Audit |
+
+---
+
+## 1. Product / Case Name
+
+**CRM Data Migration Mapping Intelligence**
+
+## 2. Business Problem
+
+Different source CRM schemas must be mapped into a standard destination schema while handling column mismatches, data types, missing fields, and relationship differences.
+
+## 3. Primary Users / Actors
+
+- Migration analyst
+- Data engineer
+- CRM implementation lead
+
+## 4. MVP Objective
+
+Recommend source-to-target mappings, transformation actions, and review items using deterministic schema rules first.
+
+## 5. Business Input
+
+Source schema, destination schema, sample rows, relationship metadata, and optional known mapping hints.
+
+## 6. Expected Final Output / Recommendation
+
+Per-field mapping recommendation: DIRECT_MAP / TRANSFORM / DEFAULT / UNMAPPED / REVIEW, with confidence and evidence.
+
+## 7. Domain Data Required
+
+- Source schema metadata
+- Destination schema metadata
+- Sample data profiles
+- Transformation rule library
+- Known mapping aliases
+
+Use seeded/sample data for the internship MVP unless the current GitHub post explicitly allows an external integration.
+
+## 8. Agent Definitions
+
+The case should use the following agent responsibilities. Agent names may be adapted slightly in code, but their business responsibility must remain clear.
+
+| Agent | Responsibility | Main Input | Main Output |
+|---|---|---|---|
+| Schema Analyzer Agent | Profiles tables, columns, types, keys, and relationships. | `source_schema + destination_schema` | `schema_profile` |
+| Field Mapping Agent | Matches candidate source and target fields using deterministic aliases/type rules. | `schema_profile + aliases` | `mapping_candidates` |
+| Transformation Agent | Determines required casts, defaults, normalizations, or derived transforms. | `mapping_candidates + samples` | `transformation_plan` |
+| Validation Agent | Checks required target coverage, type compatibility, and relationship integrity. | `mapping_plan + target_constraints` | `validation_results` |
+| Migration Decision Agent | Produces approved mappings and explicit review items. | `all agent outputs` | `final_recommendation` |
+
+## 9. Agent Responsibilities
+
+Each specialized agent must:
+
+- perform one clear business responsibility
+- consume structured input from the current workflow context
+- produce a structured output
+- avoid making decisions outside its boundary
+- expose enough evidence for later explanation and audit
+
+The **Decision Agent** combines prior agent outputs into the final structured recommendation.
+
+## 10. Agent Inputs and Outputs
+
+Use explicit structured models for:
+
+- original business input
+- validated/normalized input
+- each agent output
+- decision result
+- explanation/evidence
+- audit reference
+
+Do not pass unstructured blobs between agents when a small structured contract is practical.
+
+## 11. Run-Scoped Shared Workflow Context
+
+The workflow context should contain at least:
+
+- `workflow_id`
+- `source_schema`
+- `destination_schema`
+- `schema_profile`
+- `mapping_candidates`
+- `transformation_plan`
+- `validation_results`
+- `agent_outputs`
+- `final_recommendation`
+- `explanation`
+- `audit_reference`
+- `errors`
+
+This is **run-scoped shared workflow context**, not long-term AI memory.
+
+## 12. Deterministic Rules / Validation / Scoring
+
+1. Exact normalized-name + compatible type → DIRECT_MAP.
+2. Known alias + compatible type → DIRECT_MAP with evidence.
+3. Type-convertible fields → TRANSFORM.
+4. Required target field without valid source/default → REVIEW.
+5. Never silently drop relationship or required-field conflicts.
+
+The same valid input and the same configured rules should produce the same result.
+
+## 13. Decision / Recommendation Logic
+
+Select highest-confidence deterministic mapping candidate, attach transformation if required, and route ambiguous/low-confidence mappings to human review.
+
+The final response should contain:
+
+- `status` / recommended action
+- score or priority where relevant
+- short reasons
+- triggered rules / evidence
+- agent output references where useful
+- audit reference
+
+## 14. Execution Flow
+
+```text
+Business Input
+    ↓
+Input Validation / Adapter
+    ↓
+Context Builder
+    ↓
+Run-Scoped Shared Workflow Context
+    ↓
+Specialized Domain Agents
+    ↓
+Deterministic Rules / Scoring
+    ↓
+Decision / Recommendation Agent
+    ↓
+Structured Recommendation
+    ↓
+Explanation + Evidence
+    ↓
+Audit Trail
+    ↓
+Business UI
+```
+
+The implementation may run agents sequentially in Phase 1. Later phases will evolve orchestration using LangGraph.
+
+## 15. Explanation and Evidence Requirements
+
+The application must make it possible to understand:
+
+- which agents executed
+- what each agent concluded
+- which rules or thresholds triggered
+- why the final recommendation was selected
+- what important limitations or missing data affected the result
+
+The explanation must not invent evidence that is not present in the workflow state.
+
+## 16. Audit Requirements
+
+Record at minimum:
+
+- `workflow_id`
+- request/input reference
+- execution timestamp
+- agent execution sequence
+- major agent outputs
+- triggered decision rules
+- final recommendation
+- errors or fallback state
+
+An in-memory audit store is acceptable for the internship MVP unless a later phase explicitly requires persistence.
+
+## 17. Sample Scenarios
+
+| Scenario | Input / Condition | Expected Behaviour |
+|---|---|---|
+| Simple schema | Mostly matching names/types | High direct-map coverage |
+| Naming mismatch | Alias-based mappings required | DIRECT_MAP + evidence |
+| Relationship mismatch | Target relationship cannot be safely derived | REVIEW |
+
+These scenarios should be implemented as seeded/demo data or reproducible test inputs.
+
+## 18. Expected MVP UI
+
+The basic Phase 1 UI should make the business workflow usable and explainable.
+
+- Schema upload/selection
+- Mapping table
+- Confidence/evidence
+- Transformation plan
+- Validation summary
+- Audit trail
+
+Keep the UI functional and clear. Heavy product polish belongs to optional Phase 3.
+
+## 19. MVP Boundaries / Non-Goals
+
+- No production database writes in MVP
+- No silent destructive migration
+- No claim of 100% autonomous schema migration
+
+Also:
+
+- no production credentials
+- no hidden external dependencies
+- no unsupported claims of production readiness
+- no future-phase technology added early
+
+## 20. Future Conditional-Routing Opportunity
+
+HIGH_CONFIDENCE → accept mapping; TRANSFORM_REQUIRED → transform branch; LOW_CONFIDENCE → review; REQUIRED_FIELD_MISSING → block/resolve.
+
+This should be used later in **Phase 2.2 — LangGraph Conditional Routing**.
+
+## 21. Future Controlled LLM Opportunity
+
+Optional semantic assistance for ambiguous field-name matching or transformation explanation. Deterministic type/constraint validation remains authoritative.
+
+The LLM is an enhancement layer. It must not replace deterministic authority where deterministic rules already provide the business decision.
+
+## 22. Acceptance Criteria
+
+The case is ready for core internship progression when:
+
+- [ ] The supplied business input can be submitted through the application.
+- [ ] Input is validated and normalized.
+- [ ] 3–5 meaningful agent responsibilities are implemented.
+- [ ] Agents use structured inputs and outputs.
+- [ ] Run-scoped shared workflow context is visible in code and/or UI.
+- [ ] Deterministic rules/scoring are implemented and testable.
+- [ ] A structured recommendation is produced.
+- [ ] Explanation/evidence is available.
+- [ ] Audit information is recorded.
+- [ ] At least the three sample scenarios can be demonstrated.
+- [ ] The case can later map existing agents to LangGraph nodes without redesigning the domain.
+- [ ] The Product Bible remains the domain source of truth through later phases.
+
+---
+
+## AI Execution Reminder
+
+When this Product Bible is given to an AI assistant together with a RealRails GitHub post and generic feeder documents:
+
+1. Treat the **current GitHub post** as the immediate task boundary.
+2. Treat this **Product Bible** as the domain/product source of truth.
+3. Use the **generic RealRails feeder documents** as the engineering method.
+4. Use the latest **Repomix** as the implementation truth.
+5. Use **ABIP only as an architecture-learning reference**.
+6. Do not invent unrelated features, agents, data, or future-phase technologies.
 </file>
 
 <file path="docker-compose.yml">
@@ -6630,57 +9809,144 @@ def test_actual_llm_http_failure_preserves_decision_route_and_audit(monkeypatch)
 <file path="README.md">
 # CRM Data Migration Mapping Intelligence
 
-A deterministic, explainable CRM mapping workspace for migration analysts. The productized Phase 3 application keeps Agentic AI and LangGraph orchestration in the backend while presenting a clear business workflow: provide schema context, review a recommendation, act on the result, and inspect evidence.
+An advisory CRM schema-mapping workspace for migration analysts, data engineers, and CRM implementation leads. It analyzes source and destination schemas, recommends field mappings and transformations, identifies unsafe or unresolved items, and exposes the evidence behind each result.
 
-## Phase 3 product experience
+The application provides advisory source-to-target schema mapping, validation, and explainable recommendations. It does not write CRM records or execute migrations.
 
-- Dashboard with recent mapping cases and readiness counts.
-- Guided **New mapping case** flow with seeded scenarios, JSON upload, and editable request content.
-- Business-facing recommendation with status, confidence, required-field coverage, next action, and review/acceptance controls.
-- Field-level mapping evidence, transformations, sample previews, validation findings, and explicit next steps.
-- Browser-local recent cases and review decisions.
-- Dedicated **Advanced & Audit** view for agent contributions, deterministic rules, graph routing, controlled LLM trace, and audit records.
-- Responsive layouts for normal desktop and narrower screens.
+## Product overview
 
-The application is advisory. It does not write CRM records, execute a migration, or authorize a production migration. Recommendation acceptance records a user decision only.
+Different CRM schemas often disagree on field names, types, required fields, defaults, samples, and relationship metadata. The application turns those inputs into a structured recommendation:
 
-## What is included
+- `DIRECT_MAP`
+- `TRANSFORM`
+- `DEFAULT`
+- `UNMAPPED`
+- `REVIEW`
 
-- Five structured, deterministic agent responsibilities: Schema Analyzer, Field Mapping, Transformation, Validation, and Migration Decision.
-- A LangGraph workflow with a typed run-scoped state, ordered agent nodes, deterministic conditional routing, explicit state updates, recommendation, explanation, audit reference, and graph trace.
-- Explicit input, profile, mapping, validation, result, and audit models.
-- Exact-name, alias, compatible-type, safe-conversion, configured-default, required-field, and relationship checks.
-- Sample conversion failures become validation issues: required targets are blocked; optional targets require human review.
-- Explainable field-level evidence, confidence, transformation steps, validation findings, and an in-memory backend audit trail.
-- Six upload-ready JSON examples for direct mappings, aliases and transformations, relationship review, and optional/required conversion failures.
-- JSON schema upload/editor. Analysis is advisory only and does not write production data.
+The result also includes confidence, required-field coverage, validation findings, transformation previews, an explanation, and an audit reference.
 
-## Persistence boundaries
+**Primary users**
 
-- **Recent cases and review decisions:** stored only in the current browser's `localStorage`. They are not shared across browsers or devices and can be removed by clearing browser site data.
-- **Backend audit records:** held in the backend process's in-memory store, limited to the latest 100 runs. They are not durable and may disappear when the backend restarts or is replaced.
-- **No production migration persistence:** the application does not persist CRM records or execute migration writes.
+- Migration analysts
+- Data engineers
+- CRM implementation leads
 
-## LangGraph workflow mapping
+**Implemented workflow**
 
-| Existing component | LangGraph component |
+```text
+Schema JSON and optional samples/aliases
+  -> validate and build run-scoped context
+  -> Schema Analyzer
+  -> Field Mapping
+  -> Transformation Planner
+  -> Validator
+  -> Migration Decision
+  -> deterministic route
+  -> controlled LLM presentation
+  -> explanation and audit
+  -> business UI
+```
+
+## Architecture summary
+
+The backend exposes a FastAPI API and compiles a LangGraph `StateGraph`. The graph preserves the existing five domain-agent responsibilities while adding typed shared state, an execution trace, conditional routing, and final explanation/audit assembly.
+
+| Component | Implemented responsibility |
 |---|---|
-| `WorkflowContext` and the run's `MigrationRequest` | `MigrationGraphState`, carrying schemas, agent outputs, mapping candidates, transformations, validation, recommendation, explanation, audit reference, and errors |
-| Context initialization in the sequential orchestrator | `context_builder` node |
-| Schema Analyzer Agent (`analyze_schemas`) | `schema_analyzer` node |
-| Field Mapping Agent (`map_fields`) | `field_mapper` node |
-| Transformation Agent (`plan_transformations`) | `transformation_planner` node |
-| Validation Agent (`validate_mappings`) | `validator` node |
-| Migration Decision Agent (`decide`) | `decision_agent` node |
-| Existing explanation and audit assembly | `explanation_audit` node |
-| Sequential `run_migration` orchestration | Compiled `StateGraph`, invoked behind the unchanged `POST /api/migrations/analyze` endpoint |
-| Deterministic decision status | Conditional edge after `decision_agent`: `READY` → `ready_continue`, `REVIEW_REQUIRED` → `human_review`, `BLOCKED` → `blocked_resolution` |
+| Schema Analyzer Agent | Profiles tables, fields, types, constraints, relationships, and supplied source samples. |
+| Field Mapping Agent | Applies normalized exact-name and configured alias matching, compatible-type checks, defaults, and ambiguity detection. |
+| Transformation Agent | Plans supported casts, parsing, defaults, and sample-evidenced whitespace normalization. |
+| Validation Agent | Checks required-target coverage, sample conversion outcomes, and destination relationship preservation. |
+| Migration Decision Agent | Applies deterministic precedence and returns `READY`, `REVIEW_REQUIRED`, or `BLOCKED` with average mapping confidence. |
+| LangGraph | Carries run-scoped state and routes each decision to one of three explicit branches. |
+| Controlled LLM | Summarizes supplied deterministic evidence only; it cannot change mappings, status, route, or validation. |
+| Explanation/Audit | Returns agent evidence, triggered rules, graph trace, route evidence, LLM trace, and an audit reference. |
 
-The graph branches only after the Decision Agent has produced its existing deterministic status. Route selection, destination, evidence, outcome, and graph trace are returned by the API and included in audit records without changing the existing five-agent `agent_sequence`. Deterministic business rules remain in their existing agent services.
+### Deterministic rules
+
+- Exact normalized field name plus compatible type -> `DIRECT_MAP`.
+- Configured alias plus compatible type -> `DIRECT_MAP`.
+- A supported declared-type conversion -> `TRANSFORM`.
+- No source match but a target default -> `DEFAULT`.
+- No source match for an optional target -> `UNMAPPED`.
+- Multiple source candidates or an unsafe type match -> `REVIEW`.
+- Unresolved required target or failed required conversion -> `BLOCKED`.
+- Unpreserved relationship or failed optional conversion -> `REVIEW_REQUIRED`.
+
+The same input and configured rules produce the same deterministic decision.
+
+### Conditional routes
+
+| Decision | LangGraph route | Outcome |
+|---|---|---|
+| `READY` | `READY_CONTINUE` | Proceed with the advisory recommendation after transformation review. |
+| `REVIEW_REQUIRED` | `HUMAN_REVIEW` | Keep the result advisory and require human review. |
+| `BLOCKED` | `REQUIRED_FIELD_RESOLUTION` | Resolve required-field or conversion failures before use. |
+
+The graph then runs the controlled LLM node and the explanation/audit node for every route.
+
+### Controlled LLM and fallback
+
+The LLM receives only status, confidence, required coverage, relationship conflicts, route, mapping counts, and validation issue codes. Its structured response is validated before use. Missing configuration, provider timeout/error, malformed JSON, invalid structure, or output-length violations produce a deterministic template explanation with an explicit fallback trace.
+
+## Implemented features
+
+- Business-facing dashboard, new-case flow, recommendation view, recent cases, and Advanced & Audit view.
+- Seeded scenarios plus JSON upload/editor for source schema, destination schema, sample rows, and aliases.
+- Field-level mapping status, confidence, evidence, transformations, and sample previews.
+- Required-field, conversion, and relationship validation.
+- Five structured agent outputs with inputs, responsibilities, context updates, and artifacts.
+- LangGraph execution trace and three deterministic conditional routes.
+- Controlled LLM presentation with traceable fallback behavior.
+- In-memory audit records and browser-local recent-case/review state.
+- Dockerized frontend and backend.
+
+## Example scenarios
+
+Use the UI's scenario selector or upload the listed JSON file.
+
+1. **Direct mapping — `ui_test_samples/01_direct_mapping.json`**
+   - Result: `READY`
+   - Route: `READY_CONTINUE`
+   - Shows six direct mappings, 100% required-field coverage, and preserved relationships.
+
+2. **Relationship review — `ui_test_samples/04_review_required_relationship.json`**
+   - Result: `REVIEW_REQUIRED`
+   - Route: `HUMAN_REVIEW`
+   - Shows alias mappings with an unverified destination relationship.
+
+3. **Required conversion failure — `ui_test_samples/06_required_conversion_failure_blocked.json`**
+   - Result: `BLOCKED`
+   - Route: `REQUIRED_FIELD_RESOLUTION`
+   - Shows why invalid sample data for a required target prevents progression.
+
+For a transformation example, also use `ui_test_samples/02_aliases_and_transforms.json`.
+
+## Example workflow walkthrough
+
+1. **Problem — 15s:** Explain that CRM migrations need consistent, explainable mapping decisions across mismatched schemas.
+2. **Input — 20s:** Open a scenario or upload `01_direct_mapping.json`; show source, destination, samples, and aliases.
+3. **Workflow — 20s:** Open Advanced & Audit and show the five agents and graph trace.
+4. **Recommendation — 20s:** Return to the recommendation and show status, confidence, required coverage, and field mappings.
+5. **Evidence — 20s:** Expand a field and show matching evidence plus any transformation preview.
+6. **Alternate route — 25s:** Run `04_review_required_relationship.json` or `06_required_conversion_failure_blocked.json` and explain the selected conditional branch.
+7. **Controlled LLM — 20s:** Show the LLM trace and explain that it summarizes deterministic evidence; with no API key or provider failure, the app uses deterministic fallback.
+8. **Business value — 15s:** Close with faster review, explicit risk visibility, and auditable recommendations without claiming autonomous migration authority.
+
+## Technology stack
+
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Python, FastAPI, Pydantic
+- **Orchestration:** LangGraph
+- **LLM integration:** Configurable OpenAI-compatible chat-completions endpoint
+- **Testing:** Pytest, FastAPI TestClient
+- **Deployment:** Docker, Docker Compose, Vercel, Render
 
 ## Run locally
 
-Backend (Python 3.10+):
+### Backend
+
+Requires Python 3.10+.
 
 ```powershell
 cd backend
@@ -6690,7 +9956,9 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Frontend (Node.js):
+### Frontend
+
+Requires Node.js and npm.
 
 ```powershell
 cd frontend
@@ -6700,183 +9968,66 @@ npm run dev
 
 Open `http://localhost:5173`. API documentation is available at `http://localhost:8000/docs`.
 
-## API
+The LLM is optional. Copy `.env.example` to `.env` and set `LLM_API_KEY` to enable provider calls; otherwise the application runs in deterministic fallback mode.
 
-- `GET /health` — service health
-- `GET /api/scenarios` — seeded example scenarios and request payloads
-- `POST /api/migrations/analyze` — validate and analyze a schema migration request
-- `GET /api/audit` — latest 100 in-memory workflow audit records
-
-Example request shape:
-
-```json
-{
-  "source_schema": {
-    "name": "Legacy CRM",
-    "tables": [{
-      "name": "contacts",
-      "columns": [
-        {"name": "email_address", "type": "string"},
-        {"name": "created_on", "type": "string"}
-      ]
-    }],
-    "relationships": []
-  },
-  "destination_schema": {
-    "name": "Target CRM",
-    "tables": [{
-      "name": "contacts",
-      "columns": [
-        {"name": "email", "type": "string"},
-        {"name": "created_at", "type": "datetime", "required": true}
-      ]
-    }],
-    "relationships": []
-  },
-  "sample_rows": {"contacts": [{"email_address": "analyst@example.test"}]},
-  "aliases": {"contacts.email": ["contacts.email_address"]}
-}
-```
-
-Aliases are keyed by destination field (`table.column`, or just `column`) and list possible source field names. Samples are a table-name-to-rows map.
-
-## Docker Compose
-
-From the project root:
+### Docker Compose
 
 ```powershell
 docker compose build
-```
-
-Builds the frontend and backend images.
-
-```powershell
 docker compose up -d
-```
-
-Starts both containers in the background.
-
-```powershell
 docker compose ps
 ```
 
-Checks that the containers are running and the backend is healthy.
+Frontend: `http://localhost:5173`
+Backend health: `http://localhost:8000/health`
 
-```powershell
-docker compose logs -f backend frontend
-```
+## Cloud deployment
 
-Shows container logs while you test the application.
-
-```powershell
-docker compose down
-```
-
-Stops and removes the containers when finished.
-
-The frontend image is built with `VITE_API_BASE_URL=http://localhost:8000` by default so the user's browser can reach the backend through its published host port. Override it at build time if the backend is published at another browser-accessible URL. `BACKEND_PORT` and `FRONTEND_PORT` can be overridden through the shell or a local `.env` file; the CORS and browser API URL defaults follow those ports. Set `CRM_ALLOWED_ORIGINS` or `VITE_API_BASE_URL` explicitly when using a non-local browser hostname. Defaults are for local development and contain no credentials.
-
-- Frontend: `http://localhost:5173`
-- Backend health: `http://localhost:8000/health`
-- Backend API docs: `http://localhost:8000/docs`
-
-Audit records are held in memory by the existing application and are lost when the backend container is recreated. No database or production persistence is added for this MVP.
-
-## Phase 3 deployment
-
-The application is deployed with a Vercel frontend and Render backend. The backend preserves deterministic migration decisions and uses Gemini only to summarize the resulting structured evidence.
+The current deployed endpoints are:
 
 - Frontend: <https://aa-008-crm-data-migration-mapping-i.vercel.app/>
-- Backend: <https://aa008-crm-data-migration-mapping.onrender.com/>
 - Backend health: <https://aa008-crm-data-migration-mapping.onrender.com/health>
+- API docs: <https://aa008-crm-data-migration-mapping.onrender.com/docs>
 
-The latest frontend deployment was confirmed live on 2026-12-15 with the Phase 3 title and product bundle. The Render backend returned HTTP 503 during final validation after repeated wake attempts, so a fresh live Gemini execution could not be confirmed at that time. The previously verified live Gemini execution remains documented below, and deterministic fallback behavior is covered by the full regression suite.
+Both endpoints returned HTTP 200 during validation on 2026-12-15. Availability may change because the Render service can sleep or restart. Replace these URLs with your own deployment URLs when redeploying.
 
-### Deployment configuration
+The frontend uses `VITE_API_BASE_URL`; the backend uses `CRM_ALLOWED_ORIGINS`. LLM settings are server-side environment variables, and `LLM_API_KEY` must remain a secret.
 
-- Vercel project root: `frontend`; build command: `npm run build`; output: `dist`.
-- Vercel build-time variable: `VITE_API_BASE_URL=https://aa008-crm-data-migration-mapping.onrender.com`.
-- Render backend is connected to this repository's `main` branch, builds `backend/Dockerfile`, and serves port `8000`.
-- Render CORS variable: `CRM_ALLOWED_ORIGINS=https://aa-008-crm-data-migration-mapping-i.vercel.app`.
-- Render backend LLM variables: `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, and `LLM_API_BASE=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`.
-- `LLM_API_KEY` is configured only as a secret in the Render backend environment. Never place it in source control, frontend variables, or logs.
-- `LLM_TIMEOUT` controls the provider request timeout; the service defaults to 10 seconds when it is not set.
+## Limitations
 
-`VITE_API_BASE_URL` is embedded in the frontend bundle at build time. `CRM_ALLOWED_ORIGINS` must exactly match the deployed frontend origin, without a trailing slash. Cloud audit records are held in memory and may be lost when the backend restarts.
+- The application analyzes synthetic or user-supplied schemas; it has no live CRM connectors.
+- It does not execute a migration or write CRM records.
+- Audit records are kept in the backend process's memory, limited to the latest 100 runs, and are lost on restart.
+- Recent cases and review decisions are stored only in browser `localStorage`.
+- The LLM can be unavailable or return invalid output; deterministic fallback remains functional.
+- The application currently has no authentication, authorization, RBAC, durable database, encryption-at-rest, compliance certification, or enterprise security controls.
+- Supported transformations are intentionally limited to configured type conversions, defaults, and sample-evidenced whitespace normalization.
+- Mapping quality depends on schema metadata, aliases, samples, and the implemented deterministic rules.
 
-### Previously verified live LLM workflow
+## Future improvements
 
-Verified on 2026-12-14 against the deployed Render API after the Phase 2.3 hardening deployment, using the aliases-and-transformations workflow:
+- Persist audit records and case history in a durable database.
+- Add authentication, role-based access, and tenant isolation.
+- Add governed connectors and a separately authorized migration execution phase.
+- Expand transformation and relationship rules with a reviewed rule registry.
+- Add broader datasets, regression tests, and measurable evaluation of mapping quality.
+- Add production observability, secret management, backup, and recovery controls.
 
-- Workflow: `8e89bbd1-d321-4dd3-9fd1-eceefae805c2`
-- Audit reference: `AUD-17294C5698BE`
-- Provider/model: `gemini` / `gemini-3.5-flash-lite`
-- Trace: `llm_used=true`, `status=success`, `validation_status=passed`, `fallback_used=false`
-- Deterministic result remained `READY`; conditional route remained `READY_CONTINUE`.
-- Deterministic evidence: 86% mapping confidence, 100% required-field coverage, 0 validation issues; 1 direct and 1 transformation mapping.
-- The live audit record included the same LLM trace, graph path, recommendation, route, and explanation.
-
-This is a successful live request reference, not a guarantee of Gemini availability. If the provider is unavailable, the deterministic fallback remains in effect. The final 2026-12-15 deployment check could not repeat it because the backend returned HTTP 503.
-
-### Audit persistence limitation
-
-Audit records remain in the backend process's in-memory store (latest 100 records). They are not persisted to a database and can be lost when Render restarts or replaces the backend instance, including after an idle spin-down. Audit retrieval is therefore demonstrational, not durable.
-
-### Backend deployment identity
-
-The Render backend is connected to `abhay-coder-infocreon/AA008-CRM-Data-Migration-Mapping-Intelligence` on branch `main`. Frontend and backend are independently built by Vercel and Render respectively.
-
-## Final validation
+## Validation
 
 ```powershell
 cd backend
-python -m pytest
+python -m pytest -q
 ```
 
-Latest full backend regression run: **33 passed**, including all existing deterministic workflow tests and the controlled LLM service tests for successful structured responses, provider timeout/error, malformed output, invalid provider structure, missing configuration, and output limits.
+Current result: **33 passed**.
 
 ```powershell
 cd frontend
 npm run build
 ```
 
-The production frontend build succeeded after the Phase 3 productization.
-
-### Deterministic outcome demonstrations
-
-All demonstrations used synthetic data and runtime JSON requests:
-
-| Input | Result | Route | Required coverage | Review items |
-|---|---|---|---|---|
-| `ui_test_samples/01_direct_mapping.json` | `READY` | `READY_CONTINUE` | 100% | 0 |
-| `ui_test_samples/04_review_required_relationship.json` | `REVIEW_REQUIRED` | `HUMAN_REVIEW` | 100% | 1 |
-| `ui_test_samples/06_required_conversion_failure_blocked.json` | `BLOCKED` | `REQUIRED_FIELD_RESOLUTION` | 0% | 1 |
-
-The previously unseen **Northstar CRM → Unified CRM** pair from `01_direct_mapping.json` was submitted through the runtime JSON endpoint and produced `READY`, `READY_CONTINUE`, six mappings, and an audit reference. It was not one of the seeded scenario API cases.
-
-The responsive UI was checked at 1366px desktop width and 390px narrow width with no horizontal overflow.
-
-### Controlled LLM validation
-
-- Structured Gemini-compatible response: **passed** in the controlled service test suite.
-- Timeout and provider errors: **deterministic fallback passed**.
-- Malformed or invalid provider output: **deterministic fallback passed**.
-- Missing API key: **deterministic fallback passed without provider access**.
-- Deterministic status, route, mappings, validation, and audit remain authoritative and unchanged by presentation enhancement.
-
-## Phase 2.3 Controlled LLM
-
-The one approved LLM role is presentation: after the deterministic decision and conditional route, it summarizes supplied deterministic evidence and produces a concise, bounded explanation. It cannot change mapping status, route, validation, or transformation results.
-
-- Required input: deterministic status, mapping confidence, required coverage, relationship conflicts, route name, mapping counts, and validation issue codes.
-- Structured output: `summary`, `reasons`, and `confidence_note`, validated by Pydantic.
-- Graph position: `decision_agent` -> selected route -> `controlled_llm` -> `explanation_audit`.
-- Fallback: deterministic template explanation with `llm_used=false` whenever configuration is missing, the provider times out/errors, or output is malformed or invalid.
-- Trace/audit: provider, model, llm status, llm used, fallback used, validation status, graph position, explanation, and audit reference. API keys are never logged.
-
-Configure locally by copying `.env.example` to `.env` and setting `LLM_API_KEY`. `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_BASE`, and `LLM_TIMEOUT` are optional overrides. If no key is configured, the workflow remains fully functional in deterministic fallback mode.
-
-Deterministic rules remain authoritative. This MVP does not perform production writes or claim autonomous/production-ready migration. Synthetic demonstration data only; accepting a recommendation does not authorize or execute an actual migration.
+Current result: **production build succeeded**.
 </file>
 
 </files>
